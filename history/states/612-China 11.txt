@@ -6,13 +6,13 @@ state = {
 	state_category = rural
 
 	resources = {
-		coal = 3 # The coal of the Chahar–Suiyuan mines.
+		coal = 25 # The coal of the Chahar–Suiyuan mines.
 	}
 
 	history = {
 
-		owner = MEN
-		add_core_of = MEN
+		owner = MAN
+		add_core_of = MAN
 		add_core_of = CHI
 		add_core_of = PRC
 

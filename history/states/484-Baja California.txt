@@ -8,6 +8,7 @@ state = {
 		owner = MEX
 		buildings = {
 			infrastructure = 2
+			dockyard = 1
 			air_base = 3
 			1892 = {
 				naval_base = 2

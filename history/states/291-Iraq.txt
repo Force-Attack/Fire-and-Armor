@@ -3,10 +3,11 @@ state = {
 	name = "STATE_291"
 	manpower = 1044165
 	
-	state_category = town
+	state_category = city
 	
 	resources = {
 		oil = 15 # was: 22
+		coal = 25
 	}
 
 	history = {
@@ -28,7 +29,7 @@ state = {
 		buildings = {
 			infrastructure = 3 #was: 5
 			arms_factory = 1
-			industrial_complex = 1 
+			industrial_complex = 2 
 			air_base = 4
 		}
 		

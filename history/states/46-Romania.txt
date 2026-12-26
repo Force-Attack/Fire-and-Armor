@@ -1,9 +1,10 @@
 state = {
 	id = 46
 	name = "STATE_46" # Muntenia
-	manpower = 4250000 # 3971400 # was 4461400
+	manpower = 3971400 # was 4461400
 	resources = {
-		oil = 44 # was: 70
+		oil = 64 # was: 70
+		coal = 25
 	}
 
 	state_category = city
@@ -25,16 +26,7 @@ state = {
 			infrastructure = 3
 			arms_factory = 3
 			industrial_complex = 1
-			air_base = 4
-
-			9617 = {
-				landmark_arcul_de_triumf = {
-					allowed = {
-						has_dlc = "To The Bitter End"
-					}
-					level = 1
-				}
-			}
+			air_base = 3
 		}
 		
 	}

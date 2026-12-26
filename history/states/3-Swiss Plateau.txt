@@ -4,6 +4,7 @@ state={
 	name="STATE_3"
 	manpower = 1216838
 	resources={
+		coal = 25
 	}
 
 	state_category = city

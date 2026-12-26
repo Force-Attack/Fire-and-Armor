@@ -5,6 +5,7 @@ state = {
 
 	resources = {
 		steel = 4 # was: 48, then 25 then 15
+		coal = 50
 	}
 	
 	state_category = metropolis
@@ -30,6 +31,7 @@ state = {
 			infrastructure = 3 #was: 5
 			arms_factory = 3
 			industrial_complex = 4
+			dockyard = 1
 			air_base = 2
 			6560 = {
 				naval_base = 3

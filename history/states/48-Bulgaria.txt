@@ -5,11 +5,11 @@ state={
 	manpower = 1685989
 	resources={
 		aluminium = 2
-		coal = 1 #initial distribution
+		coal = 25
 	}
 	
 	
-	state_category = city
+	state_category = large_city
 
 	history={
 		owner = BUL

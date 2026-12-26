@@ -4,11 +4,10 @@ state={
 	name="STATE_212"
 	manpower = 1814936
 	
-	state_category = large_town
+	state_category = city
 
 	resources={
 		chromium = 1
-		coal = 2 # initial distribution / 3 total
 	}
 
 	history={
