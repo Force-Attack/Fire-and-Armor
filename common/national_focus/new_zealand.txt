@@ -12,6 +12,49 @@ focus_tree = {
 ####NAVY TREE####
 #################
 
+
+
+
+focus = {
+	id = NZL_improve_the_radars
+	icon = GFX_goal_NZL_coa_navy
+
+	x = -1
+	y = 0
+	
+	cost = 10
+
+	ai_will_do = {
+		factor = 25
+	}
+	
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		284 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+		}
+		random_owned_controlled_state = {
+				limit = {
+					can_construct_building = air_facility
+				}
+				prioritize = { 284 }
+				construct_building_in_random_province = {
+					air_facility = 1
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 1
+			}
+	}
+}
+
 focus = {
 		id = NZL_supply_the_new_zealand_navy_divsion
 		icon = GFX_goal_ENG_pride_of_the_fleet
@@ -70,48 +113,6 @@ focus = {
 				}
 			}
 		}
-}
-
-
-
-focus = {
-	id = NZL_improve_the_radars
-	icon = GFX_goal_NZL_coa_navy
-
-	x = -1
-	y = 0
-	
-	cost = 10
-
-	ai_will_do = {
-		factor = 25
-	}
-	
-	search_filters = { FOCUS_FILTER_RESEARCH }
-
-	completion_reward = {
-		284 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-		}
-		random_owned_controlled_state = {
-				limit = {
-					can_construct_building = air_facility
-				}
-				prioritize = { 284 }
-				construct_building_in_random_province = {
-					air_facility = 1
-				}
-			}
-			add_breakthrough_progress = {
-				specialization = specialization_air
-				value = 1
-			}
-	}
 }
 
 focus = {
@@ -2888,7 +2889,7 @@ focus = {
 
 	completion_reward = {
 		random_owned_controlled_state = {
-			prioritize = { 284 723 }
+			prioritize = { 284 1079 723 1080 1081 }
 			limit = {
 				free_building_slots = {
 					building = arms_factory
@@ -3036,7 +3037,7 @@ focus = {
 				}
 			}
 			random_owned_controlled_state = {
-				prioritize = { 284 723 }
+				prioritize = { 284 1079 723 1080 1081 }
 				create_unit = {
 					division = " name = \"Maori Volunteers\" division_template = \"Maori Volunteers\" start_experience_factor = 1.0"
 					owner = NZL
@@ -3357,6 +3358,17 @@ focus = {
 			add_ideas = NZL_defend_our_islands
 			hidden_effect = {
 				284 = {
+					add_building_construction = {
+						type = coastal_bunker
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+						level = 2
+						instant_build = yes
+					}
+				}
+				1079 = {
 					add_building_construction = {
 						type = coastal_bunker
 						province = {
@@ -4057,7 +4069,7 @@ focus = {
 				}
 			}
 			random_owned_controlled_state = {
-				prioritize = { 284 723 }
+				prioritize = { 284 1079 723 1080 1081 }
 				create_unit = {
 					division = " name = \"Home Guard\" division_template = \"Home Guard\" start_experience_factor = 0.0"
 					owner = NZL

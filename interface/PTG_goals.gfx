@@ -38,10 +38,6 @@ spriteTypes = {
 	}
 	#ideas
 	spriteType = {
-		name = "GFX_idea_nationalization_FA_america_capital"
-		texturefile = "gfx/interface/ideas/laws/American_capitalism.dds"
-	}
-	spriteType = {
 		name = "GFX_focus_MAN_russia_or_china"
 		texturefile = "gfx/interface/goals/man/MAN_china_or_russia_focus.dds"
 	}

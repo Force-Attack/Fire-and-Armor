@@ -76,6 +76,9 @@ new_mobile_warfare = {
         {
             #Armor
 	        additional_brigade_column_size = 1
+            category_army = {
+                breakthrough = 0.15
+            }
             enable_tactic = tactic_blitz
 
             effect = {
@@ -95,6 +98,10 @@ new_mobile_warfare = {
         {
             #Operations
 	        planning_speed = 0.2
+            category_regimental_support_battalions = {
+                max_organisation = 10
+                breakthrough = 0.1
+            }
             enable_tactic = tactic_backhand_blow   
 
             effect = {
@@ -200,7 +207,11 @@ superior_firepower = {
             #Armor
             enable_tactic = tactic_delay
             category_army = {
-                default_morale = 0.2
+                default_morale = 0.1
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.05
+                hard_attack = 0.05
             }
 
             effect = {
@@ -221,7 +232,7 @@ superior_firepower = {
             #Operations
             enable_tactic = tactic_tactical_withdrawal
             category_army = {
-                default_morale = 0.4
+                default_morale = 0.2
             }
             planning_decay_rate_factor = -0.1
 
@@ -297,6 +308,10 @@ grand_battleplan = {
         {
             #Artillery/Support
             coordination_bonus = 0.1
+            category_regimental_support_battalions = {
+                defense = 0.1
+                entrenchment = 0.2
+            }
             enable_tactic = tactic_overwhelming_fire
 
             effect = {
@@ -369,6 +384,10 @@ mass_assault = {
 
     ai_will_do = {
         base = 1
+        modifier = {
+            factor = 100
+            original_tag = ROM
+        }
     }
 
     tracks = {
@@ -380,7 +399,7 @@ mass_assault = {
 
     # EFFECTS
     no_supply_grace = 48
-    out_of_supply_factor = -0.10
+    out_of_supply_factor = -0.15
     enable_tactic = tactic_relentless_assault
     
 
@@ -388,7 +407,14 @@ mass_assault = {
         {
             #Infantry
             enable_tactic = tactic_human_wave_tactics
-            additional_brigade_column_size = 1
+            #additional_brigade_column_size = 1
+            infantry = {
+                combat_width = -0.2
+            }
+            category_regimental_support_battalions = {
+                supply_consumption = -0.02
+                default_morale = 0.1
+            }
 
             effect = {
                 if = {
@@ -407,8 +433,10 @@ mass_assault = {
         {
             #Artillery/Support
             enable_tactic = tactic_elastic_defense
-            out_of_supply_factor = -0.05
-            minimum_training_level = -0.05
+            #out_of_supply_factor = -0.05
+            additional_brigade_column_size = 1
+            land_reinforce_rate = 0.02
+            #minimum_training_level = -0.05
 
             effect = {
                 if = {
@@ -447,8 +475,9 @@ mass_assault = {
             #Operations
             enable_tactic = tactic_backhand_blow
             weekly_casualties_war_support = 0.001
-            minimum_training_level = -0.05
-            dig_in_speed_factor = 0.05
+            minimum_training_level = -0.1
+            supply_consumption_factor = -0.15
+            #dig_in_speed_factor = 0.05
 
             effect = {
                 if = {

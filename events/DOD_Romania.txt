@@ -2162,6 +2162,7 @@ country_event = {
 				country_exists = GER			
 			}
 			GER = {
+				set_country_flag = GER_split_CZE_with_ROM_flag
 				transfer_state = 9
 				transfer_state = 69
 				transfer_state = 75
@@ -3217,7 +3218,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {# Select German Plane
-		name = DOD_hungary.152.a
+		name = DOD_hungary.151.a
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -3269,7 +3270,7 @@ country_event = {
 	}
 
 	option = {# select italian plane
-		name = DOD_hungary.152.b
+		name = DOD_hungary.151.b
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -3321,7 +3322,7 @@ country_event = {
 	}
 
 	option = {# select french plane
-		name = DOD_hungary.152.c
+		name = DOD_hungary.151.c
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -3373,7 +3374,7 @@ country_event = {
 		FRA = { country_event = DOD_romania.154 }	
 	}
 	option = {# select british plane
-		name = DOD_hungary.152.d
+		name = DOD_hungary.151.d
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -3424,7 +3425,7 @@ country_event = {
 		ENG = { country_event = DOD_romania.154 }	
 	}
 	option = {# select american plane
-		name = DOD_hungary.152.e
+		name = DOD_hungary.151.e
 		ai_chance = {
 			factor = 30
 			modifier = {

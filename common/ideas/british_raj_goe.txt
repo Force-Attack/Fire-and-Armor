@@ -3130,7 +3130,44 @@ ideas = {
 				war_support_weekly = 0.005
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+independent_rule_occupation_law_fake_idea = { #Used for tooltip purposes
+			name = independent_rule
+			removal_cost = -1
+				
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				resistance_target 				= -0.1
+				compliance_gain 				=  0.03
+				required_garrison_factor 		= -0.5
+				resistance_damage_to_garrison	= -0.5
+				local_resources 				= -0.35
+				local_factories 				= -0.35
+			}
+		}
+
+princely_subjugation_occupation_law_fake_idea = { #Used for tooltip purposes
+			name = princely_subjugation
+			removal_cost = -1
+				
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				resistance_target 				= 0.60
+				compliance_gain 				= -0.10
+				required_garrison_factor 		= 0.15
+				resistance_damage_to_garrison 	= -0.10
+				local_factories 				= 0.60
+				local_resources 				= 0.60
+			}
+		}
+}
 
 	materiel_manufacturer = {
 		idea_RAJ_ammunition_factory_khadki = {

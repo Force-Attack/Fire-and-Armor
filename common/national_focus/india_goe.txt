@@ -1772,15 +1772,23 @@ focus_tree = {
                 #division_names_group = NAMELIST_ID # optional
                 priority = 1 # optional 
                 template_counter = 108 # optional
+                override_model = RAJ_elephantry_entity
                 regiments = {
+                    infantry = { x = 0 y = 0 }
+                    infantry = { x = 0 y = 1 }
+                    infantry = { x = 0 y = 2 }
+                    infantry = { x = 0 y = 3 }
+                    infantry = { x = 1 y = 0 }
+                    infantry = { x = 1 y = 1 }
+                    infantry = { x = 1 y = 2 }
+                    infantry = { x = 1 y = 3 }
+                    artillery_brigade = { x = 2 y = 0 }
+                    artillery_brigade = { x = 2 y = 1 }
+                    artillery_brigade = { x = 2 y = 2 }
+                    artillery_brigade = { x = 2 y = 3 }
+                }
+                support = {
                     elephantry = { x = 0 y = 0 }
-                    elephantry = { x = 0 y = 1 }
-                    elephantry = { x = 0 y = 2 }
-                    elephantry = { x = 0 y = 3 }
-                    elephantry = { x = 1 y = 0 }
-                    elephantry = { x = 1 y = 1 }
-                    elephantry = { x = 1 y = 2 }
-                    elephantry = { x = 1 y = 3 }
                 }
                 #support = {
                 #    artillery = { x = 0 y = 0 }
@@ -15368,25 +15376,13 @@ focus_tree = {
     focus = {
         id = RAJ_tryst_with_destiny
         icon = {
-            trigger = {
+            GFX_focus_RAJ_tryst_with_destiny_BAN = {
                 tag = BAN
             }
-            value = GFX_focus_RAJ_tryst_with_destiny_BAN
-        }
-        icon = {
-            trigger = {
+            GFX_focus_RAJ_tryst_with_destiny_PAK = {
                 tag = PAK
             }
-            value = GFX_focus_RAJ_tryst_with_destiny_PAK
-        }
-        icon = {
-            trigger = {
-                NOT = {
-                    tag = PAK
-                    tag = BAN
-                }
-            }
-            value = GFX_focus_RAJ_tryst_with_destiny
+            GFX_focus_RAJ_tryst_with_destiny = yes
         } 
         prerequisite = { focus = RAJ_united_bengal focus = RAJ_eastern_pakistan focus = RAJ_a_secular_state }
         x = 2

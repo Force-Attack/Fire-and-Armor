@@ -3,7 +3,7 @@ technologies = {
 	basic_machine_tools = {
 	
 		production_factory_max_efficiency_factor = 0.1
-
+		equipment_conversion_speed = 0.2
 		
 		path = {
 			leads_to_tech = improved_machine_tools 
@@ -41,6 +41,7 @@ technologies = {
 	improved_machine_tools = {
 	
 		production_factory_max_efficiency_factor = 0.1
+		equipment_conversion_speed = 0.2
 
 		path = {
 			leads_to_tech = advanced_machine_tools 
@@ -78,6 +79,7 @@ technologies = {
 	advanced_machine_tools = {
 	
 		production_factory_max_efficiency_factor = 0.1
+		equipment_conversion_speed = 0.2
 		
 		path = {
 			leads_to_tech = assembly_line_production 
@@ -110,11 +112,7 @@ technologies = {
 	assembly_line_production = {
 	
 		production_factory_max_efficiency_factor = 0.1
-		
-		#path = {
-		#	leads_to_tech = improved_machine_tools 
-		#	research_cost_coeff = 1
-		#}
+		equipment_conversion_speed = 0.2
 		
 		path = {
 			leads_to_tech = flexible_line
@@ -214,15 +212,10 @@ technologies = {
 			cat_production
 		}
 	}
-
-	#Conversion branch - Enabled in DoD
+#Conversion branch - Enabled in DoD - Repurposed for Coal Energy Gain in NCNS - To be replaced in future
 	improved_equipment_conversion = {
-	
-		equipment_conversion_speed = 0.40
-
-		allow_branch = {
-			has_dlc = "Death or Dishonor"
-		}
+		energy_gain_factor = 0.15
+		#equipment_conversion_speed = 0.40
 
 		path = {
 			leads_to_tech = advanced_equipment_conversion
@@ -239,27 +232,34 @@ technologies = {
 
 		ai_will_do = {
 			factor = 1
-
+			
 			modifier = {
-				factor = 2
-				date > "1937.1.1"
+				factor = 10
+			
+				has_resources_in_country = {
+					resource = coal
+					amount > 0
+					only_imported = yes
+				}
 			}
 
 			modifier = {
-				factor = 0
-				NOT = { has_government = fascism }
+				factor = 5
+				energy_ratio < 0.9
 			}
 		}
 		
 		categories = {
 			industry
 			cat_production
+			construction_tech
+			excavation_tech		
 		}
 	}
 	
 	advanced_equipment_conversion = {
-		
-		equipment_conversion_speed = 0.40
+		energy_gain_factor = 0.15
+		#equipment_conversion_speed = 0.40
 
 		research_cost = 2
 		start_year = 1939
@@ -271,23 +271,33 @@ technologies = {
 		
 		ai_will_do = {
 			factor = 1
-
+			
 			modifier = {
-				factor = 2
-				date > "1937.1.1"
+				factor = 5
+			
+				has_resources_in_country = {
+					resource = coal
+					amount > 0
+					only_imported = yes
+				}
 			}
-
+			
 			modifier = {
-				factor = 0
-				NOT = { has_government = fascism }
+				factor = 5
+				energy_ratio < 0.9
 			}
 		}
 		
 		categories = {
 			industry
 			cat_production
+			construction_tech
+			excavation_tech	
 		}
 	}
+
+	###############
+
 
 	###############
 	concentrated_industry = {
@@ -319,20 +329,14 @@ technologies = {
 				factor = 2
 				NOT = { tag = GER }
 			}
-			
+
 			modifier = {
 				factor = 2
-				tag = USA
-			}
-			
-			modifier = {
-				factor = 2
-				tag = ENG
-			}
-			
-			modifier = {
-				factor = 2
-				tag = JAP
+				OR = {
+					tag = USA
+					tag = ENG
+					tag = JAP
+				}
 			}
 
 			modifier = {
@@ -544,9 +548,13 @@ technologies = {
 
 			modifier = {
 				factor = 2
-				tag = GER
+				NOT = {
+					tag = USA
+					tag = ENG
+					tag = JAP
+				}
 			}
-			
+
 			modifier = {
 				factor = 0.25
 				tag = USA
@@ -2065,6 +2073,7 @@ aluminum_production_4 = {
 	excavation1 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2095,6 +2104,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2107,6 +2117,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}
@@ -2152,6 +2163,7 @@ aluminum_production_4 = {
 	excavation2 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2184,6 +2196,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2196,6 +2209,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}
@@ -2252,6 +2266,7 @@ aluminum_production_4 = {
 	excavation3 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2283,6 +2298,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2295,6 +2311,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}
@@ -2347,6 +2364,7 @@ aluminum_production_4 = {
 	excavation4 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2378,6 +2396,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2390,6 +2409,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}
@@ -2433,6 +2453,7 @@ aluminum_production_4 = {
 	excavation5 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2464,6 +2485,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2476,6 +2498,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}

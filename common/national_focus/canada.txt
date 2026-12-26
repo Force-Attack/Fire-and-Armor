@@ -384,10 +384,6 @@ focus_tree = {
 
 		ai_will_do = {
 			factor = 24
-			modifier = {
-				factor = 3
-				has_completed_focus = CAN_crown_corporations
-			}
 		}
 
 		available = {
@@ -981,7 +977,7 @@ focus_tree = {
 		
 
 		available = {
-			threat = 0.1
+			threat > 0.1
 		#	OR = {
 			#	has_war = yes
 			#	has_government = fascism
@@ -2453,9 +2449,7 @@ focus_tree = {
 				name = air_doctrine
 				cost_reduction = 0.5
 				uses = 2
-				technology = massed_bomber_formations
-				technology = strategic_destruction
-				technology = infiltration_bombing
+				category = air_doctrine
 			}
 		}
 	}
@@ -2638,13 +2632,16 @@ focus_tree = {
 					name = artillery_bonus
 					bonus = 1
 					uses = 1
-					category = naval_gunnery_tech
+					category = naval_artillery
 				}
 				add_tech_bonus = {
 					name = artillery_bonus
 					bonus = 1
 					uses = 2
-					category = naval_shell_tech
+					technology = basic_light_shell
+					technology = improved_light_shell
+					technology = basic_heavy_shell
+					technology = improved_heavy_shell
 				}
 				add_tech_bonus = {
 					name = SPR_navy_modernization
@@ -2698,7 +2695,7 @@ focus_tree = {
 					name = industrial_bonus
 					bonus = 2
 					uses = 1
-					category = naval_armor_tech
+					category = naval_armor
 				}						
 			}	
 		}
@@ -2977,7 +2974,9 @@ focus_tree = {
 					name = SPR_navy_modernization
 					bonus = 1
 					uses = 1
-					category = damage_control_tech
+					technology = damage_control_1
+					technology = damage_control_2
+					technology = damage_control_3
 				}																		
 			}					
 		}
@@ -3064,7 +3063,6 @@ focus_tree = {
 				name = cruiser_bonus
 				bonus = 1.0
 				uses = 2
-				category = cl_tech
 				category = ca_tech
 			}
 		}
@@ -3201,9 +3199,10 @@ focus_tree = {
 		}
 		
 		available = {
-			ENG = {
-				has_government = neutrality
-			}
+			is_ai = no
+			#ENG = {
+			#	has_government = neutrality
+			#}
 			OR = {
 				is_subject_of = ENG
 				is_in_faction_with = ENG
@@ -4037,8 +4036,8 @@ focus_tree = {
 					OR = {
 						owns_state = 468
 						AND = {
-							QBC = { exists = yes }
-							QBC = { is_subject_of = CAN }
+							QUE = { exists = yes }
+							QUE = { is_subject_of = CAN }
 						}
 					}
 				}
@@ -4674,21 +4673,6 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = CAN_state_manpower_tt
 			hidden_effect = {
-				every_owned_state = {
-					limit = {
-						OR = {
-							state = 466
-							state = 861
-							state = 860
-							state = 863
-							state = 862
-							state = 468
-						}
-					}
-					remove_dynamic_modifier = {
-						modifier = quebec_conscription_crisis
-					}
-				}
 			}
 			add_stability = -0.1
 			add_political_power = -75
@@ -7936,7 +7920,7 @@ focus_tree = {
 				has_completed_focus = r56_CAN_forge_our_own_future
 				has_completed_focus = r56_CAN_emergency_assembly
 			}
-			QBC = {
+			QUE = {
 				exists = yes
 				NOT = {
 					is_subject_of = ROOT
@@ -7947,7 +7931,7 @@ focus_tree = {
 		completion_reward = {
 			create_wargoal = {
 				type = annex_everything
-				target = QBC
+				target = QUE
 				expire = 0
 			} 
 		}

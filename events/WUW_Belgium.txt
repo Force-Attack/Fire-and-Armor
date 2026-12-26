@@ -3203,3 +3203,56 @@ country_event = { #Cockerill
 		}
 	}
 }
+# --- added from vanilla 1.20 ---
+country_event = { #To EU member: the Union invests in their industry
+	id = ww_BEL_event_diplomatic.38
+	title = ww_BEL_event_diplomatic.38.t
+	desc = ww_BEL_event_diplomatic.38.desc
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = { #Excellent
+		name = ww_BEL_event_diplomatic.38.a
+		ai_chance = {
+			base = 100
+		}
+
+		set_temp_variable = { BEL_eu_investment_paid = 0 } #has to be read before the state flag is cleared below
+		if = {
+			limit = {
+				any_owned_state = {
+					has_state_flag = BEL_eu_investment_target
+					is_controlled_by = PREV #mirrors the random_owned_controlled_state that actually builds
+				}
+			}
+			set_temp_variable = { BEL_eu_investment_paid = 1 }
+		}
+
+		random_owned_controlled_state = {
+			limit = {
+				has_state_flag = BEL_eu_investment_target
+			}
+			clr_state_flag = BEL_eu_investment_target
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+
+		if = { #only mark them invested if a state actually qualified and got the buildings
+			limit = {
+				check_variable = { BEL_eu_investment_paid > 0 }
+			}
+			set_country_flag = BEL_received_eu_investment_flag
+			add_opinion_modifier = { target = FROM modifier = BEL_eu_industrial_investment }
+		}
+	}
+}

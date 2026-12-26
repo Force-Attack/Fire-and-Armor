@@ -61,7 +61,6 @@ TUR_historical_plan = {
 		TUR_utilize_foreign_capital			#35
 		TUR_the_second_five_year_plan		#35
 		TUR_embrace_military_tradition		#35
-		TUR_expand_the_university_education_network	#35
 		TUR_the_guardians_of_kemalism		#35
 		TUR_assess_our_future				#35
 		TUR_peace_in_the_world				#35
@@ -80,7 +79,6 @@ TUR_historical_plan = {
 		TUR_the_anglo_turkish_agreement		#may 1939	-35
 		TUR_the_hatay_issue					#July 1939		-35
 		TUR_turk_ulusu						#70			- logical choice after
-		TUR_the_pontic_redoubt				#35
 		TUR_renew_the_turkish_soviet_non_aggression_pact	#35
 		TUR_the_batumi_accord				#70
 		TUR_the_chester_concession			#70 non-historical, but what can I do to increase the length of the tree? - Fantom

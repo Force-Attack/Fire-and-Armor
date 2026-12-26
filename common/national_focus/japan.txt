@@ -366,12 +366,6 @@
 			}
 			if = {
 				limit = {
-					MAN = { has_idea = MAN_kwantung_veto_r56 }
-				}
-				MAN = { remove_ideas = MAN_kwantung_veto_r56 }
-			}
-			if = {
-				limit = {
 					any_state = {
 						is_controlled_by = ROOT
 						is_core_of = KOR
@@ -379,16 +373,6 @@
 				}
 				release = KOR
 				set_autonomy = { target = KOR autonomy_state = autonomy_free }
-			}
-			if = {
-				limit = {
-					any_state = {
-						is_controlled_by = ROOT
-						is_core_of = NKR
-					}
-				}
-				release = NKR
-				set_autonomy = { target = NKR autonomy_state = autonomy_free }
 			}
 			hidden_effect = {
 				division_template = { name = "Kōdō Tai" division_names_group = JAP_INF_01 is_locked = no regiments = { infantry = { x = 0 y = 0 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } }
@@ -626,7 +610,6 @@
 				idea = JAP_civil_service
 				days = 730
 			}
-			add_ideas = censored_press
 			if = {
 				limit = {
 					communism > 0.8
@@ -1240,23 +1223,6 @@
 			}
 			if = {
 				limit = {
-					TNG = {
-						NOT = {
-							is_in_faction_with = ROOT
-							has_war_with = ROOT
-						}
-					}
-				}
-				JAP = {
-					create_wargoal = {
-						target = TNG
-						expire = 0
-						type = annex_everything
-					}
-				}
-			}				
-			if = {
-				limit = {
 					SHX = {
 						NOT = {
 							is_in_faction_with = ROOT
@@ -1547,7 +1513,6 @@
 							OR = {
 								original_tag = MAN
 								original_tag = KOR
-								original_tag = NKR
 							}
 							is_subject_of = ROOT
 						}
@@ -2688,7 +2653,7 @@
 
 		completion_reward = {
 			SOV = { country_event = { id = wtt_japan.11 } }
-			unlock_decision_tooltip = develop_north_sakhalin_oil_deposits
+			unlock_decision_tooltip = JAP_develop_north_sakhalin_oil_deposits
 		}
 		search_filters = { FOCUS_FILTER_OIL FOCUS_FILTER_POLITICAL }
 	}
@@ -3299,48 +3264,6 @@
 					generator = { 671 670 286 741 924 925 926 927 928 }
 				}
 			}
-			if = {
-				limit = {
-					OR = {
-						671 = {
-							is_controlled_by = FRI
-						}
-						670 = {
-							is_controlled_by = FRI
-						}
-						286 = {
-							is_controlled_by = FRI
-						}
-						741 = {
-							is_controlled_by = FRI
-						}
-						924 = {
-							is_controlled_by = FRI
-						}
-						925 = {
-							is_controlled_by = FRI
-						}
-						926 = {
-							is_controlled_by = FRI
-						}
-						918 = {
-							is_controlled_by = FRI
-						}
-						928 = {
-							is_controlled_by = FRI
-						}
-					}
-					NOT = { has_wargoal_against = FRI }
-					NOT = { has_war_with = FRI }
-				}
-				#Might be generating on states FRI does not own, but not worth the time to get it exact. Should have no gameplay impact.
-				create_wargoal = {
-					target = FRI
-					expire = 0
-					type = take_state_focus
-					generator = { 671 670 286 741 924 925 926 927 928 }
-				}
-			}
 			if = { #AI handicap idea and equipment so they can pull this off
 				limit = {
 						check_variable = { global.r56_var_multiplayer < 1 } #You don't get a handicap in MP
@@ -3350,23 +3273,20 @@
 					}
 					OR = {
 						PHI = {
-							exists = YES
+							exists = yes
 						}
 						INS = {
-							exists = YES
+							exists = yes
 						}
 						MAL = {
-							exists = YES
-						}
-						FRI = {
-							exists = YES
+							exists = yes
 						}
 					}
 					AND = { #don't make it harder for a player
 						if = {
 							limit = {
 								PHI = {
-									exists = YES
+									exists = yes
 								}
 							}
 							PHI = {
@@ -3376,7 +3296,7 @@
 						if = {
 							limit = {
 								MAL = {
-									exists = YES
+									exists = yes
 								}
 							}
 							MAL = {
@@ -3386,20 +3306,10 @@
 						if = {
 							limit = {
 								INS = {
-									exists = YES
+									exists = yes
 								}
 							}
 							INS = {
-								is_ai = yes
-							}	
-						}
-						if = {
-							limit = {
-								FRI = {
-									exists = YES
-								}
-							}
-							FRI = {
 								is_ai = yes
 							}	
 						}
@@ -4183,7 +4093,7 @@
 				limit = {
 					has_completed_focus = JAP_purge_the_kodoha_faction
 				}
-			retire_character = JAP_Okada_Keisuke
+			retire_character = JAP_keisuke_okada
 			create_country_leader = {
 				name = "Fumimaro Konoe"
 				desc = ""
@@ -4695,7 +4605,7 @@
 			    long_name = JAP_neutrality_party_kodoha_long
 			    name = JAP_neutrality_party_kodoha
 			}
-			retire_character = JAP_Okada_Keisuke
+			retire_character = JAP_keisuke_okada
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -5128,12 +5038,6 @@
                 uses = 1
 				category = land_doctrine
 			}
-            add_tech_bonus = {
-                name = infantry_artillery_bonus
-                bonus = 3
-                uses = 1
-                category = winter_clothing_tech
-            }				
 			every_owned_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
@@ -5965,16 +5869,6 @@
 					release = KOR
 					set_autonomy = { target = KOR autonomy_state = autonomy_free }
 				}
-				if = {
-					limit = {
-						any_state = {
-							is_controlled_by = ROOT
-							is_core_of = NKR
-						}
-					}
-					release = NKR
-					set_autonomy = { target = NKR autonomy_state = autonomy_free }
-				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_TFV_AUTONOMY FOCUS_FILTER_POLITICAL }
@@ -6756,6 +6650,9 @@
 						has_government = democratic
 						is_in_faction_with = JAP
 						controls_state = 289
+						controls_state = 1076
+						controls_state = 1077
+						controls_state = 1078
 						controls_state = 868
 						controls_state = 869
 					}
@@ -6944,9 +6841,7 @@
 						original_tag = SIA
 					}
 				}
-				add_timed_idea = {
-					idea = JAP_joint_civilian_investment_idea
-				}
+				add_ideas = JAP_joint_civilian_investment_idea
 			}
 		}
 	}
@@ -7733,7 +7628,6 @@
 
 		available = {
 			NOT = { has_war_with = KOR }
-			NOT = { has_war_with = NKR }
 		}
 		bypass = {
 			is_in_faction_with = KOR
@@ -7748,26 +7642,11 @@
 			}
 			else_if = {
 				limit = {
-					country_exists = NKR
-					has_government = democratic
-				}
-				NKR = { country_event = generic.5 }
-			}
-			else_if = {
-				limit = {
 					country_exists = KOR
 					NOT = { has_government = democratic }
 					is_subject = no
 				}
 				KOR = { add_timed_idea = { idea = democratic_influence days = 360 } }
-			}
-			else_if = {
-				limit = {
-					country_exists = NKR
-					NOT = { has_government = democratic }
-					is_subject = no
-				}
-				NKR = { add_timed_idea = { idea = democratic_influence days = 360 } }
 			}
 			else_if = {
 				limit = {
@@ -7778,7 +7657,6 @@
 					has_full_control_of_state = 919
 					has_full_control_of_state = 920
 					KOR = { exists = no }
-					NKR = { exists = no }
 				}
 				activate_mission_tooltip = JAP_release_korea
 				set_country_flag = JAP_release_korea_activate
@@ -8806,7 +8684,7 @@
 					name = armor_bonus
 					bonus = 1.0
 					uses = 3
-					category = armor_variant_tech
+					category = armor
 				}
 			}
 		}
@@ -9268,7 +9146,7 @@
 					name = JAP_rethink_armor_design
 					bonus = 1
 					uses = 2
-					category = armor_variant_tech
+					category = armor
 				}
 			}
 		}
@@ -10243,7 +10121,7 @@
 					name = industrial_bonus
 					bonus = 1
 					uses = 1
-					category = naval_armor_tech
+					category = naval_armor
 				}
 				add_tech_bonus = {
 					name = SPR_navy_modernization
@@ -10459,7 +10337,7 @@
 				name = JAP_cruiser_modernization
 				bonus = 3
 				uses = 1
-				category = cl_tech
+				category = ca_tech
 
 			}
 			add_tech_bonus = {
@@ -10574,7 +10452,7 @@
 					name = SPR_navy_modernization
 					bonus = 1
 					uses = 1
-					category = torpedo_equipment
+					category = cat_torpedoes
 					technology = basic_submarine_snorkel
 					technology = improved_submarine_snorkel	
 				}

@@ -3340,7 +3340,7 @@ continuous_focus_position = { x = 5950 y = 2800 }
 				prioritize = { 994 }
 				limit = {									
 					free_building_slots = {
-						building = c
+						building = industrial_complex
 						size > 0
 						include_locked = yes
 					}
@@ -3510,7 +3510,7 @@ continuous_focus_position = { x = 5950 y = 2800 }
 
 		completion_reward = {
 			315 = {
-				set_state_category = megaopolis
+				set_state_category = megalopolis
 			}
 			315 = {
 				add_building_construction = {
@@ -4437,7 +4437,7 @@ continuous_focus_position = { x = 5950 y = 2800 }
 				name = CUB_a_cruiser_navy
 				bonus = 1
 				uses = 1
-				category = cl_tech
+				category = ca_tech
 			}
 			if = {
 				limit = {
@@ -4447,7 +4447,9 @@ continuous_focus_position = { x = 5950 y = 2800 }
 					name = SPR_navy_modernization
 					bonus = 1
 					uses = 1
-					category = damage_control_tech
+					technology = damage_control_1
+					technology = damage_control_2
+					technology = damage_control_3
 					
 				}					
 			}
@@ -4615,7 +4617,7 @@ continuous_focus_position = { x = 5950 y = 2800 }
 				name = CUB_strike_force
 				bonus = 1
 				uses = 1
-				category = cl_tech
+				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = CUB_strike_force

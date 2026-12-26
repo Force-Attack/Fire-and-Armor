@@ -4999,22 +4999,6 @@ focus_tree = {
 				}
 			}
 
-			IF = {
-				limit = {
-					AND = {
-						has_dlc = "La Resistance"
-						POR = {
-							has_completed_focus = POR_concordat_with_the_holy_see
-						}
-					}
-				}
-				POR = {
-					add_opinion_modifier = {
-						target = ROOT
-						modifier = embraced_catholicism
-					}
-				}
-			}
 
 			IF = {
 				limit = {
@@ -7299,22 +7283,7 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					FRA = {
-						exists = yes
-						is_subject = no
-						has_completed_focus = FRA_strengthen_the_little_entente
-					}
-				}
-				FRA = { country_event = { id = DOD_hungary.30 } }
-			}
-			IF = {
-				limit = {
 					country_exists = ROM
-					OR = {
-						FRA = { NOT = { has_completed_focus = FRA_strengthen_the_little_entente } }
-						FRA = { exists = no }
-						FRA = { is_subject = yes }
-					}
 				}
 				ROM = { country_event = { id = DOD_hungary.30 } }
 			}
@@ -8327,30 +8296,10 @@ focus_tree = {
 
 			add_threat = 1
 
-			IF = {
-				limit = {
-					FRA = {
-						has_completed_focus = FRA_strengthen_the_little_entente
-						exists = yes
-						is_subject = no
-					}
-				}
-				FRA = {
-					country_event = {
-						id = DOD_hungary.40
-						days = 1
-					}
-				}
-			}
 
 			IF = {
 				limit = {
 					OR = {
-						NOT = {
-							FRA = {
-								has_completed_focus = FRA_strengthen_the_little_entente
-							}
-						}
 						FRA = {
 							exists = no
 						}
@@ -16422,13 +16371,6 @@ focus_tree = {
 							is_puppet = yes
 						}
 					}
-					FRA = {
-						OR = {
-							exists = no
-							is_puppet = yes
-							NOT = { has_completed_focus = FRA_strengthen_the_little_entente }
-						}
-					}
 				}
 			}
 		}
@@ -16442,18 +16384,7 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = {
-				limit = {
-					FRA = { has_completed_focus = FRA_strengthen_the_little_entente }
-				}
-				FRA = { country_event = DOD_hungary.140 }
-			}
-			IF = {
-				limit = {
-					NOT = { FRA = { has_completed_focus = FRA_strengthen_the_little_entente } }
-				}
-				ROM = { country_event = DOD_hungary.140 }
-			}
+			ROM = { country_event = DOD_hungary.140 }
 
 			custom_effect_tooltip = HUN_bled_agreement_custom_effect_tooltip
 
@@ -20525,7 +20456,6 @@ focus_tree = {
 				name = wuw_HUN_cruiser_investments
 				bonus = 1.0
 				uses = 2
-				category = cl_tech
 				category = ca_tech
 			}
 

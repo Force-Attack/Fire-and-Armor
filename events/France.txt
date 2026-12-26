@@ -406,19 +406,6 @@ country_event = {
 				}
 				
 			}
-			if = {
-				limit = {
-					country_exists = WLL
-				}
-				FRA = {
-					create_wargoal = {
-						type = take_state_focus
-						target = WLL
-						generator = { 34 965 }
-					}			
-				}
-				
-			}			
 		}
 		hidden_effect = { FRA = { country_event = { id = france.115 } } }
 	}
@@ -473,16 +460,6 @@ country_event = {
 			create_wargoal = {
 				type = take_state_focus
 				target = BEL
-				generator = { 34 965 }
-			}			
-		}
-		if = {
-			limit = {
-				country_exists = WLL
-			}
-			create_wargoal = {
-				type = take_state_focus
-				target = WLL
 				generator = { 34 965 }
 			}			
 		}
@@ -727,24 +704,6 @@ country_event = {
 				country_event = { days = 1 id = france.139 }
 			}
 		}
-		if = {
-			limit = {
-				country_exists = FLA
-			}
-			create_wargoal = {
-				type = annex_everything
-				target = FLA
-			}			
-		}		
-		if = {
-			limit = {
-				country_exists = WLL
-			}
-			create_wargoal = {
-				type = annex_everything
-				target = WLL
-			}			
-		}		
 	}
 }
 
@@ -1740,14 +1699,6 @@ country_event = {
 		name = lar_split_belgium.1.a #agree
 		ai_chance = {
 			factor = 50
-			modifier = {
-				tag = WLL
-				factor = 10
-			}
-			modifier = {
-				tag = FLA
-				factor = 10
-			}			
 		}
 		FRA = {
 			country_event = france.156
@@ -1882,9 +1833,6 @@ country_event = {
 	trigger = {
 		OR = {
 			owns_state = 6
-			FLA = {
-				is_puppet_of = FRA
-			}
 			owns_state = 965
 		}
 		has_completed_focus = FRA_split_belgium
@@ -1921,38 +1869,6 @@ country_event = {
 			GER = {
 				transfer_state = 965
 				add_state_core = 965
-			}
-		}
-		if = {
-			limit = {
-				country_exists = FLA 
-			}
-			GER = {
-				puppet = FLA
-			}			
-		}
-		if = {
-			limit = {
-				owns_state = 6
-			}
-			FLA = {
-				set_state_owner = 6
-				set_state_controller = 6
-			}
-			GER = {
-				puppet = FLA
-			}			
-		}
-		if = {			
-			limit = {
-				owns_state = 6	
-			}
-			FLA = {
-				set_state_owner = 6
-				set_state_controller = 6
-			}				
-			GER = {
-				puppet = FLA
 			}
 		}
 		34 = {
@@ -2265,6 +2181,7 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			set_global_flag = FRA_capitulation_event_fired
+			set_global_flag = achievement_france_surrender #read by on_actions, as in vanilla
 		}
 	}
 
@@ -2398,9 +2315,6 @@ country_event = {
 		save_global_event_target_as = free_france
 		custom_effect_tooltip = france.10.b_tt
 		set_global_flag = fall_of_france
-		FRI = {
-			country_event = frenchindochina.4
-		}
 
 		#Swiss event regarding hiding French soldiers in there after the Fall of France
 		hidden_effect = {	#linked with Fall of France, so replaced it here instead of own trigger - Fantom
@@ -2759,9 +2673,6 @@ country_event = {
 		hidden_effect =  {
 			FRA = { country_event = { id = france.20 days = 1 } }
 		}
-		FRI = {
-			country_event = frenchindochina.4
-		}
 	}
 	option = { # Agree - Fascism - LaR
 		name = france.14.a
@@ -2966,9 +2877,6 @@ country_event = {
 					set_nationality = PREV.PREV
 				}
 			}
-		}
-		FRI = {
-			country_event = frenchindochina.4
 		}
 		#put this below the transfer of De Gaulle.
 		FRA = {

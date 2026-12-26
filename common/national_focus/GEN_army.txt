@@ -704,26 +704,10 @@ shared_focus = {
 		army_experience = 25
 		if = {
 			limit = {
-				original_tag = ROM
-			}
-			ROM_gheorghe_manoliu = {
-				add_field_marshal_role = {
-					skill = 4
-					attack_skill = 3
-					defense_skill = 4
-					planning_skill = 2
-					logistics_skill = 3
-				}
-				add_unit_leader_trait = inflexible_strategist
-				add_unit_leader_trait = career_officer
-			}
-		}
-		if = {
-			limit = {
 				original_tag = RAJ
 			}
 			RAJ_frank_messervy = {
-				add_general_role = {
+				add_corps_commander_role = {
 					skill = 3
 					attack_skill = 2
 					defense_skill = 2
@@ -734,7 +718,7 @@ shared_focus = {
 				add_unit_leader_trait = career_officer
 			}
 			RAJ_lakshmi_sahgal = {
-				add_general_role = {
+				add_corps_commander_role = {
 					skill = 3
 					attack_skill = 2
 					defense_skill = 4

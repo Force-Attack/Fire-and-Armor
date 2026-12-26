@@ -170,8 +170,4 @@ spriteTypes = {
 	
 	#For Canada when TFV is enabled
 	
-	spriteType = {
-		name = "GFX_idea_CAN_quebec_resistance"
-		texturefile = "gfx/interface/ideas/CAN_anti_conscription.dds"
-	}
 }

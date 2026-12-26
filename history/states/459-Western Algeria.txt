@@ -6,6 +6,7 @@ state={
 	state_category = town
 	
 	resources={
+		coal = 2
 		steel=65 # was:26 was: 36
 	}
 

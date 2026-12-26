@@ -15,11 +15,7 @@ AUS_historical_plan = {
 	abort = {
 		OR = {
 			has_country_leader = {
-				character = AUS_josef_leopold
-				ruling_only = yes
-			}
-			has_country_leader = {
-				character = AUS_arthur_seyss_inquart
+				character = AUS_arthur_seyss-inquart
 				ruling_only = yes
 			}
 		}
@@ -49,10 +45,6 @@ AUS_historical_plan = {
 	}
 
 	focus_factors = {
-		AUS_look_west = 0
-		AUS_accept_inevitable = 0
-		AUS_past_glories = 0
-		AUS_empower_the_heimatblock = 0 
 	}
 
 	#Keep small, as it is used as a factor for some things, such as research needs.

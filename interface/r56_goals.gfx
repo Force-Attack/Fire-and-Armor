@@ -76,10 +76,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_saudi_arabia.dds"
 	}
 	SpriteType = {
-		name = "GFX_focus_generic_attack_saudi_arabia"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_saudi_arabia.dds"
-	}
-	SpriteType = {
 		name = "GFX_focus_generic_attack_communist_spain_focus"
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_spain.dds"
 	}
@@ -1177,10 +1173,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_machinery.dds"
 	}
 	SpriteType = {
-		name = "GFX_goal_generic_socdem"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_socdem.dds"
-	}
-	SpriteType = {
 		name = "GFX_goal_generic_socdem_2"
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_socdem_2.dds"
 	}
@@ -1239,14 +1231,6 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_goal_generic_attack_bolivia"
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_bolivia.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_generic_attack_brazil"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_brazil.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_generic_attack_bulgaria"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_bulgaria.dds"
 	}
 	SpriteType = {
 		name = "GFX_goal_generic_attack_chile"
@@ -1437,10 +1421,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_uruguay.dds"
 	}
 	SpriteType = {
-		name = "GFX_goal_generic_attack_venezuela"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_venezuela.dds"
-	}
-	SpriteType = {
 		name = "GFX_goal_generic_attack_yugoslavia"
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_attack_yugoslavia.dds"
 	}
@@ -1546,10 +1526,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_befriend_haiti.dds"
 	}
 	SpriteType = {
-		name = "GFX_goal_generic_befriend_hungary"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_befriend_hungary.dds"
-	}
-	SpriteType = {
 		name = "GFX_goal_generic_befriend_indochina_communist"
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_befriend_indochina_communist.dds"
 	}
@@ -1648,10 +1624,6 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_goal_generic_befriend_uruguay"
 		texturefile = "gfx/interface/goals/generic/r56_goal_generic_befriend_uruguay.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_generic_befriend_venezuela"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_befriend_venezuela.dds"
 	}
 	SpriteType = {
 		name = "GFX_goal_generic_befriend_yugoslavia"
@@ -2506,18 +2478,6 @@ spriteTypes = {
 		name = "GFX_goal_ALG_coa_navy"
 		texturefile = "gfx/interface/goals/alg/r56_goal_ALG_coa_navy.dds"
 	}
-	SpriteType = {
-		name = "GFX_goal_ALG_coa_air_force"
-		texturefile = "gfx/interface/goals/alg/r56_goal_ALG_coa_air_force.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_ALG_coa_army"
-		texturefile = "gfx/interface/goals/alg/r56_goal_ALG_coa_army.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_ALG_coa_navy"
-		texturefile = "gfx/interface/goals/alg/r56_goal_ALG_coa_navy.dds"
-	}
 
 
 ###------> ARG <><> <><> <><> <><> <><>
@@ -2549,8 +2509,6 @@ spriteTypes = {
 		name = "GFX_goal_ARG_reich"
 		texturefile = "gfx/interface/goals/arg/r56_goal_ARG_reich.dds"
 	}
-
-
 
 ###------> ARM <><> <><> <><> <><> <><>
 	SpriteType = {
@@ -2941,10 +2899,6 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_goal_AUS_ally_miklas_red"
 		texturefile = "gfx/interface/goals/aus/r56_goal_AUS_ally_miklas_red.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_AUS_ally_miklas"
-		texturefile = "gfx/interface/goals/aus/r56_goal_AUS_ally_miklas.dds"
 	}
 	SpriteType = {
 		name = "GFX_goal_AUS_hire_inquart"
@@ -3382,10 +3336,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/bul/goal_BUL_communist_industrialization.dds"
 	}
 	SpriteType = {
-		name = "GFX_goal_BUL_flags"
-		texturefile = "gfx/interface/goals/bul/goal_BUL_flags.dds"
-	}
-	SpriteType = {
 		name = "GFX_goal_BUL_appeal_to_west"
 		texturefile = "gfx/interface/goals/bul/r56_goal_BUL_appeal_to_west.dds"
 	}
@@ -3813,9 +3763,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/chi/r56_goal_CHI_lure_them_in.dds"
 	}
 
-
-
-
 ###------> CHL <><> <><> <><> <><> <><>
 	SpriteType = {
 		name = "GFX_goal_focus_chilean_deal"
@@ -4108,10 +4055,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/egy/r56_goal_EGY_monarchy.dds"
 	}
 	SpriteType = {
-		name = "GFX_goal_generic_chromium"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_chromium.dds"
-	}
-	SpriteType = {
 		name = "GFX_goal_EGY_woman_rights"
 		texturefile = "gfx/interface/goals/egy/goal_EGY_woman_rights.dds"
 	}
@@ -4124,24 +4067,12 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/egy/goal_EGY_culture_wheel.dds"
 	}
 	SpriteType = {
-		name = "GFX_goal_generic_large_fleet"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_large_fleet.dds"
-	}
-	SpriteType = {
 		name = "GFX_goal_EGY_scarab"
 		texturefile = "gfx/interface/goals/egy/goal_EGY_scarab.dds"
 	}
 	SpriteType = {
 		name = "GFX_goal_EGY_birthright"
 		texturefile = "gfx/interface/goals/egy/goal_EGY_birthright.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_generic_desert_warfare"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_desert_warfare.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_generic_royal_industry"
-		texturefile = "gfx/interface/goals/generic/r56_goal_generic_royal_industry.dds"
 	}
 	SpriteType = {
 		name = "GFX_goal_EGY_cobra"
@@ -4230,10 +4161,6 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_goal_EGY_khedive"
 		texturefile = "gfx/interface/goals/egy/r56_goal_EGY_khedive.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_EGY_monarchy"
-		texturefile = "gfx/interface/goals/egy/r56_goal_EGY_monarchy.dds"
 	}
 	SpriteType = {
 		name = "GFX_goal_EGY_africa_muslim_brotherhood"
@@ -5350,51 +5277,6 @@ spriteTypes = {
 		name = "GFX_goal_hungary_responsible_government"
 		texturefile = "gfx/interface/goals/hun/goal_hungary_responsible_government.dds"
 	}
-	SpriteType = {
-		name = "GFX_goal_hungary_alliance_with_romania"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_alliance_with_romania.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_goal_hungary_elect_franz"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_elect_franz.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_goal_hungary_elect_otto"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_elect_otto.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_goal_hungary_elect_wilhelm"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_elect_wilhelm.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_goal_hungary_hungarian_peoples_army"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_hungarian_peoples_army.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_goal_hungary_join_the_allies"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_join_the_allies.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_goal_hungary_reclaim_bukovinia"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_reclaim_bukovinia.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_goal_hungary_reclaim_the_empire"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_reclaim_the_empire.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_goal_hungary_reclaim_venetia"
-		texturefile = "gfx/interface/goals/hun/goal_hungary_reclaim_venetia.dds"
-	}
-
 
 ###------> IRE <><> <><> <><> <><> <><>
 	SpriteType = {
@@ -6088,8 +5970,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/pru/r56_goal_PRU_defend_peru.dds"
 	}
 
-
-
 	SpriteType = {
 		name = "GFX_goal_PRU_army_of_sun"
 		texturefile = "gfx/interface/goals/pru/r56_goal_PRU_army_of_sun.dds"
@@ -6335,8 +6215,6 @@ spriteTypes = {
 		name = "GFX_goal_MON_tachanka"
 		texturefile = "gfx/interface/goals/mon/r56_goal_MON_tachanka.dds"
 	}
-
-
 
 ###------> NIC <><> <><> <><> <><> <><>
 	SpriteType = {
@@ -7481,26 +7359,6 @@ spriteTypes = {
 	}
 
 ###------> SAU <><> <><> <><> <><> <><>
-	SpriteType = {
-		name = "GFX_goal_SAU_the_unifier"
-		texturefile = "gfx/interface/goals/sau/r56_goal_SAU_the_unifier.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_SAU_coa_air_force"
-		texturefile = "gfx/interface/goals/sau/r56_goal_SAU_coa_air_force.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_SAU_coa_army"
-		texturefile = "gfx/interface/goals/sau/r56_goal_SAU_coa_army.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_SAU_coa_navy"
-		texturefile = "gfx/interface/goals/sau/r56_goal_SAU_coa_navy.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_SAU_desert_diplomacy"
-		texturefile = "gfx/interface/goals/sau/r56_goal_SAU_desert_diplomacy.dds"
-	}
 
 ###------> SCA <><> <><> <><> <><> <><>
 
@@ -7525,8 +7383,6 @@ spriteTypes = {
 		name = "GFX_goal_SCO_coa_navy"
 		texturefile = "gfx/interface/goals/sco/r56_goal_SCO_coa_navy.dds"
 	}
-
-
 
 ###------> SER <><> <><> <><> <><> <><>
 spriteType = {
@@ -7619,8 +7475,6 @@ spriteType = {
 		name = "GFX_goal_vinyl_player"
 		texturefile = "gfx/interface/goals/sia/r56_goal_SIA_vinyl_player.dds"
 	}
-
-
 
 ###------> SLO <><> <><> <><> <><> <><>
 	SpriteType = {
@@ -8029,10 +7883,6 @@ spriteType = {
 	SpriteType = {
 		name = "GFX_goal_SWE_bofors_kanoner"
 		texturefile = "gfx/interface/goals/swe/r56_goal_SWE_bofors_kanoner.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_SWE_nils_flyg_socialism"
-		texturefile = "gfx/interface/goals/swe/r56_goal_SWE_nils_flyg_socialism.dds"
 	}
 	SpriteType = {
 		name = "GFX_goal_SWE_nils_flyg_socialism"
@@ -9567,16 +9417,8 @@ spriteType = {
 		texturefile = "gfx/interface/goals/pal/r56_goal_PAL_pursue_irredentism.dds"
 	}
 	SpriteType = {
-		name = "GFX_goal_PAL_revolution_realized"
-		texturefile = "gfx/interface/goals/pal/r56_goal_PAL_revolution_realized.dds"
-	}
-	SpriteType = {
 		name = "GFX_goal_PAL_the_token_of_arabistan"
 		texturefile = "gfx/interface/goals/pal/r56_goal_PAL_the_token_of_arabistan.dds"
-	}
-	SpriteType = {
-		name = "GFX_goal_PAL_with_the_desert"
-		texturefile = "gfx/interface/goals/pal/r56_goal_PAL_with_the_desert.dds"
 	}
 	SpriteType = {
 		name = "GFX_goal_PAL_with_the_desert"
@@ -9642,10 +9484,6 @@ spriteType = {
 		texturefile = "gfx/interface/goals/pal/r56_goal_PAL_jihad_maghreb.dds"
 	}
 
-	SpriteType = {
-		name = "GFX_goal_PAL_islam"
-		texturefile = "gfx/interface/goals/pal/r56_goal_PAL_islam.dds"
-	}
 
 	SpriteType = {
 		name = "GFX_goal_PAL_into_sea"
@@ -9811,8 +9649,319 @@ spriteType = {
 		name = "GFX_goal_INS_democracy"
 		textureFile = "gfx/interface/goals/ins/r56_goal_INS_democracy.dds"
 	}
+
+	spriteType = {
+		name = "GFX_goal_tfv_smiling_buddha"
+		texturefile = "gfx/interface/goals/goal_tfv_smiling_buddha.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_SAF_colonialist_crusade"
+		texturefile = "gfx/interface/goals/focus_SAF_colonialist_crusade.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_MON_regular_army"
+		texturefile = "gfx/interface/goals/focus_mongolian_army.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_MON_militant_buddhism"
+		texturefile = "gfx/interface/goals/focus_militant_buddhism.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_MON_tibet_alliance"
+		texturefile = "gfx/interface/goals/focus_tibet_alliance.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_MON_white_russians"
+		texturefile = "gfx/interface/goals/focus_whites.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_MON_russian_colony"
+		texturefile = "gfx/interface/goals/focus_russian_colony.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_MON_joint_ventures"
+		texturefile = "gfx/interface/goals/focus_joint_ventures.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_MON_white_mongolia"
+		texturefile = "gfx/interface/goals/focus_white_mongolia.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_MON_buddhism"
+		texturefile = "gfx/interface/goals/focus_buddhism.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_armed_ready"
+		texturefile = "gfx/interface/goals/focus_armed_ready.dds"			
+	}
+	spriteType = {
+        name = GFX_focus_armed_ready_shine 
+        texturefile = gfx/interface/goals/focus_armed_ready.dds
+        effectFile = gfx/FX/buttonstate.lua
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_armed_ready.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = -90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_armed_ready.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = 90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        legacy_lazy_load = no
+    }
+	SpriteType = {
+		name = "GFX_focus_conservatism"
+		texturefile = "gfx/interface/goals/focus_conservatism.dds"			
+	}
+	spriteType = {
+        name = GFX_focus_conservatism_shine 
+        texturefile = gfx/interface/goals/focus_conservatism.dds
+        effectFile = gfx/FX/buttonstate.lua
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_conservatism.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = -90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_conservatism.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = 90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        legacy_lazy_load = no
+    }
+	SpriteType = {
+		name = "GFX_focus_heralds_of_revolution"
+		texturefile = "gfx/interface/goals/focus_heralds_of_revolution.dds"			
+	}
+	spriteType = {
+        name = GFX_focus_heralds_of_revolution_shine 
+        texturefile = gfx/interface/goals/focus_heralds_of_revolution.dds
+        effectFile = gfx/FX/buttonstate.lua
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_heralds_of_revolution.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = -90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_heralds_of_revolution.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = 90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        legacy_lazy_load = no
+    }
+	SpriteType = {
+		name = "GFX_focus_liberalism"
+		texturefile = "gfx/interface/goals/focus_liberalism.dds"			
+	}
+	spriteType = {
+        name = GFX_focus_liberalism_shine 
+        texturefile = gfx/interface/goals/focus_liberalism.dds
+        effectFile = gfx/FX/buttonstate.lua
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_liberalism.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = -90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_liberalism.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = 90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        legacy_lazy_load = no
+    }
+	SpriteType = {
+		name = "GFX_focus_masters_over_all"
+		texturefile = "gfx/interface/goals/focus_masters_over_all.dds"			
+	}
+	spriteType = {
+        name = GFX_focus_masters_over_all_shine 
+        texturefile = gfx/interface/goals/focus_masters_over_all.dds
+        effectFile = gfx/FX/buttonstate.lua
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_masters_over_all.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = -90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_masters_over_all.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = 90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        legacy_lazy_load = no
+    }
+	SpriteType = {
+		name = "GFX_focus_socialism"
+		texturefile = "gfx/interface/goals/focus_socialism.dds"			
+	}
+	spriteType = {
+        name = GFX_focus_socialism_shine 
+        texturefile = gfx/interface/goals/focus_socialism.dds
+        effectFile = gfx/FX/buttonstate.lua
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_socialism.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = -90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_socialism.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = 90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        legacy_lazy_load = no
+    }
+	SpriteType = {
+		name = "GFX_focus_state_is_me"
+		texturefile = "gfx/interface/goals/focus_state_is_me.dds"			
+	}
+	spriteType = {
+        name = GFX_focus_state_is_me_shine 
+        texturefile = gfx/interface/goals/focus_state_is_me.dds
+        effectFile = gfx/FX/buttonstate.lua
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_state_is_me.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = -90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_state_is_me.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = 90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        legacy_lazy_load = no
+    }
+	SpriteType = {
+		name = "GFX_focus_will_of_people"
+		texturefile = "gfx/interface/goals/focus_will_of_people.dds"			
+	}
+	spriteType = {
+        name = GFX_focus_will_of_people_shine 
+        texturefile = gfx/interface/goals/focus_will_of_people.dds
+        effectFile = gfx/FX/buttonstate.lua
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_will_of_people.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = -90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        animation = {
+            animationmaskfile = gfx/interface/goals/focus_will_of_people.dds
+            animationtexturefile = gfx/interface/goals/shine_overlay.dds
+            animationrotation = 90.0
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0.0 y = 0.0 }
+            animationtexturescale = { x = 1.0 y = 1.0 }
+        }
+        legacy_lazy_load = no
+    }
 }
-
-
 
 #####---------------------------------------------------------------------> End

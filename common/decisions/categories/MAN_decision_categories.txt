@@ -51,3 +51,36 @@ MAN_espouse_legitimacy = {
 		has_completed_focus = MAN_chinese_leadership
 	}
 }
+# --- added from vanilla 1.20 ---
+MAN_march_on_beijing_decisions = {
+	
+	icon = GFX_decision_category_infiltration
+	priority = 100
+
+	allowed = {
+		tag = MAN
+	}
+
+	visible = {
+		has_completed_focus = MAN_tsr_the_new_beiyang_government
+	}
+
+}
+
+# --- added from vanilla 1.20 ---
+MAN_china_matters = {
+	
+	icon = GFX_decision_category_infiltration
+	priority = 100
+	allowed = {
+		tag = MAN
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = MAN_tsr_chinese_leadership
+			has_completed_focus = MAN_tsr_reclaim_the_empire
+		}
+	}
+
+}

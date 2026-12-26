@@ -1748,4 +1748,24 @@ characters={
 			}
 		}
 	}
+
+# --- added from vanilla 1.20 ---
+GRE_king_george_ii = {
+		name = GRE_king_george_ii
+		portraits = {
+			civilian = {
+				large = GFX_portrait_gre_george_ii
+				small = GFX_idea_GRE_george_ii_advisor	#unused army advisor portrait, likely intended for army chief role
+			}
+		}
+
+		#country_leader = {
+		#	expire = "1965.1.1"
+		#	ideology = despotism
+		#	traits = {
+		#		divisive_absolute_monarch
+		#	}
+		#}
+		
+	}
 }

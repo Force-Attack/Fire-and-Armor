@@ -284,12 +284,6 @@ set_country_flag = monroe_doctrine
 		tech_engineers = 1
 
 		#doctrines
-		air_superiority = 1
-		grand_battle_plan = 1
-		trench_warfare = 1
-		fleet_in_being = 1
-		battlefleet_concentration = 1
-		convoy_sailing = 1
 
 
 		#electronics
@@ -311,6 +305,10 @@ set_country_flag = monroe_doctrine
 		dispersed_industry = 1
 		dispersed_industry2 = 1
 	}
+
+	set_grand_doctrine = grand_battleplan
+	set_grand_doctrine = new_fleet_in_being
+	set_grand_doctrine = new_strategic_destruction
 	complete_special_project = {
 		project = sp:sp_air_radar
 	}
@@ -325,7 +323,6 @@ set_country_flag = monroe_doctrine
 		limit = { has_dlc = "Man the Guns" }
 		set_technology = {
 			basic_light_battery = 1
-			basic_medium_battery = 1
 		}
 	}
 }
@@ -362,7 +359,7 @@ set_popularities = {
 
 	recruit_character = ARG_roberto_maria_ortiz
 	promote_character = ARG_roberto_maria_ortiz
-	retire_character = ARG_agustín_pedro_justo
+	retire_character = ARG_agustin_pedro_justo
 }
 
 

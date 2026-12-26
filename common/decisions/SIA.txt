@@ -27,7 +27,7 @@
 #          is_good = no
 #          days_mission_timeout = 250
 #          timeout_effect = {                    
-#               country_event = siam.32
+#               country_event = r56_siam.32
 #          }
 #          complete_effect = {
 #          }
@@ -283,7 +283,7 @@ political_actions = {
 #		fire_only_once = yes
 #		
 #		complete_effect = {
-#			SOV = {country_event = siam.25}
+#			SOV = {country_event = r56_siam.25}
 #		}
 #
 #	}
@@ -365,7 +365,7 @@ political_actions = {
 #		
 #		complete_effect = {
 #			FRA = {
-#				country_event = { id = siam.21 days = 1 }
+#				country_event = { id = r56_siam.21 days = 1 }
 #			}
 #		create_faction = "People's League of Asia"
 #		declare_war_on = {
@@ -408,13 +408,6 @@ foreign_influence = {
 
 		ai_will_do = {
 			factor = 200
-			modifier = {
-				factor = 0
-				has_game_rule = {
-					rule = SIA_ai_behavior
-					option = COMMUNIST_PEASANT
-				}
-			}
 		}
 
 		visible = {
@@ -457,13 +450,6 @@ foreign_influence = {
 
 		ai_will_do = {
 			factor = 200
-			modifier = {
-				factor = 100
-				has_game_rule = {
-					rule = SIA_ai_behavior
-					option = DEMOCRATIC_LIBERAL
-				}
-			}
 		}
 
 		visible = {
@@ -493,13 +479,6 @@ foreign_influence = {
 
 		ai_will_do = {
 			factor = 200
-			modifier = {
-				factor = 100
-				has_game_rule = {
-					rule = SIA_ai_behavior
-					option = DEMOCRATIC_CONSERVATIVE
-				}
-			}
 		}
 
 		visible = {
@@ -1003,3 +982,411 @@ foreign_influence = {
 #
 #	}
 #}
+
+# --- added from vanilla 1.20 ---
+SIA_limited_war_cat = {
+SIA_limited_war_indochina = {
+		visible = {
+			always = yes
+		}
+		is_good = no
+		highlight_states = {
+			highlight_states_trigger = {
+				is_in_array = { array = ROOT.limited_war_states value = THIS }
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		available = {
+			all_of_scopes = {
+				array = ROOT.limited_war_states
+				is_controlled_by = ROOT
+			}
+		}
+		activation = {
+			always = no
+		}
+		cancel_trigger = {
+			OR = {
+				exists = no
+				has_capitulated = yes
+				surrender_progress > var:global.limited_war_surrender_threshold
+				var:limited_war_target = {
+					has_capitulated = yes
+					NOT = { original_tag = FRA }
+				}
+				# Fallback: target was defeated by someone else, so neither win nor loss exit can fire
+				var:limited_war_target = { exists = no }
+			}
+		}
+
+		days_mission_timeout = 120
+		complete_effect = {
+			country_event = { id = r56_siam.10 hours = 2 }
+		}
+
+		cancel_effect = {
+			if = {
+				limit = {
+					has_variable = var:limited_war_target
+					var:limited_war_target = {
+						OR = {
+							has_capitulated = yes
+							exists = no
+						}
+						NOT = { original_tag = FRA }
+					}
+				}
+				
+				SIA_peace_out = yes
+				set_rule = { can_join_factions = yes }
+
+				SIA_re_add_to_old_faction = yes
+				SIA_clear_limited_war_variables = yes
+			}
+			if = {
+				limit = { surrender_progress > var:global.limited_war_surrender_threshold }
+				var:limited_war_target = {
+					country_event = { id = r56_siam.15 hours = 2 }
+				}
+			}
+		}
+
+		timeout_effect = {
+			var:limited_war_target = {
+				country_event = { id = r56_siam.15 hours = 2 }
+			}
+		}
+    }
+}
+
+# --- added from vanilla 1.20 ---
+SIA_movie_theater_cat = {
+SIA_celebrating_the_constitution = {
+
+		icon = GFX_decision_SWI_no_elected_president
+		available = {
+			SIA_propaganda_poster_slot_available = yes
+		}
+
+		days_remove = constant:propaganda.SIA.default_propaganda_campaign_duration
+
+		days_re_enable = constant:propaganda.SIA.default_propaganda_campaign_cooldown
+
+		cost = SIA_propaganda_celebrating_the_constitution_cost
+
+		modifier = {
+			party_popularity_stability_factor = 0.2
+			fascism_drift = 0.03
+		}
+
+		complete_effect = {
+			set_variable = { SIA_new_propaganda_campaign = 7 }
+			set_variable = { SIA_new_propaganda_campaign_duration = constant:propaganda.SIA.default_propaganda_campaign_duration }
+			SIA_pick_propaganda_campaign_slot_effect = yes
+		}
+
+		remove_effect = {
+			set_variable = { SIA_propaganda_campaign_to_remove = 7 }
+			SIA_reset_propaganda_campaign_slot_effect = yes
+
+			set_variable = { SIA_propaganda_cost = SIA_propaganda_celebrating_the_constitution_cost }
+			set_variable = { SIA_propaganda_celebrating_the_constitution_cost = SIA_propaganda_cost }
+			clear_variable = SIA_propaganda_cost
+
+			custom_effect_tooltip = SIA_propaganda_campaign_cooldown_tt
+		}
+	}
+
+SIA_the_revolution_of_24th_june = {
+		icon = GFX_decision_SWE_set_army_budget
+		available = {
+			SIA_propaganda_poster_slot_available = yes
+		}
+
+		days_remove = constant:propaganda.SIA.default_propaganda_campaign_duration_long
+
+		days_re_enable = constant:propaganda.SIA.default_propaganda_campaign_cooldown
+
+		cost = SIA_propaganda_the_revolution_of_24th_june_cost
+
+		modifier = {
+			resistance_growth_on_our_occupied_states = 0.25
+			resistance_target_on_our_occupied_states = 0.1
+			resistance_damage_to_garrison_on_our_occupied_states = 0.1
+		}
+
+		complete_effect = {
+			set_variable = { SIA_new_propaganda_campaign = 6 }
+			set_variable = { SIA_new_propaganda_campaign_duration = constant:propaganda.SIA.default_propaganda_campaign_duration_long }
+			SIA_pick_propaganda_campaign_slot_effect = yes
+		}
+
+		remove_effect = {
+			set_variable = { SIA_propaganda_campaign_to_remove = 6 }
+			SIA_reset_propaganda_campaign_slot_effect = yes
+
+			set_variable = { SIA_propaganda_cost = SIA_propaganda_the_revolution_of_24th_june_cost }
+			set_variable = { SIA_propaganda_the_revolution_of_24th_june_cost = SIA_propaganda_cost }
+			clear_variable = SIA_propaganda_cost
+
+			custom_effect_tooltip = SIA_propaganda_campaign_cooldown_tt
+		}
+	}
+
+SIA_suppressing_the_rebellion_of_1933 = {
+
+		icon = GFX_decision_SWI_consolidate_council_power
+		available = {
+			SIA_propaganda_poster_slot_available = yes
+		}
+
+		days_remove = constant:propaganda.SIA.default_propaganda_campaign_duration
+
+		days_re_enable = constant:propaganda.SIA.default_propaganda_campaign_cooldown
+
+		cost = SIA_propaganda_suppressing_the_rebellion_of_1933_cost
+
+		modifier = {
+			neutrality_drift = -0.03
+			resistance_target = -0.06
+		}
+
+		complete_effect = {
+			set_variable = { SIA_new_propaganda_campaign = 8 }
+			set_variable = { SIA_new_propaganda_campaign_duration = constant:propaganda.SIA.default_propaganda_campaign_duration }
+			SIA_pick_propaganda_campaign_slot_effect = yes
+		}
+
+		remove_effect = {
+			set_variable = { SIA_propaganda_campaign_to_remove = 8 }
+			SIA_reset_propaganda_campaign_slot_effect = yes
+
+			set_variable = { SIA_propaganda_cost = SIA_propaganda_suppressing_the_rebellion_of_1933_cost }
+			set_variable = { SIA_propaganda_suppressing_the_rebellion_of_1933_cost = SIA_propaganda_cost }
+			clear_variable = SIA_propaganda_cost
+
+			custom_effect_tooltip = SIA_propaganda_campaign_cooldown_tt
+		}
+	}
+
+SIA_the_king_of_krung_thon = {
+
+		icon = GFX_decision_eng_trade_unions_support
+		available = {
+			SIA_propaganda_poster_slot_available = yes
+		}
+
+		days_remove = constant:propaganda.SIA.default_propaganda_campaign_duration_short
+
+		days_re_enable = constant:propaganda.SIA.default_propaganda_campaign_cooldown
+
+		cost = SIA_propaganda_the_king_of_krung_thon_cost
+
+		visible = {
+			BRM = {
+				exists = yes
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+
+		targeted_modifier = {
+			tag = BRM
+			attack_bonus_against = 0.15
+			breakthrough_bonus_against = 0.15
+		}
+		
+		targeted_modifier = {
+			tag = ENG
+			attack_bonus_against = 0.05
+			breakthrough_bonus_against = 0.05
+		}
+
+		targeted_modifier = {
+			tag = RAJ
+			attack_bonus_against = 0.05
+			breakthrough_bonus_against = 0.05
+		}
+
+		complete_effect = {
+			set_variable = { SIA_new_propaganda_campaign = 5 }
+			set_variable = { SIA_new_propaganda_campaign_duration = constant:propaganda.SIA.default_propaganda_campaign_duration_short }
+			SIA_pick_propaganda_campaign_slot_effect = yes
+		}
+
+		remove_effect = {
+			set_variable = { SIA_propaganda_campaign_to_remove = 5 }
+			SIA_reset_propaganda_campaign_slot_effect = yes
+
+			set_variable = { SIA_propaganda_cost = SIA_propaganda_the_king_of_krung_thon_cost }
+			set_variable = { SIA_propaganda_the_king_of_krung_thon_cost = SIA_propaganda_cost }
+			clear_variable = SIA_propaganda_cost
+
+			custom_effect_tooltip = SIA_propaganda_campaign_cooldown_tt
+		}
+	}
+
+SIA_blood_of_suphan = {
+		icon = GFX_decision_eng_puppet_usa
+		available = {
+			SIA_propaganda_poster_slot_available = yes
+		}
+
+		days_remove = constant:propaganda.SIA.default_propaganda_campaign_duration_short
+
+		days_re_enable = constant:propaganda.SIA.default_propaganda_campaign_cooldown
+
+		cost = SIA_propaganda_blood_of_suphan_cost
+
+		modifier = {
+			army_core_attack_factor = 0.1
+			army_core_defence_factor = 0.15
+		}
+
+		complete_effect = {
+			set_variable = { SIA_new_propaganda_campaign = 2 }
+			set_variable = { SIA_new_propaganda_campaign_duration = constant:propaganda.SIA.default_propaganda_campaign_duration_short }
+			SIA_pick_propaganda_campaign_slot_effect = yes
+		}
+
+		remove_effect = {
+			set_variable = { SIA_propaganda_campaign_to_remove = 2 }
+			SIA_reset_propaganda_campaign_slot_effect = yes
+
+			set_variable = { SIA_propaganda_cost = SIA_propaganda_blood_of_suphan_cost }
+			set_variable = { SIA_propaganda_blood_of_suphan_cost = SIA_propaganda_cost }
+			clear_variable = SIA_propaganda_cost
+
+			custom_effect_tooltip = SIA_propaganda_campaign_cooldown_tt
+		}
+	}
+
+SIA_thai_soldiers_blood = {
+		icon = GFX_decision_eng_blackshirt_march
+		available = {
+			SIA_propaganda_poster_slot_available = yes
+		}
+
+		days_remove = constant:propaganda.SIA.default_propaganda_campaign_duration
+
+		days_re_enable = constant:propaganda.SIA.default_propaganda_campaign_cooldown
+
+		cost = SIA_propaganda_thai_soldiers_blood_cost
+
+		modifier = {
+			consumer_goods_factor = 0.1
+			army_org_factor = 0.08
+			attrition = -0.04
+			breakthrough_factor = 0.08
+		}
+
+		complete_effect = {
+			set_variable = { SIA_new_propaganda_campaign = 3 }
+			set_variable = { SIA_new_propaganda_campaign_duration = constant:propaganda.SIA.default_propaganda_campaign_duration }
+			SIA_pick_propaganda_campaign_slot_effect = yes
+		}
+
+		remove_effect = {
+			set_variable = { SIA_propaganda_campaign_to_remove = 3 }
+			SIA_reset_propaganda_campaign_slot_effect = yes
+
+			set_variable = { SIA_propaganda_cost = SIA_propaganda_thai_soldiers_blood_cost }
+			set_variable = { SIA_propaganda_thai_soldiers_blood_cost = SIA_propaganda_cost }
+			clear_variable = SIA_propaganda_cost
+
+			custom_effect_tooltip = SIA_propaganda_campaign_cooldown_tt
+		}
+	}
+
+SIA_undauntedly_love_nation = {
+		icon = GFX_decision_BOL_reintegrate_litoral_department
+		available = {
+			SIA_propaganda_poster_slot_available = yes
+		}
+
+		days_remove = constant:propaganda.SIA.default_propaganda_campaign_duration
+
+		days_re_enable = constant:propaganda.SIA.default_propaganda_campaign_cooldown
+
+		cost = SIA_propaganda_undauntedly_love_nation_cost
+
+		modifier = {
+			experience_gain_navy = 0.2
+			experience_gain_navy_unit_factor = 0.2
+			extra_marine_supply_grace = 0.2
+			special_forces_attack_factor = 0.15
+			compliance_growth = 0.05
+		}
+
+		complete_effect = {
+			set_variable = { SIA_new_propaganda_campaign = 4 }
+			set_variable = { SIA_new_propaganda_campaign_duration = constant:propaganda.SIA.default_propaganda_campaign_duration }
+			SIA_pick_propaganda_campaign_slot_effect = yes
+		}
+
+		remove_effect = {
+			set_variable = { SIA_propaganda_campaign_to_remove = 4 }
+			SIA_reset_propaganda_campaign_slot_effect = yes
+
+			set_variable = { SIA_propaganda_cost = SIA_propaganda_undauntedly_love_nation_cost }
+
+			set_variable = { SIA_propaganda_undauntedly_love_nation_cost = SIA_propaganda_cost }
+			clear_variable = SIA_propaganda_cost
+
+			custom_effect_tooltip = SIA_propaganda_campaign_cooldown_tt
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+SIA_war_fervor_cat = {
+SIA_war_fervor_coup = {
+
+		icon = generic_civil_support
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+		priority = 10
+		days_mission_timeout = 125
+
+		activation = {
+			has_war_support > 0.95 
+			has_civil_war = no
+			has_war = no
+			has_idea = idea_SIA_war_fervor
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_war_support < 0.95
+				has_war = yes
+				NOT = { has_idea = idea_SIA_war_fervor }
+			}
+		}
+
+		fire_only_once = no
+
+		is_good = no
+
+		timeout_effect = {
+			if = {
+				limit = { has_idea = idea_SIA_war_fervor }
+				add_war_support = -0.5
+				if = { #The AI should avoid this at all costs on historical, but if for some reason it fails due to lack off pp safeguard on historical and punish in other ways
+					limit = {
+						is_ai = yes
+						is_historical_focus_on = yes
+					}
+					add_ideas = volunteer_only
+					add_ideas = civilian_economy
+				}
+				else = {
+					SIA_start_opposing_civil_war = yes
+				}
+
+				remove_ideas = idea_SIA_war_fervor
+			}
+		}
+	}
+}

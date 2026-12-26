@@ -198,7 +198,7 @@ ideas = {
 			}
 
 			cancel = {
-				QBC = {
+				QUE = {
 					exists = yes
 					owns_state = 466
 				}
@@ -704,7 +704,179 @@ ideas = {
 				}
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+CAN_dollar_a_year_men = {
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_political_support
+			
+			modifier = {
+				political_advisor_cost_factor = -0.33
+			}
+		}
+
+CAN_unified_communist_party = {
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				has_government = communism
+			}
+			
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+			
+			modifier = {
+				party_popularity_stability_factor = 0.15
+				conscription_factor = 0.15
+			}
+		}
+
+CAN_communist_ideals_4 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			modifier = {
+				democratic_drift = -0.1
+				communism_drift = 0.25
+				industrial_capacity_factory = 0.10
+				industrial_capacity_dockyard = 0.10
+				subversive_activites_upkeep = -0.5
+			}
+		}
+
+CAN_true_revolution = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communist_army
+
+			modifier = {
+				training_time_factor = -0.2
+				land_doctrine_cost_factor = -0.10
+				non_core_manpower = 0.05
+				resistance_target = -0.05
+			}
+		}
+
+CAN_booming_economy = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+
+			modifier = {
+				production_speed_buildings_factor = 0.20
+			}
+		}
+
+CAN_canadian_citizenship = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_constitutional_guarantees
+
+			modifier = {
+				
+				conscription_factor = 0.1
+				surrender_limit = 0.15
+				autonomy_gain = 0.1
+				research_speed_factor = 0.05
+				
+			}
+		}
+
+CAN_consumer_goods_for_newfoundland = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+
+			modifier = {
+				
+				consumer_goods_factor = -0.15
+				
+			}
+		}
+
+CAN_dominion_rifle_association_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_volunteer_defence_corps
+
+			modifier = {
+				
+				training_time_factor = -0.15
+				experience_gain_army_factor = 0.05
+				
+			}
+
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+}
 	
 	# TECHNOLOGY
 	tank_manufacturer = {
@@ -736,7 +908,7 @@ ideas = {
 			allowed = {
 				OR = {
 					original_tag = CAN
-					original_tag = QBC
+					original_tag = QUE
 				}
 				
 			}
@@ -761,7 +933,7 @@ ideas = {
 				}
 				if = {
 					limit = {
-						original_tag = QBC
+						original_tag = QUE
 					}
 					has_completed_focus = ABC_establish_a_armor_corp
 				}				
@@ -945,7 +1117,7 @@ ideas = {
 			allowed = {
 				OR = {
 					original_tag = CAN
-					original_tag = QBC
+					original_tag = QUE
 				}
 				
 			}
@@ -977,7 +1149,7 @@ ideas = {
 			allowed = {
 				OR = {
 					original_TAG = CAN
-					original_TAG = QBC
+					original_TAG = QUE
 				}
 				
 			}
@@ -1107,7 +1279,7 @@ ideas = {
 			allowed = {
 				OR = {
 					original_tag = CAN
-					original_tag = QBC
+					original_tag = QUE
 				}	
 			}
 
@@ -1131,7 +1303,7 @@ ideas = {
 
 			
 			allowed = {
-				original_tag = QBC
+				original_tag = QUE
 			}
 			
 			research_bonus = {
@@ -1151,7 +1323,7 @@ ideas = {
 			
 			allowed = {
 				OR = {
-					original_tag = QBC
+					original_tag = QUE
 					original_tag = CAN
 				}
 				
@@ -1280,7 +1452,7 @@ ideas = {
 			allowed = {
 				OR = {
 					original_tag = CAN
-					original_tag = QBC
+					original_tag = QUE
 				}
 			}
 			
@@ -1370,7 +1542,7 @@ ideas = {
 				}
 				else_if = {
 					limit = {
-							original_tag = QBC
+							original_tag = QUE
 					}
 					has_completed_focus = GEN_invite_american_investors
 					has_completed_focus = GEN_Foreign_Design
@@ -1395,7 +1567,7 @@ ideas = {
 			allowed = {
 				OR = {
 					original_tag = CAN
-					original_tag = QBC
+					original_tag = QUE
 					original_tag = USA
 				
 				}
@@ -1451,7 +1623,7 @@ ideas = {
 			allowed = {
 				OR = {
 					original_tag = CAN
-					original_tag = QBC
+					original_tag = QUE
 				}
 			}
 			
@@ -1482,12 +1654,12 @@ ideas = {
 			picture = boeing
 
 			allowed = {
-				original_tag = QBC
+				original_tag = QUE
 			}
 			available = {
 				if = {
 					limit = {
-						original_tag = QBC
+						original_tag = QUE
 					}
 					has_completed_focus = GEN_invite_american_investors
 					has_completed_focus = GEN_Foreign_Design

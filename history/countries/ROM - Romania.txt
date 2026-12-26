@@ -35,11 +35,10 @@ set_technology = {
 	gw_artillery = 1
 	basic_train = 1
 	gwtank_chassis = 1
-	fra_light_tank_export = 1
 	interwar_antiair = 1
 	fuel_silos = 1
-	camo = 1
 	steel_production_1 = 1
+	tech_trucks = 1
 }
 
 # MP_garrison_division_standard = yes
@@ -114,6 +113,13 @@ set_popularities = {
 	neutrality = 60
 }
 
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		bba_early_transport_plane = 1
+	}
+}
+
 1939.1.1 = {
 	set_politics = {
 		ruling_party = neutrality
@@ -127,6 +133,9 @@ set_popularities = {
 		communism = 2
 		neutrality = 43
 	}
+	set_grand_doctrine = grand_battleplan
+	set_grand_doctrine = new_fleet_in_being
+	set_grand_doctrine = new_operational_integrity
 }
 
 recruit_character = ROM_gheorghe_tatarescu
@@ -157,260 +166,17 @@ recruit_character = ROM_mihail_ascăr
 
 create_equipment_variant = {
 	name = "FT-17"
-	type = fra_light_tank_chassis_ft
+	type = light_tank_chassis_0
 	parent_version = 0
 	modules = {
-		main_armament_slot = tank_small_gun_1
-		turret_type_slot = tank_light_turret_1
+		main_armament_slot = tank_heavy_machine_gun
+		turret_type_slot = tank_light_one_man_tank_turret
 		suspension_type_slot = tank_bogie_suspension
 		armor_type_slot = tank_riveted_armor
 		engine_type_slot = tank_gasoline_engine
 	}
 }
 
-
-# AXIS
-
-			# GER
-			add_operation_token = {
-				tag = GER
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = GER
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = GER
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = GER
-				token = token_navy_friendly
-			}
-			# ITA
-			add_operation_token = {
-				tag = ITA
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = ITA
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = ITA
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = ITA
-				token = token_navy_friendly
-			}
-			# HUN
-			add_operation_token = {
-				tag = HUN
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = HUN
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = HUN
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = HUN
-				token = token_navy_friendly
-			}
-			# BUL
-			add_operation_token = {
-				tag = BUL
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = BUL
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = BUL
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = BUL
-				token = token_navy_friendly
-			}
-			# SPR
-			add_operation_token = {
-				tag = SPR
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = SPR
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = SPR
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = SPR
-				token = token_navy_friendly
-			}
-			# FIN
-			add_operation_token = {
-				tag = FIN
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = FIN
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = FIN
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = FIN
-				token = token_navy_friendly
-			}
-			#AOI
-			add_operation_token = {
-				tag = AOI
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = AOI
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = AOI
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = AOI
-				token = token_navy_friendly
-			}
-			# YUG
-			add_operation_token = {
-				tag = YUG
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = YUG
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = YUG
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = YUG
-				token = token_navy_friendly
-			}
-			# ALB
-			add_operation_token = {
-				tag = ALB
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = ALB
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = ALB
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = ALB
-				token = token_navy_friendly
-			}
-			# AUS
-			add_operation_token = {
-				tag = AUS
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = AUS
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = AUS
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = AUS
-				token = token_navy_friendly
-			}
-
-			# COPRO
-			# JAP
-			add_operation_token = {
-				tag = JAP
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = JAP
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = JAP
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = JAP
-				token = token_navy_friendly
-			}
-			# MAN
-			add_operation_token = {
-				tag = MAN
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = MAN
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = MAN
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = MAN
-				token = token_navy_friendly
-			}
-			# SIA
-			add_operation_token = {
-				tag = SIA
-				token = token_airforce_friendly
-			}
-			add_operation_token = {
-				tag = SIA
-				token = token_army_friendly
-			}
-			add_operation_token = {
-				tag = SIA
-				token = token_civilian_friendly
-			}
-			add_operation_token = {
-				tag = SIA
-				token = token_navy_friendly
-			}
-			# CZE
-add_operation_token = {
-	tag = CZE
-	token = token_airforce_friendly
-}
-add_operation_token = {
-	tag = CZE
-	token = token_army_friendly
-}
-add_operation_token = {
-	tag = CZE
-	token = token_civilian_friendly
-}
-add_operation_token = {
-	tag = CZE
-	token = token_navy_friendly
-}
 
 set_power_balance = {
 
@@ -421,4 +187,55 @@ set_power_balance = {
 	right_side = ROM_warfare_side
 			
 	set_value = 0
+}
+
+# --- variants used by the 1.20 OOBs ---
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	create_equipment_variant = {
+		name = "Regele Ferdinand Class"
+		type = destroyer_1
+		upgrades = {
+			ship_torpedo_upgrade = 1
+			destroyer_engine_upgrade = 1
+			ship_ASW_upgrade = 1
+			ship_anti_air_upgrade = 1
+		}
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Marasti Class"				
+		type = ship_hull_light_1
+		name_group = ROM_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_mine_layer_1
+			rear_1_custom_slot = empty
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {
+		name = "Regele Ferdinand Class"	
+		type = ship_hull_light_1
+		name_group = ROM_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_mine_layer_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
 }

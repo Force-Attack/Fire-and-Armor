@@ -533,7 +533,7 @@ focus_tree = {
 				name = COG_coastal_defence_fleet
 				bonus = 1.0
 				uses = 2
-				category = cl_tech
+				category = ca_tech
 				category = dd_tech
 			}
 		}
@@ -5689,16 +5689,6 @@ focus_tree = {
 		available = {
 			is_subject = no
 			has_government = communism
-			IF = {
-				limit = {
-					has_dlc = "By Blood Alone"
-				}
-				ETH = {
-					NOT = {
-						has_completed_focus = ETH_organization_of_african_unity
-					}
-				}
-			}
 		}
 	
 		completion_reward = { 
@@ -6655,22 +6645,6 @@ focus_tree = {
 				}
 			}
 
-			IF = {
-				limit = {
-					AND = {
-						has_dlc = "La Resistance"
-						POR = {
-							has_completed_focus = POR_concordat_with_the_holy_see
-						}
-					}
-				}
-				POR = {
-					add_opinion_modifier = {
-						target = ROOT
-						modifier = embraced_catholicism
-					}
-				}
-			}
 
 			IF = {
 				limit = {

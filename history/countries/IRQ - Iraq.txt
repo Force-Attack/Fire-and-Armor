@@ -1,6 +1,7 @@
 ﻿capital = 291 # Baghdad
 recruit_character = IRQ_major_generico
 recruit_character = IRQ_el_generico
+
 oob = "IRQ_1936"
 
 if = {
@@ -97,6 +98,13 @@ IF = {
 	recruit_character = IRQ_ahmed_barzani
 	recruit_character = IRQ_mustafa_barzani
 	recruit_character = IRQ_muhammad_ali_jawad
+	recruit_character = IRQ_maruf_al_rusafi
+	recruit_character = IRQ_ahmed_rushdi_muhammad
+	recruit_character = IRQ_jamil_ahmad_abullah_al_rawi
+	recruit_character = IRQ_kamil_al_jaderji
+	recruit_character = IRQ_mohamed_hadid
+	recruit_character = IRQ_jafar_al_timman
+	recruit_character = IRQ_mohamed_mahdi_kubba
 
 	IRQ_salah_al_din_al_sabbagh = {
 		set_character_flag = IRQ_golden_square_char
@@ -147,7 +155,7 @@ IF = {
 	set_variable = { IRQ_modifier_army_sub_unit_cavalry_speed_factor = 0 }
 
 	add_dynamic_modifier = {
-		modifier = IRQ_royal_army_modifier
+		modifier = IRQ_royal_army_modifier_IRQ
 	}
 
 	#Variables for Air Force Modifier 
@@ -193,8 +201,29 @@ IF = {
 		limit = { has_dlc = "Arms Against Tyranny" }
 		give_market_access = ENG
 	}
+
+	ENG = {
+		add_opinion_modifier = {
+			target = IRQ
+			modifier = IRQ_anglo_iraqi_treaty_in_place_opm
+		}	
+	}
+	add_opinion_modifier = {
+		target = ENG
+		modifier = IRQ_anglo_iraqi_treaty_in_place_opm
+	}
+
+	# Kurdish Resistance
 	676 = {
 		add_dynamic_modifier = { modifier = KUR_resistance_modifier }
+	}
+
+	# Unhappy and Autonomous Shia Tribes 
+	1010 = {
+		add_dynamic_modifier = { modifier = IRQ_shia_resistance_modifier }
+	}
+	675 = {
+		add_dynamic_modifier = { modifier = IRQ_shia_resistance_modifier }
 	}
 
 }
@@ -251,6 +280,26 @@ IF = {
 		complete_national_focus = IRQ_found_southern_steel_plants
 		complete_national_focus = IRQ_modernization
 
+		diplomatic_relation = {
+			country = TUR
+			relation = non_aggression_pact
+			active = yes
+		}
+
+		diplomatic_relation = {
+			country = PER
+			relation = non_aggression_pact
+			active = yes
+		}
+
+		diplomatic_relation = {
+			country = AFG
+			relation = non_aggression_pact
+			active = yes
+		}
+
+		add_dynamic_modifier = { modifier = SSB_saadabad_pact }
+
 		remove_ideas = {
 			IRQ_bakr_sidqi
 			IRQ_ghazi_i
@@ -292,13 +341,7 @@ IF = {
 		gw_artillery = 1
 
 		#doctrines
-		air_superiority = 1
-		grand_battle_plan = 1
-		trench_warfare = 1
-		fleet_in_being = 1
-		battlefleet_concentration = 1
-		convoy_sailing = 1
-
+		#air_superiority = 1
 
 		#electronics
 		electronic_mechanical_engineering = 1
@@ -316,6 +359,11 @@ IF = {
 		dispersed_industry = 1
 		dispersed_industry2 = 1
 	}
+
+set_grand_doctrine = grand_battleplan
+set_grand_doctrine = new_fleet_in_being
+set_grand_doctrine = new_strategic_destruction
+
 	complete_special_project = {
 		project = sp:sp_air_radar
 	}

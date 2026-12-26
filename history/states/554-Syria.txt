@@ -11,6 +11,9 @@ state={
 		victory_points = {
 			4111 5
 		}
+		victory_points = {
+			4486 1
+		}
 		buildings = {
 			infrastructure = 2
 			industrial_complex = 1

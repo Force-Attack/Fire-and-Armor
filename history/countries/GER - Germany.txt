@@ -83,13 +83,14 @@ set_technology = {
 	gw_artillery = 1
 	interwar_antiair = 1
 	basic_train = 1
-	mobile_warfare = 1
-	trade_interdiction = 1
-	formation_flying = 1
 	synth_oil_experiments = 1
 	fuel_silos = 1
 	fuel_refining = 1
 }
+
+set_grand_doctrine = new_mobile_warfare
+set_grand_doctrine = new_convoy_raiding
+set_grand_doctrine = new_battlefield_support
 if = {
 	limit = {
 		NOT = { has_dlc = "No Step Back" }
@@ -155,7 +156,6 @@ if = {
 		improved_ship_torpedo_launcher = 1
 		basic_battery = 1
 		basic_light_battery = 1
-		basic_medium_battery = 1
 		basic_heavy_battery = 1
 		basic_depth_charges = 1
 		sonar = 1
@@ -453,14 +453,10 @@ set_war_support = 0.3
 		ig_faben
 		
 		# Political Advisors
-		walther_funk
 		GER_reinhard_heydrich
 		GER_franz_seldte
 
 		# Military Advisors
-		ludwig_beck
-		gerd_von_rundstedt
-		goering
 
 		# Laws
 		war_economy
@@ -676,19 +672,8 @@ set_war_support = 0.3
 		paratroopers = 1
 
 		# Doctrines
-		delay = 1
-		elastic_defence = 1
-		armored_spearhead = 1
-		schwerpunk = 1
-		blitzkrieg = 1
-		convoy_interdiction_ti = 1
-		unrestricted_submarine_warfare = 1
-		raider_patrols = 1
 
 		# Air
-		formation_flying = 1		
-		dive_bombing = 1
-		direct_ground_support = 1
 
 		# Electronics
 		electronic_mechanical_engineering = 1
@@ -715,6 +700,35 @@ set_war_support = 0.3
 		dispersed_industry4 = 1
 		basic_fortification_tech = 1
 	}
+
+	set_grand_doctrine = new_mobile_warfare
+	set_grand_doctrine = new_convoy_raiding
+	set_grand_doctrine = new_battlefield_support
+	set_sub_doctrine = mobile_infantry
+	add_mastery = {
+		amount = 200
+		sub_doctrine = mobile_infantry
+		}
+	set_sub_doctrine = mission_type_tactics
+	add_mastery = {
+		amount = 100
+		sub_doctrine = mission_type_tactics
+		}
+	set_sub_doctrine = mobile_recon_and_assault
+	add_mastery = {
+		amount = 150
+		sub_doctrine = mobile_recon_and_assault
+		}
+	set_sub_doctrine = air_subdoctrine_tactical_flexibility
+	add_mastery = {
+		amount = 100
+		sub_doctrine = air_subdoctrine_tactical_flexibility
+		}
+	set_sub_doctrine = air_subdoctrine_dive_bombers
+	add_mastery = {
+		amount = 50
+		sub_doctrine = air_subdoctrine_dive_bombers
+		}
 	
 	complete_special_project = {
 		project = sp:sp_air_radar
@@ -803,7 +817,7 @@ set_popularities = {
 }
 
 # Wowow nice faction
-create_faction = Axis
+create_faction_from_template = faction_template_axis
 add_to_faction = GER
 
 # Setup of National Spirits

@@ -3396,7 +3396,28 @@ ideas = {
 				consumer_goods_factor = -0.03
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+SOV_modernize_the_far_eastern_fleet_vanilla = { #Non-MTG version of the NS above
+			name = SOV_modernize_the_far_eastern_fleet
+
+			picture = SOV_modernize_the_far_eastern_fleet_vanilla_ccp_sov_compatibility
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			modifier = {
+				repair_speed_factor = 0.25
+			}
+		}
+}
 
 
 

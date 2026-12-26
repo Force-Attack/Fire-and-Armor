@@ -42,7 +42,6 @@ ENG_historical_plan = {
 						 
 		crypto_bomb_focus #January 20 1941	
 		tizard_mission_focus#March 30 1941	
-		ENG_arms_purchases_in_the_us#
 		ENG_special_air_service#June 10 1941
 								
 		uk_destroyer_focus#August 20 1941

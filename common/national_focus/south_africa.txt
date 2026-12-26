@@ -190,6 +190,38 @@ focus_tree = {
 		#civies
     }
 	focus = {
+        id = SAF_amcor_thabazimbi_iron_mine
+        icon = GFX_focus_generic_steel
+        prerequisite = { focus = SAF_mining_development }
+        relative_position_id = SAF_mining_development
+        x = -2
+        y = 1
+        cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+        available = {
+             controls_state = 275
+        }
+		available_if_capitulated = yes
+        completion_reward = {
+            set_technology = { steel_production_1 = 1 }
+            add_tech_bonus = {
+                name = SAF_amcor_thabazimbi_iron_mine
+                bonus = 0.5
+                uses = 1
+                category = excavation_tech
+            }
+            add_resource = {
+                type = steel
+                amount = 8
+                state = 275
+            }
+        }
+        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STEEL}
+    }
+
+	focus = {
         id = SAF_expand_iscor_pretoria_works
         icon = GFX_focus_generic_steel
         prerequisite = { focus = SAF_amcor_thabazimbi_iron_mine }
@@ -224,37 +256,6 @@ focus_tree = {
             }
         }
         search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_STEEL}
-    }
-	focus = {
-        id = SAF_amcor_thabazimbi_iron_mine
-        icon = GFX_focus_generic_steel
-        prerequisite = { focus = SAF_mining_development }
-        relative_position_id = SAF_mining_development
-        x = -2
-        y = 1
-        cost = 5
-		ai_will_do = {
-			factor = 10
-		}
-        available = {
-             controls_state = 275
-        }
-		available_if_capitulated = yes
-        completion_reward = {
-            set_technology = { steel_production_1 = 1 }
-            add_tech_bonus = {
-                name = SAF_amcor_thabazimbi_iron_mine
-                bonus = 0.5
-                uses = 1
-                category = excavation_tech
-            }
-            add_resource = {
-                type = steel
-                amount = 8
-                state = 275
-            }
-        }
-        search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STEEL}
     }
 	focus = {
         id = SAF_amcor_plate_mill
@@ -893,7 +894,7 @@ focus_tree = {
                 name = armor_bonus
                 bonus = 1.0
                 uses = 1
-                category = armored_cars_tech
+                category = cat_armored_cars
             }
         }
         search_filters = { FOCUS_FILTER_RESEARCH }
@@ -971,7 +972,6 @@ focus_tree = {
                     free_building_slots = {
                         building = air_base
                         size > 0
-                        include_locked = yes
                     }
                 }
                 add_building_construction = {
@@ -986,7 +986,6 @@ focus_tree = {
                     free_building_slots = {
                         building = air_base
                         size > 0
-                        include_locked = yes
                     }
                 }
                 add_building_construction = {
@@ -1001,7 +1000,6 @@ focus_tree = {
                     free_building_slots = {
                         building = air_base
                         size > 0
-                        include_locked = yes
                     }
                 }
                 add_building_construction = {
@@ -1016,7 +1014,6 @@ focus_tree = {
                     free_building_slots = {
                         building = air_base
                         size > 0
-                        include_locked = yes
                     }
                 }
                 add_building_construction = {
@@ -1364,7 +1361,6 @@ focus_tree = {
                     uses = 1
                     technology = basic_torpedo
                     technology = magnetic_detonator
-                    technology = electric_torpedo
                     technology = homing_torpedo
                 }
             }
@@ -1395,7 +1391,7 @@ focus_tree = {
                 ahead_reduction = 2
                 uses = 1
                 category = dd_tech
-                category = cl_tech
+                category = ca_tech
             }
            if = {
                 limit = {
@@ -1583,15 +1579,16 @@ focus_tree = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
-				category = naval_gunnery_tech
-				category = naval_shell_tech
+				category = naval_artillery
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
-				category = naval_armor_tech
-				category = damage_control_tech
+				category = naval_armor
+				technology = damage_control_1
+				technology = damage_control_2
+				technology = damage_control_3
 				
 			}	            
 

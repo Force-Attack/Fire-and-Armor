@@ -135,21 +135,6 @@ country_event = {
 			#		}
 			#	}
 			#}
-			every_owned_state = {
-				limit = {
-					OR = {
-						state = 466
-						state = 861
-						state = 860
-						state = 863
-						state = 862
-						state = 468
-					}
-				}
-				remove_dynamic_modifier = {
-					modifier = quebec_conscription_crisis
-				}
-			}
 		}
 	}
 	option = {
@@ -172,24 +157,6 @@ country_event = {
 			swap_ideas = {
 				remove_idea = r56_CAN_quebec_conscription_idea
 				add_idea = r56_CAN_quebec_conscription_idea_02
-			}
-			every_owned_state = {
-				limit = {
-					OR = {
-						state = 466
-						state = 861
-						state = 860
-						state = 863
-						state = 862
-						state = 468
-					}
-				}
-				remove_dynamic_modifier = {
-					modifier = quebec_conscription_crisis
-				}
-				add_dynamic_modifier = {
-					modifier = quebec_conscription_crisis_compromise
-				}
 			}
 		}
 		custom_effect_tooltip = quebec_conscription_modify_tt

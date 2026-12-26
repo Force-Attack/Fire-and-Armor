@@ -294,6 +294,13 @@ opinion_modifiers = {
 		value = -150
 		trade = yes
 	}
+
+# --- added from vanilla 1.20 ---
+BEL_eu_industrial_investment = {
+		value = 30
+		months = 36
+		decay = 1
+	}
 }	
 
 

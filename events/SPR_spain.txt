@@ -22,15 +22,7 @@ country_event = { #SPR Color
 			}
 			if = {
 				limit = {
-					OR = {
-						NOT = {
-							has_dlc = "La Resistance"
-						}
-						has_game_rule = {
-							rule = SPR_focus_tree_selection
-							option = R56_TREE
-						}
-					}
+					NOT = { has_dlc = "La Resistance" }
 				}
 				set_cosmetic_tag = SPR_republican_spain_cosmetic
 			}
@@ -63,15 +55,7 @@ country_event = { #NAT Color
 			}
 			if = {
 				limit = {
-					OR = {
-						NOT = {
-							has_dlc = "La Resistance"
-						}
-						has_game_rule = {
-							rule = SPR_focus_tree_selection
-							option = R56_TREE
-						}
-					}
+					NOT = { has_dlc = "La Resistance" }
 				}
 				set_cosmetic_tag = SPR_nationalist_spain_cosmetic
 			}	

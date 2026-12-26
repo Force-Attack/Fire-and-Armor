@@ -1,4 +1,5 @@
-﻿l_english: 
+﻿l_english:
+  deterrence:0 "Deterrence"
   national_fanatic:0 "Fanatic Nationalist"
   pragmatic_fascist:0 "Pragmatic Nationalist"
   despot:0 "Despot"
@@ -167,3 +168,6 @@
   markworld.1.a:0 "Accept"
   markworld.1.b:0 "Decline"
   markworld.3.a:0 "Understood"
+ autonomy_free_city:0 "Free City"
+ autonomy_mandate_city:0 "Mandate City"
+ autonomy_protectorate:0 "Protectorate"

@@ -84,6 +84,8 @@ recruit_character = CAN_dorise_nielsen
 recruit_character = CAN_j_b_salsberg			#union boss
 recruit_character = CAN_john_ross_taylor		#fascist terror prince
 recruit_character = CAN_arthur_cardin			#very conditional cpt of industry
+recruit_character = CAN_alasdair_murray
+if = { limit = { has_dlc = "Trial of Allegiance" } recruit_character = CAN_first_nations_council }
 
 set_research_slots = 4
 set_country_flag = monroe_doctrine
@@ -101,6 +103,7 @@ if = {
 			engines_1 = 1
 			aircraft_construction = 1
 			iw_small_airframe = 1
+			bba_early_transport_plane = 1
 		}
 	else = {
 		set_air_oob = "CAN_1936_air_legacy"	
@@ -108,7 +111,6 @@ if = {
 			early_fighter = 1
 			early_bomber = 1
 			naval_bomber1 = 1
-			flying_boat = 1
 		}
 	}
 }
@@ -125,11 +127,13 @@ set_technology = {
 	tech_recon = 1
 	gw_artillery = 1
 	transport = 1
-	trench_warfare = 1
-	fleet_in_being = 1
 	fuel_silos = 1
 	basic_train = 1
+	tech_trucks = 1
 }
+
+set_grand_doctrine = grand_battleplan
+set_grand_doctrine = new_fleet_in_being
 if = {
 	limit = { not = { has_dlc = "Man the Guns" } }
 	set_technology = {

@@ -95,11 +95,26 @@ focus_tree = {
 					set_state_flag = SOV_infrastructure_effort_3Inf
 				}
 				651 = {
-					limit = {
-						free_building_slots = {
-							building = infrastructure
-							size > 1
+					if = {
+						limit = {
+							free_building_slots = {
+								building = infrastructure
+								size > 1
+							}
 						}
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+						set_state_flag = SOV_infrastructure_effort_3Inf
+					}
+				}				
+			}
+			218 = {
+				if = {
+					limit = {
+						infrastructure < 3
 					}
 					add_building_construction = {
 						type = infrastructure
@@ -107,52 +122,258 @@ focus_tree = {
 						instant_build = yes
 					}
 					set_state_flag = SOV_infrastructure_effort_3Inf
-				}				
-			}
-			218 = {
-				limit = {
-					infrastructure < 3
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				set_state_flag = SOV_infrastructure_effort_3Inf	
+				}	
 			}
 			234 = {
-				limit = {
-					infrastructure < 3
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				set_state_flag = SOV_infrastructure_effort_3Inf	
+				if = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}	
 			}
 			653 = {
-				limit = {
-					infrastructure < 3
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				set_state_flag = SOV_infrastructure_effort_3Inf	
+				if = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}	
 			}
 			252 = {
-				limit = {
-					infrastructure < 3
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
+				if = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}	
+			}
+			229 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
 					instant_build = yes
 				}
-				set_state_flag = SOV_infrastructure_effort_3Inf	
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 9715
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 11704
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 12434
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 4473
+					instant_build = yes
+				}
+
 			}
+
+			215 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 9045
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 3078
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 11212
+					instant_build = yes
+				}
+
+			}
+
+			231 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 3653
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 10
+					province = 3653
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 3656
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 6669
+					instant_build = yes
+				}
+
+			}
+
+			264 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 11059
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 9190
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 9082
+					instant_build = yes
+				}
+
+			}
+
+			195 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 5
+					province = 3151
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 5
+					province = 3151
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 149
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 6174
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 79
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 11068
+					instant_build = yes
+				}
+
+			}
+
+				230 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 12441
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 3564
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 12320
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 6997
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 10
+					province = 4660
+					instant_build = yes
+				}
+
+			}
+
+			
 			#added this to motivate player to invest into industry #Fantom
 			if = {
 				limit = {
@@ -600,7 +821,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SOV_shift_to_armaments_production }
 
 		available = {
-			SOV_third_five_year_plan_available = yes
+			#SOV_third_five_year_plan_available = yes
 			custom_trigger_tooltip = {
 				tooltip = SOV_fyp_controlled_factories_tier_3_tt
 				NOT = { num_of_owned_factories < SOV_fyp_factory_requirement_tier_3 }
@@ -691,7 +912,7 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			SOV_third_five_year_plan_available = yes
+			#SOV_third_five_year_plan_available = yes
 			custom_trigger_tooltip = {
 				tooltip = SOV_fyp_controlled_factories_tier_4_tt
 				NOT = { num_of_owned_factories < SOV_fyp_factory_requirement_tier_4 }
@@ -728,7 +949,7 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			SOV_third_five_year_plan_available = yes
+			#SOV_third_five_year_plan_available = yes
 			NOT = { has_completed_focus = SOV_curtailment_of_the_collective_farms }
 		}
 		
@@ -741,7 +962,7 @@ focus_tree = {
 
 			custom_effect_tooltip = SOV_increase_state_reserves_silo_tt
 			set_temp_variable = { temp_targets_index = 0 }
-			
+		
 			while_loop_effect = {
 				limit = {
 					check_variable = { temp_targets_index = 3 compare = less_than }
@@ -750,7 +971,6 @@ focus_tree = {
 						free_building_slots = {
 							building = fuel_silo
 							size > 0
-							include_locked = yes
 						}
 						NOT = { has_state_flag = SOV_increase_state_reserves_flag }
 					}
@@ -762,7 +982,6 @@ focus_tree = {
 							free_building_slots = {
 								building = fuel_silo
 								size > 0
-								include_locked = yes
 							}
 							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
 						}
@@ -773,7 +992,6 @@ focus_tree = {
 							free_building_slots = {
 								building = fuel_silo
 								size > 0
-								include_locked = yes
 							}
 							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
 						}
@@ -792,7 +1010,6 @@ focus_tree = {
 							free_building_slots = {
 								building = fuel_silo
 								size > 0
-								include_locked = yes
 							}
 							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
 						}
@@ -828,7 +1045,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SOV_reorganize_the_pc_of_heavy_industry}
 
 		available = {
-			SOV_third_five_year_plan_available = yes
+			#SOV_third_five_year_plan_available = yes
 			custom_trigger_tooltip = {
 				tooltip = SOV_fyp_controlled_factories_tier_3_tt
 				NOT = { num_of_owned_factories < SOV_fyp_factory_requirement_tier_3 }
@@ -896,7 +1113,7 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			SOV_third_five_year_plan_available = yes
+			#SOV_third_five_year_plan_available = yes
 			custom_trigger_tooltip = {
 				tooltip = SOV_fyp_controlled_factories_tier_4_tt
 				NOT = { num_of_owned_factories < SOV_fyp_factory_requirement_tier_4 }
@@ -946,7 +1163,7 @@ focus_tree = {
 				}
 			}
 			date > 1938.01.01
-			SOV_third_five_year_plan_available = yes
+			#SOV_third_five_year_plan_available = yes
 			NOT = { has_completed_focus = SOV_curtailment_of_the_collective_farms }
 		}
 		
@@ -980,7 +1197,7 @@ focus_tree = {
 				add_building_construction = {
 						type = arms_factory
 						level = 1
-						insant_build = yes
+						instant_build = yes
 				}
 				add_resource = {
 					type = steel
@@ -1025,7 +1242,7 @@ focus_tree = {
 					add_building_construction = {
 						type = arms_factory
 						level = 1
-						insant_build = yes
+						instant_build = yes
 					}
 					add_resource = {
 						type = steel
@@ -1047,7 +1264,7 @@ focus_tree = {
 		relative_position_id = SOV_steel_casting_industry
 		cost = 10
 		available = {
-			SOV_third_five_year_plan_available = yes
+			#SOV_third_five_year_plan_available = yes
 			NOT = { has_completed_focus = SOV_curtailment_of_the_collective_farms }
 			has_full_control_of_state = 219 #MOSCOW
 			OR = {
@@ -1109,7 +1326,7 @@ focus_tree = {
 		relative_position_id = SOV_steel_casting_industry
 		cost = 5
 		available = {
-			SOV_third_five_year_plan_available = yes
+			#SOV_third_five_year_plan_available = yes
 			NOT = { has_completed_focus = SOV_curtailment_of_the_collective_farms }
 		}
 		
@@ -3693,7 +3910,6 @@ allow_branch = {
 				bonus = 1.0
 				uses = 1
 				category = ca_tech
-				category = cl_tech
 			}
 
 			#Kronshtadt Class Battlecruiser
@@ -5754,6 +5970,12 @@ allow_branch = {
 						province = 415
 						instant_build = yes
 					}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 			210 = {
@@ -5765,6 +5987,12 @@ allow_branch = {
 						province = 3333
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 			207 = {
@@ -5788,6 +6016,12 @@ allow_branch = {
 						province = 6220
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 			206 = {
@@ -5799,6 +6033,12 @@ allow_branch = {
 						province = 11370
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 			202 = {
@@ -5816,6 +6056,12 @@ allow_branch = {
 						province = 3494
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 
 			}
@@ -5828,6 +6074,12 @@ allow_branch = {
 						province = 11409
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 			834 ={
@@ -5845,6 +6097,12 @@ allow_branch = {
 						province = 741
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 			192 = {
@@ -5856,6 +6114,12 @@ allow_branch = {
 						province = 11670
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 		}
@@ -6082,7 +6346,13 @@ allow_branch = {
 							province = 6380
 							instant_build = yes
 						}
-					}				
+					}	
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}			
 				}
 			}
 		}
@@ -6243,6 +6513,12 @@ allow_branch = {
 							}
 							instant_build = yes
 						}
+						add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 					}
 				}
 			}
@@ -6269,6 +6545,12 @@ allow_branch = {
 							}
 							instant_build = yes
 						}
+						add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 					}
 				}
 			}
@@ -6298,6 +6580,12 @@ allow_branch = {
 							}
 							instant_build = yes
 						}
+						add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 					}
 				}
 			}
@@ -6322,6 +6610,12 @@ allow_branch = {
 							}
 							instant_build = yes
 						}
+						add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 					}
 				}
 			}
@@ -6352,6 +6646,12 @@ allow_branch = {
 							}
 							instant_build = yes
 						}
+						add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 					}
 				}
 			}
@@ -6398,6 +6698,12 @@ allow_branch = {
 						}
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 					add_dynamic_modifier = { modifier = SOV_krasnaya_gorka_battery scope = SOV }
 				}
 			}
@@ -6423,6 +6729,12 @@ allow_branch = {
 						province = 9097
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 					add_dynamic_modifier = { modifier = SOV_seraya_loshad_battery scope = SOV }
 				}
 			}
@@ -6449,6 +6761,12 @@ allow_branch = {
 						province = 3686
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 					add_dynamic_modifier = { modifier = SOV_armored_battery_35 scope = SOV }
 				}
 			}
@@ -6581,6 +6899,12 @@ allow_branch = {
 						level = 2
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 		}
@@ -6644,6 +6968,12 @@ allow_branch = {
 						}
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 			if = {
@@ -6666,6 +6996,12 @@ allow_branch = {
 						}
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 			if = {
@@ -6688,6 +7024,12 @@ allow_branch = {
 						}
 						instant_build = yes
 					}
+					add_extra_state_shared_building_slots = 1
+				add_building_construction ={
+					type = stronghold_network
+					level = 1
+					instant_build = yes
+				}
 				}
 			}
 		}
@@ -7458,7 +7800,7 @@ allow_branch = {
 			
 			#New
 			hidden_effect = {
-				set_technology = { masterful_blitz = 1 popup = no }
+				unlock_tactic = tactic_masterful_blitz
 			}
 			custom_effect_tooltip = SOV_the_glory_of_the_red_army_masterful_blitz_tactic_tt
 		}
@@ -7498,7 +7840,7 @@ allow_branch = {
 
 			#New
 			hidden_effect = {
-				set_technology = { masterful_blitz = 1 popup = no }
+				unlock_tactic = tactic_masterful_blitz
 			}
 			custom_effect_tooltip = SOV_the_glory_of_the_red_army_masterful_blitz_tactic_tt
 		}
@@ -7537,7 +7879,6 @@ allow_branch = {
 		cost = 5
 
 		mutually_exclusive = { focus = SOV_beaten_but_not_defeated }
-		mutually_exclusive = { focus = SOV_form_a_fifth_column }
 
 		allow_branch = {
 			if = {
@@ -7548,7 +7889,6 @@ allow_branch = {
 					}
 				}
 				NOT = { has_completed_focus = SOV_the_hands_do }
-				NOT = { has_completed_focus = SOV_form_a_fifth_column }
 			}
 		}
 		
@@ -7610,7 +7950,6 @@ allow_branch = {
 						has_completed_focus = SOV_beaten_but_not_defeated
 						has_completed_focus = SOV_the_hands_do
 					}
-					has_completed_focus = SOV_form_a_fifth_column
 				}
 			}
 		}
@@ -9017,7 +9356,6 @@ allow_branch = {
 				}
 				NOT = { has_completed_focus = SOV_the_centre } 
 				NOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-				NOT = { has_completed_focus = SOV_form_a_fifth_column }
 			}
 		}
 		
@@ -9808,7 +10146,7 @@ allow_branch = {
 						has_dlc = "La Resistance"
 					}
 					remove_country_leader_trait = permanent_revolutionary #might have to be changed to be different for DLC
-					add_country_leader_trait = triumphant_revolutionary_LaR
+					add_country_leader_trait = triumphant_revolutionary
 				}			
 				else = {
 					remove_country_leader_trait = permanent_revolutionary
@@ -9825,7 +10163,7 @@ allow_branch = {
 						add_trait = {
 							character = SOV_lev_trotsky
 							slot = country_leader
-							trait = triumphant_revolutionary_LaR
+							trait = triumphant_revolutionary
 						}
 					}			
 					else = {
@@ -9965,7 +10303,6 @@ allow_branch = {
 				has_completed_focus = SOV_the_centre
 				has_completed_focus = SOV_the_right_opposition
 				has_completed_focus = SOV_beaten_but_not_defeated
-				has_completed_focus = SOV_form_a_fifth_column
 			}
 		}
 
@@ -12502,7 +12839,6 @@ allow_branch = {
 					}
 				}
 				NOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-				NOT = { has_completed_focus = SOV_form_a_fifth_column }
 			}
 		}
 		
@@ -12892,7 +13228,6 @@ allow_branch = {
 					}
 				}
 				NOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-				NOT = { has_completed_focus = SOV_form_a_fifth_column }
 			}
 		}
 		
@@ -12989,7 +13324,7 @@ allow_branch = {
 			is_in_faction_with = ROOT
 		}
 	}
-	289 = {
+	1076 = {
 		add_extra_state_shared_building_slots = 3
 		add_building_construction = {
 				type = industrial_complex
@@ -13288,16 +13623,6 @@ IF = {
 			TAN = {
 				exists = yes
 				is_subject = no
-			}
-			if = {
-				limit = {
-					MON = {
-						has_completed_focus = MON_cooperation_with_kuomintang
-					}
-				}
-				NOT = {
-					has_active_mission = MON_the_fate_of_tuva
-				}
 			}
 		}
 
@@ -13905,7 +14230,7 @@ IF = {
 					}
 					if = {
 						limit = {
-							has_tech = basic_medium_battery
+							has_tech = basic_heavy_battery
 						}
 						create_equipment_variant = {
 							name = "Hipper Class"
@@ -14869,7 +15194,7 @@ IF = {
 	focus = {
 		id = SOV_claims_on_poland
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		prerequisite = { focus = SOV_respect_baltic_self_determination focus = SOV_claims_in_baltic }
+		prerequisite = { focus = SOV_claims_in_baltic }
 		x = 0
 		y = 1
 		relative_position_id = SOV_claims_in_baltic
@@ -16008,7 +16333,6 @@ IF = {
 				}
 				add_opinion_modifier = { target = SOV modifier = SOV_supported_china_good }
 			}
-			unlock_decision_category_tooltip = r56_chinese_gui_category
 			set_country_flag = chi_interested_in_china
 		}
 	}
@@ -16722,7 +17046,6 @@ IF = {
 				}
 			}
 
-			unlock_decision_category_tooltip = r56_chinese_gui_category
 			set_country_flag = chi_interested_in_china
 		}
 	}
@@ -16957,7 +17280,7 @@ IF = {
 
 	focus = {
 		id = SOV_unification_of_the_exiles
-		icon = GFX_goal_MAN_contact_rfp
+		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = SOV_beaten_but_not_defeated }
 		x = -4
 		y = 1
@@ -17128,7 +17451,7 @@ IF = {
 			SOV_paranoia_medium_increase_effect = yes
 			add_timed_idea = {
 				idea = SOV_siberian_forest_soldiers_idea
-				years = 1
+				days = 365
 			}
 			#set_country_flag = SOV_embrace_the_black_hundreds_flag
 			#custom_effect_tooltip = SOV_embrace_the_black_hundreds_tt
@@ -17579,7 +17902,6 @@ IF = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_ideas = nationalism_press
 			country_event = { 
 				id = NSB_Soviet_fascist_civil_war.001 hours = 6 random_hours = 6 
 			}
@@ -20786,7 +21108,7 @@ IF = {
 				ahead_reduction = 2
 				bonus = 1.0
 				uses = 1
-				technology = heavy_tank_chassis
+				technology = super_heavy_tank_chassis
 			}
 			add_ideas = SOV_the_iron_wall_of_russian_resolve
 		}
@@ -21182,9 +21504,6 @@ IF = {
 			FRA = {
 				NOT = {
 					has_government = communism
-				}
-				NOT = {
-					has_completed_focus = FRA_compromise_with_germany
 				}
 			}
 		}
@@ -21979,7 +22298,6 @@ IF = {
 				bonus = 1.0
 				uses = 5
 				category = dd_tech
-				category = cl_tech
 				category = ca_tech
 				category = bb_tech
 				category = cv_tech
@@ -22239,7 +22557,7 @@ IF = {
 		}
 
 		allow_branch = {
-			always = NO
+			always = no
 		}
 
 		available = {
@@ -22867,17 +23185,7 @@ IF = {
 			}
 		}
 		available = {
-			FRI = {
-				is_ai = yes
-				has_war = no
-				OR = {
-					has_full_control_of_state = 671
-					has_full_control_of_state = 670
-					has_full_control_of_state = 927
-					has_full_control_of_state = 286
-				}
-				
-			}
+			always = no # needs the removed country FRI
 			VIN = {
 				exists = no
 			}
@@ -22890,14 +23198,6 @@ IF = {
 		relative_position_id = SOV_sino_soviet_treaty
 		completion_reward = {
 			custom_effect_tooltip = SOV_support_yen_bai_mutiny_tt
-			hidden_effect = {
-				FRI = {
-					add_days_mission_timeout = {
-						mission = r56_FRI_nationist_uprising_2
-						days = -5000
-					}
-				}	
-			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}

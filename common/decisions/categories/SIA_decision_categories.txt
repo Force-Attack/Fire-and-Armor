@@ -49,3 +49,53 @@ SIA_France_war_in_indochina = {
 			}
 		}
 }
+# --- added from vanilla 1.20 ---
+SIA_movie_theater_cat = {
+	allowed = {
+		original_tag = SIA
+	}
+	
+	icon = GFX_decision_category_generic_propaganda
+
+	scripted_gui = sia_movie_theater_campaigns_ui
+	
+	priority = 40
+	visible = {
+		has_completed_focus = SIA_sala_chaloem_thai_movie_theater
+		has_capitulated = no
+		is_subject = no
+		exists = yes
+	}	
+}
+
+SIA_limited_war_cat = {
+	allowed = {
+		original_tag = SIA
+	}
+	
+	icon = GFX_decision_category_generic_propaganda
+	picture = GFX_decision_cat_picture_NOR_building_fascist_support
+	
+	priority = 40
+	visible = {
+		OR = {
+			has_completed_focus = SIA_recover_indochina
+			has_completed_focus = SIA_retake_lost_british_states
+		}
+		has_capitulated = no
+		is_subject = no
+		exists = yes
+	}
+}
+
+SIA_war_fervor_cat = {
+	allowed = {
+		original_tag = SIA
+	}
+
+	priority = 50
+	visible = {
+		has_completed_focus = SIA_war_fervor
+		has_idea = idea_SIA_war_fervor
+	}
+}

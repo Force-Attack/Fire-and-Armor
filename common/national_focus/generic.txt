@@ -806,11 +806,7 @@ focus_tree = {
 				name = sub_op_bonus
 				cost_reduction = 0.5
 				uses = 2
-				technology = convoy_interdiction_ti
-				technology = unrestricted_submarine_warfare
-				technology = wolfpacks
-				technology = advanced_submarine_warfare
-				technology = combined_operations_raiding
+				category = naval_doctrine
 			}
 		}
 	}
@@ -924,7 +920,6 @@ focus_tree = {
 				bonus = 1.0
 				ahead_reduction = 2
 				uses = 1
-				category = cl_tech
 				category = ca_tech
 			}
 		}
@@ -1040,18 +1035,18 @@ focus_tree = {
 				TAG = SAU
 				TAG = PHI
 				TAG = LIB
-				#TAG = BOL
-				#TAG = PRU
-				#TAG = ECU
-				#TAG = COL
-				#TAG = VEN
-				#TAG = PAN
-				#TAG = COS
-				#TAG = NIC
-				#TAG = ELS
-				#TAG = GUA
-				#TAG = HAI
-				#TAG = DOM
+				TAG = BOL
+				TAG = PRU
+				TAG = ECU
+				TAG = COL
+				TAG = VEN
+				TAG = PAN
+				TAG = COS
+				TAG = NIC
+				TAG = ELS
+				TAG = GUA
+				TAG = HAI
+				TAG = DOM
 				TAG = ALB
 				TAG = IRE
 
@@ -1135,17 +1130,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}
@@ -1241,17 +1236,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}
@@ -1349,17 +1344,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}
@@ -1458,17 +1453,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}
@@ -1575,17 +1570,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}
@@ -1699,17 +1694,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}
@@ -1805,17 +1800,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}
@@ -1937,17 +1932,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}
@@ -2042,17 +2037,17 @@ focus_tree = {
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BUR
+					tag = BRM
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = BHU
+					tag = BHU
 				}
 				AND = {
 					is_subject = yes
 					is_ai = yes
-					ROOT = OMA
+					tag = OMA
 				}
 				is_ai = no
 			}

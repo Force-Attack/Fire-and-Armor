@@ -43,6 +43,8 @@ if = {
 			iw_large_airframe = 1
 			basic_medium_airframe = 1
 			basic_small_airframe = 1
+			air_torpedoe_1 = 1
+			bba_early_transport_plane = 1
 		}
 	else = {
 		set_air_oob = "ENG_1936_air_legacy"
@@ -53,7 +55,6 @@ if = {
 			tactical_bomber1 = 1
 			CAS1 = 1
 			naval_bomber1 = 1
-			flying_boat = 1
 		}
 	}
 }
@@ -106,10 +107,8 @@ set_technology = {
 	#improved_light_tank = 1  # PLACEHOLDER
 	#basic_heavy_tank = 1  # PLACEHOLDER
 	#basic_medium_tank = 1 # PLACEHOLDER
-	trench_warfare = 1
 
 	transport = 1
-	fleet_in_being = 1
 	electronic_mechanical_engineering = 1
 	radio = 1
 	radio_detection = 1
@@ -119,10 +118,11 @@ set_technology = {
 	basic_train = 1
 }
 
-complete_special_project = sp:sp_air_radar
+set_grand_doctrine = grand_battleplan
+set_grand_doctrine = new_fleet_in_being
 
 complete_special_project = {
-	project = sp:sp_air_rdf
+	project = sp:sp_air_radar
 	scientist = ENG_robert_watson_watt
 }
 
@@ -187,7 +187,6 @@ if = {
 		basic_ship_hull_carrier = 1
 		basic_battery = 1
 		basic_light_battery = 1
-		basic_medium_battery = 1
 		basic_heavy_battery = 1
 		basic_torpedo = 1
 		sonar = 1
@@ -199,6 +198,8 @@ if = {
 		mtg_transport = 1
 		#improved_secondary_battery = 1
 		basic_fire_control_system = 1
+		basic_dp_light_battery = 1
+		coastal_defense_ships = 1
 	}
 	add_ideas = MTG_naval_treaty_adherent
 	set_global_flag = MTG_second_london_conference
@@ -282,7 +283,7 @@ set_popularities = {
 	communism = 1
 }
 
-create_faction = Allies
+create_faction_from_template = faction_template_allies
 add_to_faction = ENG
 #add_to_faction = FRA
 add_to_faction = CAN
@@ -291,8 +292,6 @@ add_to_faction = NZL
 add_to_faction = SAF
 give_military_access = RAJ
 add_to_faction = RAJ
-give_military_access = EGY
-add_to_faction = EGY
 add_to_faction = MAL
 give_market_access = IRQ	#1930 Anglo-Iraqi Treaty
 
@@ -413,12 +412,13 @@ recruit_character = ENG_charles_goodeve
 recruit_character = ENG_nevil_shute
 recruit_character = ENG_robert_watson_watt
 recruit_character = ENG_r56_percy_hobart
+if = { limit = { has_dlc = "Graveyard of Empires" } recruit_character = ENG_jack_churchill }
+if = { limit = { has_dlc = "Thunder at Our Gates" } recruit_character = ENG_robert_menzies }
 
 country_event = { id = britain.16 days = 20 }		#George V dies
 country_event = { id = britain.17 days = 344 }		#Edward VIII abdicates for non-MtG people
 country_event = { id = britain.22 days = 512 }		#Baldwin resigns
 country_event = { id = britain.10 days = 1715 }		#Chamberlain dies
-country_event = { id = r56_eng.5 days = 5819 }		#George VI dies
 if = {
 	limit = {
 		has_dlc = "La Resistance"
@@ -616,7 +616,7 @@ if = {
 		parent_version = 0
 		modules = {
 			main_armament_slot = tank_close_support_gun
-			turret_type_slot = r56_tank_platform_mount_turret
+			turret_type_slot = tank_medium_fixed_superstructure_turret
 			suspension_type_slot = tank_bogie_suspension
 			armor_type_slot = tank_riveted_armor
 			engine_type_slot = tank_gasoline_engine
@@ -625,7 +625,6 @@ if = {
 			tank_nsb_armor_upgrade = 0
 			tank_nsb_engine_upgrade = 0
 		}
-		icon = "gfx/interface/equipmentdesigner/tanks/designer/lamp_ENG/medium_0/ENG_birch.dds"
 	}
 }
 
@@ -1963,3 +1962,210 @@ if = {
 	#}
 }
 
+# --- variants used by the 1.20 OOBs ---
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "E/F/G/H Class"
+		type = ship_hull_light_2
+		name_group = ENG_DD_HISTORICAL
+		parent_version = 0
+		design_team = mio:ENG_yarrow_shipbuilders_organization
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = ship_sonar_1
+			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Emerald Class"
+		type = ship_hull_cruiser_2
+		name_group = ENG_CL_HISTORICAL
+		parent_version = 0
+		design_team = mio:ENG_john_brown_organization
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			fixed_ship_secondaries_slot = dp_ship_secondaries_1
+			mid_1_custom_slot = ship_torpedo_1
+			mid_2_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_light_medium_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {
+		name = "County Class"
+		type = ship_hull_cruiser_1
+		name_group = ENG_CA_HISTORICAL
+		parent_version = 0
+		design_team = mio:ENG_john_brown_organization
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			fixed_ship_secondaries_slot = dp_ship_secondaries_1
+			mid_1_custom_slot = ship_airplane_launcher_1
+			mid_2_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_medium_battery_2
+		}
+		optional_assets = {
+			{
+				icon = "GFX_commonwealth_heavy_cruiser_australia"
+				model = "commonwealth_gfx_heavy_cruiser_entity"
+			}
+		}
+	}
+	create_equipment_variant = {
+		name = "Erebus Class"
+		type = ship_hull_cruiser_coastal_defense_ship
+		name_group = ENG_BM_HISTORICAL
+		parent_version = 0
+		design_team = mio:ENG_harland_wolff_organization
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_secondaries_slot = empty
+			fixed_ship_armor_slot = ship_armor_cruiser_2
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty
+		}
+		optional_assets = {
+			{
+				icon = "GFX_commonwealth_heavy_cruiser_erebus"
+				model = "commonwealth_gfx_heavy_cruiser_2_entity"
+			}
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {
+		name = "Nelson Class"
+		type = ship_hull_heavy_1
+		name_group = ENG_BB_HISTORICAL
+		parent_version = 0
+		design_team = mio:ENG_cammell_laird_organization
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = heavy_ship_engine_1
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_bb_2
+			front_1_custom_slot = ship_heavy_battery_2
+			mid_1_custom_slot = dp_ship_secondaries_1
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty
+		}
+		obsolete = yes
+	}
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+			name = "Hawker Fury" #also covers Gloster Gauntlet, Hawker Demon
+			type = small_plane_airframe_0
+			design_team = mio:ENG_supermarine_organization
+			modules = {
+				fixed_main_weapon_slot = light_mg_2x
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+			obsolete = yes
+		}
+	create_equipment_variant = {
+			name = "Hawker Nimrod" 
+			type = cv_small_plane_airframe_0
+			design_team = mio:ENG_supermarine_organization
+			modules = {
+				fixed_main_weapon_slot = light_mg_2x
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+			obsolete = yes
+		}
+	create_equipment_variant = {
+			name = "Fairey Gordon" 
+			type = small_plane_cas_airframe_0
+			design_team = mio:ENG_hawker_organization
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+			obsolete = yes
+			icon = "GFX_ENG_CAS1_medium"
+		}
+	create_equipment_variant = {
+			name = "Vickers Vildebeest" 
+			type = small_plane_naval_bomber_airframe_0
+			design_team = mio:ENG_fairey_aviation_organization
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+			icon = "GFX_ENG_naval_bomber1_medium" #TODO GABRIEL: change if art in before release
+		}
+	create_equipment_variant = {
+			name = "Blackburn Shark" 
+			type = cv_small_plane_naval_bomber_airframe_0
+			design_team = mio:ENG_fairey_aviation_organization
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+			}
+			icon = "GFX_ENG_naval_bomber1_medium"
+		}
+	create_equipment_variant = {
+			name = "Hawker Hurricane" 
+			type = small_plane_airframe_1
+			design_team = mio:ENG_supermarine_organization
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = empty
+			}
+			icon = "GFX_ENG_fighter1_medium"
+		}
+	create_equipment_variant = {
+			name = "Fairey Battle" 
+			type = small_plane_cas_airframe_1
+			design_team = mio:ENG_hawker_organization
+			modules = {
+				fixed_main_weapon_slot = small_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = empty
+			}
+			icon = "GFX_ENG_light_plane_1_medium"
+		}
+	create_equipment_variant = {
+			name = "Bristol Blenheim IF" 
+			type = medium_plane_fighter_airframe_1
+			design_team = mio:ENG_de_havilland_organization
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				engine_type_slot = engine_2_2x
+				special_type_slot_1 = lmg_defense_turret
+			}
+			icon = "GFX_ENG_heavy_fighter1_medium"
+		}
+}

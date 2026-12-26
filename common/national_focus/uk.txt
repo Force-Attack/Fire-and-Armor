@@ -71,43 +71,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = ENG_expand_the_secret_intelligence_service_focus 
-
-		prerequisite = { focus = general_rearmament_focus }
-
-		dynamic = yes
-
-		available = {
-		} 
-
-		allow_branch = {
-		}
-
-		icon = GFX_focus_generic_secret_service_agency
-
-		x = 12
-		y = 2
-		relative_position_id = limited_rearmament_focus
-
-		cost = 5
-
-		available_if_capitulated = no
-
-		completion_reward = {
-
-			IF = {
-				limit = {
-					has_intelligence_agency = no
-				}
-				create_intelligence_agency = yes
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-
-			add_ideas = ENG_mi6_ns
-
-		}
-	}
 	
 	focus = {
 		id = tizard_mission_focus
@@ -186,6 +149,7 @@ focus_tree = {
 	}
 	focus = {
 		id = maud_focus
+		mutually_exclusive = { focus = ENG_tube_alloys }
 		available = { is_in_faction_with = USA }
 		prerequisite = { focus = tizard_mission_focus }
 		icon = GFX_focus_wonderweapons
@@ -291,6 +255,44 @@ focus_tree = {
 				}
 				set_state_flag = ENG_limited_rearmament_focus_2IC
 			}
+		}
+	}
+
+	focus = {
+		id = ENG_expand_the_secret_intelligence_service_focus 
+
+		prerequisite = { focus = general_rearmament_focus }
+
+		dynamic = yes
+
+		available = {
+		} 
+
+		allow_branch = {
+		}
+
+		icon = GFX_focus_generic_secret_service_agency
+
+		x = 12
+		y = 2
+		relative_position_id = limited_rearmament_focus
+
+		cost = 5
+
+		available_if_capitulated = no
+
+		completion_reward = {
+
+			IF = {
+				limit = {
+					has_intelligence_agency = no
+				}
+				create_intelligence_agency = yes
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+
+			add_ideas = ENG_mi6_ns
+
 		}
 	}
 	focus = {
@@ -2050,6 +2052,31 @@ focus_tree = {
 		}
 	}
 	
+
+	focus = {
+		id = uk_destroyer_focus
+		prerequisite = { focus = naval_rearmament_focus }
+		icon = GFX_focus_generic_destroyer
+		x = -2
+		y = 1
+		relative_position_id = naval_rearmament_focus
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_tech_bonus = {
+				name = dd_bonus
+				bonus = 1.0
+				uses = 2
+				category = dd_tech
+			}
+		}
+	}
+
 	focus = {
 		id = ENG_admiralty_naval_staff
 		prerequisite = { focus = uk_destroyer_focus }
@@ -2083,30 +2110,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = uk_destroyer_focus
-		prerequisite = { focus = naval_rearmament_focus }
-		icon = GFX_focus_generic_destroyer
-		x = -2
-		y = 1
-		relative_position_id = naval_rearmament_focus
-		cost = 10
-		ai_will_do = {
-			factor = 1
-		}
-
-		available_if_capitulated = yes
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			add_tech_bonus = {
-				name = dd_bonus
-				bonus = 1.0
-				uses = 2
-				category = dd_tech
-			}
-		}
-	}
-
-	focus = {
 		id = ENG_secure_the_imperial_shipping_routes
 		prerequisite = {
 			focus = uk_destroyer_focus
@@ -2127,7 +2130,7 @@ focus_tree = {
 				name = ENG_secure_the_imperial_shipping_routes
 				bonus = 1.0
 				uses = 2
-				category = cl_tech
+				category = ca_tech
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = ENG_secure_the_imperial_shipping_routes
@@ -2782,7 +2785,6 @@ focus_tree = {
 						original_tag = ROM
 						original_tag = BUL
 						original_tag = TRA
-						original_tag = SZK
 						original_tag = MOL
 						original_tag = MAC
 						original_tag = MNT
@@ -3679,6 +3681,47 @@ focus_tree = {
 	
 	
 
+
+
+	
+focus = {
+		id = uk_colonial_focus
+		icon = GFX_focus_research2
+		prerequisite = { focus = uk_service_focus }
+		x = -5
+		y = 1
+		relative_position_id = uk_service_focus
+
+		available = { 
+			is_subject = no
+			#has_government = democratic
+			OR = {
+				threat > 0.05
+				has_war = yes
+			}
+		}
+		
+		cost = 10
+
+		ai_will_do = {
+			factor = 30
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+				add_ideas = ENG_colonial_elite
+			}
+		}
+	}
+
 	focus = {
 		id = uk_asia_focus 
 		prerequisite = { focus = uk_colonial_focus }
@@ -3784,6 +3827,323 @@ focus_tree = {
 			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = hongkong_focus
+		prerequisite = { focus = uk_asia_focus }
+		icon = GFX_goal_generic_fortify_city
+		x = 1
+		y = 1
+		relative_position_id = uk_asia_focus
+		cost = 5
+		ai_will_do = {
+			factor = 0.25
+		}
+		available = { 
+			326 = {
+				controls_or_subject_of = yes
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			navy_experience = 25
+			326 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 10062
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = hk_landward_forts_focus
+		prerequisite = { focus = hongkong_focus }
+		icon = GFX_goal_generic_construct_military
+		x = 0
+		y = 1
+		relative_position_id = hongkong_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}	
+		available = {
+			326 = {
+				controls_or_subject_of = yes
+			}
+		}
+
+		available_if_capitulated = yes
+
+		bypass = {
+			326 = { 
+				free_building_slots = {
+					building = anti_air_building
+					size < 2
+				}
+			}
+		}
+
+		completion_reward = { 
+			326 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = 10062
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 2				
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = hk_air_focus
+		prerequisite = { focus = hk_landward_forts_focus }
+		icon = GFX_goal_airplane_hunt
+		x = 0
+		y = 1
+		relative_position_id = hk_landward_forts_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}	
+		available = {
+			326 = {
+				controls_or_subject_of = yes
+			}
+		}
+
+		available_if_capitulated = yes
+
+		bypass = {
+			326 = { 
+				free_building_slots = {
+					building = anti_air_building
+					size < 2
+				} 
+				free_building_slots = {
+					building = air_base
+					size < 2
+				}
+			}
+		}
+		completion_reward = {
+			326 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+			
+				add_building_construction = {
+					type = air_base
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = singapore_focus
+		prerequisite = { focus = uk_asia_focus }
+		icon = GFX_goal_generic_fortify_city
+		x = -1
+		y = 1
+		relative_position_id = uk_asia_focus
+		cost = 5
+
+		available = {
+			336 = {
+				controls_or_subject_of = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { 
+			navy_experience = 25
+			336 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					province = 12299
+					instant_build = yes
+				}
+				if = {
+					limit = {
+						CONTROLLER = {
+							NOT = { tag = ENG }
+						}
+					}
+					CONTROLLER = {
+						add_autonomy_ratio = {
+							value = -0.02
+							localization = singapore_focus
+						}
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
+	}
+
+	focus = {
+		id = sp_landward_forts_focus
+		prerequisite = { focus = singapore_focus }
+		icon = GFX_goal_generic_construct_military
+		x = 0
+		y = 1
+		relative_position_id = singapore_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}	
+		available = {
+			336 = {
+				controls_or_subject_of = yes
+			}
+		}
+
+
+		available_if_capitulated = yes
+
+		bypass = {
+			336 = {
+				free_building_slots = {
+					building = anti_air_building
+					size < 2
+				}
+			}
+		}
+
+		completion_reward = {
+			336 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = 12299
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+				if = {
+					limit = {
+						CONTROLLER = {
+							NOT = { tag = ENG }
+						}
+					}
+					CONTROLLER = {
+						add_autonomy_ratio = {
+							value = -0.02
+							localization = sp_landward_forts_focus
+						}
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
+	}
+
+	focus = {
+		id = peninsular_focus
+		prerequisite = { focus = sp_landward_forts_focus }
+		icon = GFX_focus_generic_coastal_fort
+		x = 0
+		y = 1
+		relative_position_id = sp_landward_forts_focus
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}	
+		available = {
+			960 = {
+				controls_or_subject_of = yes
+			}
+			916 = {
+				controls_or_subject_of = yes
+			}
+			915 = {
+				controls_or_subject_of = yes
+			}
+			336 = {
+				controls_or_subject_of = yes
+			}
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			960 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = 7329
+					instant_build = yes
+				}
+			}
+			916 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = 4310
+					instant_build = yes
+				}
+			}
+			915 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = 7342
+					instant_build = yes
+				}
+			}
+			336 = {
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+				if = {
+					limit = {
+						CONTROLLER = {
+							NOT = { tag = ENG }
+						}
+					}
+					CONTROLLER = {
+						add_autonomy_ratio = {
+							value = -0.02
+							localization = peninsular_focus
+						}
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
 	}
 
 	focus = {
@@ -3924,356 +4284,6 @@ focus_tree = {
 			} 
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
-	}
-
-	focus = {
-		id = singapore_focus
-		prerequisite = { focus = uk_asia_focus }
-		icon = GFX_goal_generic_fortify_city
-		x = -1
-		y = 1
-		relative_position_id = uk_asia_focus
-		cost = 5
-
-		available = {
-			336 = {
-				controls_or_subject_of = yes
-			}
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available_if_capitulated = yes
-
-		completion_reward = { 
-			navy_experience = 25
-			336 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = coastal_bunker
-					level = 3
-					province = 12299
-					instant_build = yes
-				}
-				if = {
-					limit = {
-						CONTROLLER = {
-							NOT = { tag = ENG }
-						}
-					}
-					CONTROLLER = {
-						add_autonomy_ratio = {
-							value = -0.02
-							localization = singapore_focus
-						}
-					}
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
-	}
-	focus = {
-		id = sp_landward_forts_focus
-		prerequisite = { focus = singapore_focus }
-		icon = GFX_goal_generic_construct_military
-		x = 0
-		y = 1
-		relative_position_id = singapore_focus
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}	
-		available = {
-			336 = {
-				controls_or_subject_of = yes
-			}
-		}
-
-
-		available_if_capitulated = yes
-
-		bypass = {
-			336 = {
-				free_building_slots = {
-					building = anti_air_building
-					size < 2
-				}
-			}
-		}
-
-		completion_reward = {
-			336 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = bunker
-					level = 4
-					province = 12299
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = anti_air_building
-					level = 2
-					instant_build = yes
-				}
-				if = {
-					limit = {
-						CONTROLLER = {
-							NOT = { tag = ENG }
-						}
-					}
-					CONTROLLER = {
-						add_autonomy_ratio = {
-							value = -0.02
-							localization = sp_landward_forts_focus
-						}
-					}
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
-	}
-	focus = {
-		id = peninsular_focus
-		prerequisite = { focus = sp_landward_forts_focus }
-		icon = GFX_focus_generic_coastal_fort
-		x = 0
-		y = 1
-		relative_position_id = sp_landward_forts_focus
-		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
-		available = {
-			960 = {
-				controls_or_subject_of = yes
-			}
-			916 = {
-				controls_or_subject_of = yes
-			}
-			915 = {
-				controls_or_subject_of = yes
-			}
-			336 = {
-				controls_or_subject_of = yes
-			}
-		}
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			960 = {
-				add_building_construction = {
-					type = bunker
-					level = 3
-					province = 7329
-					instant_build = yes
-				}
-			}
-			916 = {
-				add_building_construction = {
-					type = bunker
-					level = 3
-					province = 4310
-					instant_build = yes
-				}
-			}
-			915 = {
-				add_building_construction = {
-					type = bunker
-					level = 3
-					province = 7342
-					instant_build = yes
-				}
-			}
-			336 = {
-				add_building_construction = {
-					type = air_base
-					level = 2
-					instant_build = yes
-				}
-				if = {
-					limit = {
-						CONTROLLER = {
-							NOT = { tag = ENG }
-						}
-					}
-					CONTROLLER = {
-						add_autonomy_ratio = {
-							value = -0.02
-							localization = peninsular_focus
-						}
-					}
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TFV_AUTONOMY }
-	}
-	focus = {
-		id = hongkong_focus
-		prerequisite = { focus = uk_asia_focus }
-		icon = GFX_goal_generic_fortify_city
-		x = 1
-		y = 1
-		relative_position_id = uk_asia_focus
-		cost = 5
-		ai_will_do = {
-			factor = 0.25
-		}
-		available = { 
-			326 = {
-				controls_or_subject_of = yes
-			}
-		}
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			navy_experience = 25
-			326 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = coastal_bunker
-					level = 3
-					province = 10062
-					instant_build = yes
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-	}
-	focus = {
-		id = hk_landward_forts_focus
-		prerequisite = { focus = hongkong_focus }
-		icon = GFX_goal_generic_construct_military
-		x = 0
-		y = 1
-		relative_position_id = hongkong_focus
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}	
-		available = {
-			326 = {
-				controls_or_subject_of = yes
-			}
-		}
-
-		available_if_capitulated = yes
-
-		bypass = {
-			326 = { 
-				free_building_slots = {
-					building = anti_air_building
-					size < 2
-				}
-			}
-		}
-
-		completion_reward = { 
-			326 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = bunker
-					level = 4
-					province = 10062
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = anti_air_building
-					level = 2				
-					instant_build = yes
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-	}
-	focus = {
-		id = hk_air_focus
-		prerequisite = { focus = hk_landward_forts_focus }
-		icon = GFX_goal_airplane_hunt
-		x = 0
-		y = 1
-		relative_position_id = hk_landward_forts_focus
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}	
-		available = {
-			326 = {
-				controls_or_subject_of = yes
-			}
-		}
-
-		available_if_capitulated = yes
-
-		bypass = {
-			326 = { 
-				free_building_slots = {
-					building = anti_air_building
-					size < 2
-				} 
-				free_building_slots = {
-					building = air_base
-					size < 2
-				}
-			}
-		}
-		completion_reward = {
-			326 = {
-				add_building_construction = {
-					type = anti_air_building
-					level = 2
-					instant_build = yes
-				}
-			
-				add_building_construction = {
-					type = air_base
-					level = 4
-					instant_build = yes
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-	}
-	
-focus = {
-		id = uk_colonial_focus
-		icon = GFX_focus_research2
-		prerequisite = { focus = uk_service_focus }
-		x = -5
-		y = 1
-		relative_position_id = uk_service_focus
-
-		available = { 
-			is_subject = no
-			#has_government = democratic
-			OR = {
-				threat > 0.05
-				has_war = yes
-			}
-		}
-		
-		cost = 10
-
-		ai_will_do = {
-			factor = 30
-		}
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			every_country = {
-				limit = {
-					OR = {
-						tag = ENG
-						is_subject_of = ENG
-					}
-				}
-				add_ideas = ENG_colonial_elite
-			}
-		}
 	}
 
 
@@ -4429,67 +4439,75 @@ focus = {
 		search_filters = {FOCUS_FILTER_INDUSTRY}	
 		completion_reward = {
 			113 = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
+				if = {
+					limit = {
+						is_in_home_area = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
 					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
 				}
 			}
 			119 = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
+				if = {
+					limit = {
+						is_in_home_area = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
 					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
 				}
 			}
 			134 = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
+				if = {
+					limit = {
+						is_in_home_area = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
 					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
 				}
 			}
 			135 = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
+				if = {
+					limit = {
+						is_in_home_area = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
 					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -5523,18 +5541,6 @@ focus = {
 			}
 			if = {
 				limit = {
-					SAF = { has_completed_focus = SAF_police_windhoek }
-				}
-				every_state = {
-					limit = {
-						is_core_of = SAF
-						NOT = { state = 275 }
-					}
-					add_core_of = ENG
-				}
-			}
-			if = {
-				limit = {
 					RAJ = { has_country_flag = ENG_accepted_federation }
 				}
 				RAJ = {
@@ -5594,7 +5600,7 @@ focus = {
 
 	focus = {
 		id = ENG_steady_as_she_goes
-		mutually_exclusive = { focus = ENG_a_change_in_course }
+		mutually_exclusive = { focus = ENG_a_change_in_course focus = ENG_visit_germany focus = ENG_opposition_to_the_national_government }
 		icon = GFX_goal_ENG_steady_as_she_goes
 
 		allow_branch = {
@@ -7878,7 +7884,6 @@ focus = {
 	focus = {
 		id = ENG_new_empire
 		icon = GFX_1_6_goal_ENG_sun_never_sets
-	 	mutually_exclusive = { focus = ENG_join_germany }
 		prerequisite = { focus = ENG_blackshirts }
 		relative_position_id = ENG_blackshirts
 	 	available = {
@@ -9583,7 +9588,6 @@ focus = {
 				bonus = 1.0
 				uses = 1
 				category = dd_tech
-				category = cl_tech
 				category = ca_tech
 				category = bb_tech
 				category = cv_tech
@@ -11450,10 +11454,10 @@ focus = {
 					limit = {
 						is_in_faction_with = ENG
 						NOT = {
-							is_in_tech_sharing_group = socialist_science_pool2
+							is_in_tech_sharing_group = socialist_science_pool
 						}
 					}
-					add_to_tech_sharing_group = socialist_science_pool2
+					add_to_tech_sharing_group = socialist_science_pool
 					hidden_effect = {
 						remove_from_tech_sharing_group = commonwealth_research
 					}

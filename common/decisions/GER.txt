@@ -11725,6 +11725,15 @@ GER_reichskommissariats = {
 				289 = {
 				    is_controlled_by_ROOT_or_subject = yes
 				}
+				1076 = {
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1077 = {
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1078 = {
+				    is_controlled_by_ROOT_or_subject = yes
+				}
 				645 = {
 				    is_controlled_by_ROOT_or_subject = yes
 				}
@@ -11856,6 +11865,9 @@ GER_reichskommissariats = {
 				state = 868
 				state = 869
 				state = 289
+				state = 1076
+				state = 1077
+				state = 1078
 				state = 645
 				state = 623
 				state = 327
@@ -12113,7 +12125,16 @@ GER_reichskommissariats = {
 				284 = {
 				    is_controlled_by_ROOT_or_subject = yes
 				}
+				1079 = {
+				    is_controlled_by_ROOT_or_subject = yes
+				}
 				723 = {
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1080 = {
+				    is_controlled_by_ROOT_or_subject = yes
+				}
+				1081 = {
 				    is_controlled_by_ROOT_or_subject = yes
 				}
 				872 = {
@@ -12184,7 +12205,10 @@ GER_reichskommissariats = {
 				state = 726
 				state = 641
 				state = 284
+				state = 1079
 				state = 723
+				state = 1080
+				state = 1081
 				state = 872
 				state = 520
 				state = 870
@@ -22488,7 +22512,6 @@ GER_occult_expeditions = {
 		cost = 50
 
 		complete_effect = {
-			civilian_factory_use = 5
 		}
 
 		remove_effect = {

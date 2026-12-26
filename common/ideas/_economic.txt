@@ -930,65 +930,6 @@ ideas = {
 			cancel_if_invalid = no
 		}
 
-		new_economic_policy = {
-
-			picture = new_economic_policy
-			
-			allowed = {
-				always = no
-			}
-			allowed_to_remove = {
-				OR = {
-					surrender_progress > 0.75
-					NOT = { has_government = communism }				
-				}
-			}
-	
-			removal_cost = -1
-			
-			modifier = {
-				consumer_goods_expected_value = 0.15
-				production_speed_buildings_factor = 0.1
-				global_building_slots_factor = -0.1
-				min_export = -0.6
-			}
-			
-			cancel_if_invalid = no
-			
-			ai_will_do = {
-   				factor = 0
-   			}
-		}
-		new_economic_policy_2 = {
-			name = new_economic_policy
-
-			picture = new_economic_policy
-			
-			allowed = {
-				always = no
-			}
-			allowed_to_remove = {
-				OR = {
-					surrender_progress > 0.75
-					NOT = { has_government = communism }				
-				}
-			}
-	
-			removal_cost = -1
-			
-			modifier = {
-				consumer_goods_expected_value = 0.05
-				production_speed_buildings_factor = 0.2
-				global_building_slots_factor = -0.2
-				min_export = -1
-			}
-			
-			cancel_if_invalid = no
-			
-			ai_will_do = {
-   				factor = 0
-   			}
-		}
 
 		Macedonian_economy = {
 			picture = generic_fascism_rising
@@ -1257,7 +1198,28 @@ ideas = {
    				factor = 0
    			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+national_defense_state = {
+			allowed = { always = no } 
+
+			picture = JAP_national_defense_state
+
+
+
+			cost = 150
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.15
+				production_speed_arms_factory_factor = 0.3
+				conversion_cost_civ_to_mil_factor= -0.3
+				conversion_cost_mil_to_civ_factor = -0.3
+				factory_energy_consumption = 0.45
+			}
+			cancel_if_invalid = no
+		}
+}
 	
 	trade_laws = { 
 		law = yes
@@ -1464,6 +1426,13 @@ ideas = {
 					}
 					NOT = { has_idea = r56_idea_capitalism_anarchist_society  }
 				}
+								if = {
+					limit = {
+						original_tag = GER
+					}
+					NOT = { has_completed_focus = GER_autarky_efforts }
+				}
+
 				if = {
 					limit = {
 						original_tag = SPR
@@ -1475,7 +1444,6 @@ ideas = {
 					limit = {
 						original_tag = MON
 					}
-					NOT = { has_completed_focus = MON_changes_within }
 				}
 			}
 						
@@ -1526,7 +1494,7 @@ ideas = {
 		
 		export_focus = {
 			
-			available = {
+			available = {				
 				if = {
 					limit = {
 						original_tag = HON
@@ -1552,7 +1520,6 @@ ideas = {
 					limit = {
 						original_tag = MON
 					}
-					NOT = { has_completed_focus = MON_changes_within }
 				}
 			}
 			
@@ -1811,10 +1778,6 @@ ideas = {
 				#	}
 				#	NOT = { has_idea = CHI_nine_power_treaty }
 				#}
-				rule = {
-					can_access_market = no
-					desc = can_not_access_market_closed_economy
-				}
 			}
 			
 			rule = {

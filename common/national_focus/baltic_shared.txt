@@ -935,7 +935,7 @@ shared_focus = {
 	prerequisite = { focus = BALTIC_rejoin_the_railways }
 	mutually_exclusive = { focus = BALTIC_axis_investments }
 		available = {
-			is_ai = NO
+			is_ai = no
 		}
 	x = -3
 	y = 1
@@ -2333,22 +2333,13 @@ shared_focus = {
 	dynamic = yes
 
 	icon = {
-		trigger = {
+		GFX_goal_generic_oil_refinery = {
 			original_tag = EST
 		}
-		value = GFX_goal_generic_oil_refinery
-	}
-	icon = {
-		trigger = {
+		GFX_focus_generic_agricultural_subsidies = {
 			original_tag = LIT
 		}
-		value = GFX_focus_generic_agricultural_subsidies
-	}
-	icon = {
-		trigger = {
-			original_tag = LAT
-		}
-		value = GFX_focus_generic_steel
+		GFX_focus_generic_steel = yes
 	}
 
 	prerequisite = { focus = BALTIC_modernize_industry }
@@ -2612,7 +2603,7 @@ shared_focus = {
 	id = BALTIC_restore_workers_republic
 	mutually_exclusive = { focus = LIT_secure_a_loyal_cabinet focus = LAT_suspend_the_constitution focus = EST_era_of_silence focus = EST_rally_the_nation }
 		available = {
-			is_ai = NO
+			is_ai = no
 		}
 	icon = GFX_goal_support_communism
 	x = 25

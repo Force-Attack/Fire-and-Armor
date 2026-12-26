@@ -2422,7 +2422,6 @@ focus_tree = {
 				}
 				AND = { 
 					ENG = { has_government = communism }
-					ROM = { NOT = { has_completed_focus = ROM_the_cordon_sanitaire } }
 				}
 			}
 		}
@@ -2437,15 +2436,6 @@ focus_tree = {
 					}
 				}
 				ENG = { country_event = { id  = generic.2 days = 7 } }
-			}
-			else_if = {
-				limit = { 
-					ROM = { 
-						has_completed_focus = ROM_the_cordon_sanitaire
-						is_faction_leader = yes
-					}
-				}
-				ROM = { country_event = { id  = generic.2 days = 7 } }
 			}
 			else = { 
 				add_political_power = 120
@@ -2661,6 +2651,26 @@ focus_tree = {
 		}
 	}
 
+
+	focus = {
+		id = GRE_expansion_of_athens_university
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = GRE_the_greater_enosis }
+		x = 0
+		y = 1
+		relative_position_id = GRE_the_greater_enosis
+		cost = 10
+		ai_will_do = {
+			base = 1
+		}
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+			add_stability = 0.10
+		}
+	}
+
 	focus = {
 		id = GRE_securing_the_bulgarian_menace
 		icon = GFX_focus_generic_attack_bulgaria
@@ -2712,6 +2722,41 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = GRE_reclaiming_the_wayward_ally
+		icon = GFX_goal_generic_attack_turkey
+		prerequisite = { focus = GRE_securing_the_bulgarian_menace }
+		mutually_exclusive = {
+			focus = GRE_realign_ourselves_with_the_central_powers
+		}
+		x = 1
+		y = 1
+		relative_position_id = GRE_securing_the_bulgarian_menace
+		cost = 10
+		ai_will_do = {
+			base = 1
+		}
+
+		available = {
+			is_subject = no
+		}
+
+		bypass = {
+			TUR = {
+				has_completed_focus = TUR_pivot_to_the_past
+			}
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			create_wargoal = {
+    			type = puppet_wargoal_focus
+   				target = TUR
+			}
+		}
+	}
+
 	focus = {
 		id = GRE_realign_ourselves_with_the_central_powers 
 		icon = GFX_goal_tripartite_pact
@@ -2859,58 +2904,6 @@ focus_tree = {
 			else = { 
 				custom_effect_tooltip = GRE_no_central_powers_tt
 			}
-		}
-	}
-	focus = {
-		id = GRE_reclaiming_the_wayward_ally
-		icon = GFX_goal_generic_attack_turkey
-		prerequisite = { focus = GRE_securing_the_bulgarian_menace }
-		mutually_exclusive = {
-			focus = GRE_realign_ourselves_with_the_central_powers
-		}
-		x = 1
-		y = 1
-		relative_position_id = GRE_securing_the_bulgarian_menace
-		cost = 10
-		ai_will_do = {
-			base = 1
-		}
-
-		available = {
-			is_subject = no
-		}
-
-		bypass = {
-			TUR = {
-				has_completed_focus = TUR_pivot_to_the_past
-			}
-		}
-
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-		completion_reward = {
-			create_wargoal = {
-    			type = puppet_wargoal_focus
-   				target = TUR
-			}
-		}
-	}
-
-	focus = {
-		id = GRE_expansion_of_athens_university
-		icon = GFX_goal_generic_scientific_exchange
-		prerequisite = { focus = GRE_the_greater_enosis }
-		x = 0
-		y = 1
-		relative_position_id = GRE_the_greater_enosis
-		cost = 10
-		ai_will_do = {
-			base = 1
-		}
-
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_research_slot = 1
-			add_stability = 0.10
 		}
 	}
 
@@ -5478,7 +5471,6 @@ focus_tree = {
 		completion_reward = {
 			generate_scientist_character = {
   				portrait = GFX_portrait
-  				portrait_tag_override = GRE
   				gender = male
   				skills = {
     				specialization_air = 2
@@ -5595,7 +5587,6 @@ focus_tree = {
 			}
 			generate_scientist_character = {
   				portrait = GFX_portrait
-  				portrait_tag_override = GRE
   				gender = male
   				skills = {
     				specialization_naval = 2
@@ -5691,7 +5682,7 @@ focus_tree = {
 				name = GRE_a_fleet_fit_for_the_aegean
 				bonus = 1.0
 				uses = 2
-				category = naval_gunnery_tech
+				category = naval_artillery
 			}
 			random_owned_controlled_state = {
 				limit = {
@@ -6112,7 +6103,6 @@ focus_tree = {
 			hidden_effect = { set_technology = { mountain_warfare = 1 } }
 				generate_scientist_character = {
   				portrait = GFX_portrait
-  				portrait_tag_override = GRE
   				gender = male
   				skills = {
     				specialization_land = 2

@@ -37,6 +37,7 @@ set_technology = {
 	tech_engineers = 1
 	tech_military_police = 1
 	transport = 1
+	tech_trucks = 1
 }
 if = {
 	limit = { has_dlc = "By Blood Alone" }
@@ -174,6 +175,11 @@ recruit_character = MEX_jesus_degollado_guizar
 recruit_character = MEX_valentin_campa
 #recruit_character = MEX_gustavo_l_gonzalez
 recruit_character = MEX_indigenous_council
+recruit_character = MEX_abelardo_rodriguez
+recruit_character = MEX_alberto_gorostieta_vega
+recruit_character = MEX_dionisio_navarro_anguiano
+recruit_character = MEX_manuel_sanchez
+recruit_character = MEX_maria_de_iturbide
 
 ### SCIENTISTS ###
 #recruit_character = MEX_alberto_salinas_carranza

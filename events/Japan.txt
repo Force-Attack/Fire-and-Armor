@@ -296,7 +296,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -311,7 +310,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -326,7 +324,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -341,7 +338,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -356,7 +352,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -371,7 +366,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -386,7 +380,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -401,7 +394,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -416,7 +408,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -431,7 +422,6 @@ country_event = {
 						CONTROLLER = {
 							OR = {
 								original_tag = FRA
-								original_tag = FRI
 								is_subject_of = FRA
 								is_subject_of = VIC
 							}
@@ -638,7 +628,6 @@ country_event = {
 					popularity = -0.05
 				}
 				else = {
-					add_ideas = RAJ_subhas_chanda_bose_tfv 
 					ENG = {
 						country_event = { id = britain.19 }
 					}

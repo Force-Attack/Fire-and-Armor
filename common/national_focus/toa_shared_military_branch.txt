@@ -6,34 +6,16 @@ shared_focus = {
 	dynamic = yes
 
 	icon = {
-		trigger = {
+		GFX_focus_CHL_ejercito_de_chile = {
 			original_tag = CHL
 		}
-		value = GFX_focus_CHL_ejercito_de_chile
-	}
-	icon = {
-		trigger = {
+		GFX_focus_ARG_army = {
 			original_tag = ARG
 		}
-		value = GFX_focus_ARG_army
-	}
-	icon = {
-		trigger = {
+		GFX_focus_BRA_army = {
 			original_tag = BRA
 		}
-		value = GFX_focus_BRA_army
-	}
-	icon = {
-		trigger = {
-			NOT = {
-				OR = {
-					original_tag = CHL
-					original_tag = ARG
-					original_tag = BRA
-				}
-			}
-		}
-		value = GFX_goal_panzerwaffe
+		GFX_goal_panzerwaffe = yes
 	} 
 
 	x = 10
@@ -691,18 +673,10 @@ shared_focus = {
 shared_focus = {
 	id = SMB_domestic_production
 	icon = {
-		trigger = {
+		GFX_focus_BRA_dec = {
 			original_tag = BRA
 		}
-		value = GFX_focus_BRA_dec
-	}
-	icon = {
-		trigger = {
-			NOT = {
-				original_tag = BRA
-			}
-		}
-		value = GFX_goal_generic_amphibious_assault
+		GFX_goal_generic_amphibious_assault = yes
 	} 
 	mutually_exclusive = { focus = SMB_foreign_designs }
 	relative_position_id = SMB_tank_warfare
@@ -962,18 +936,10 @@ shared_focus = {
 shared_focus = {
 	id = SMB_army_academy
 	icon = {
-		trigger = {
+		GFX_focus_BRA_agulhas_negras = {
 			original_tag = BRA
 		}
-		value = GFX_focus_BRA_agulhas_negras
-	}
-	icon = {
-		trigger = {
-			NOT = {
-				original_tag = BRA
-			}
-		}
-		value = GFX_focus_ETH_ecole_militaire_haile_selassie_1er
+		GFX_focus_ETH_ecole_militaire_haile_selassie_1er = yes
 	} 
 	relative_position_id = SMB_army
 	prerequisite = { focus = SMB_army }
@@ -1579,18 +1545,10 @@ shared_focus = {
 shared_focus = {
 	id = SMB_special_forces_option_2
 	icon = {
-		trigger = {
+		GFX_focus_BRA_corpo_navais = {
 			original_tag = BRA
 		}
-		value = GFX_focus_BRA_corpo_navais
-	}
-	icon = {
-		trigger = {
-			NOT = {
-				original_tag = BRA
-			}
-		}
-		value = GFX_goal_generic_amphibious_assault
+		GFX_goal_generic_amphibious_assault = yes
 	} 
 	relative_position_id = SMB_special_forces
 	prerequisite = { focus = SMB_special_forces }
@@ -2160,34 +2118,16 @@ shared_focus = {
 	}
 
 	icon = {
-		trigger = {
+		GFX_focus_CHL_fuerza_aerea_de_chile = {
 			original_tag = CHL
 		}
-		value = GFX_focus_CHL_fuerza_aerea_de_chile
-	}
-	icon = {
-		trigger = {
+		GFX_focus_ARG_air_force = {
 			original_tag = ARG
 		}
-		value = GFX_focus_ARG_air_force
-	}
-	icon = {
-		trigger = {
+		GFX_focus_BRA_air_force = {
 			original_tag = BRA
 		}
-		value = GFX_focus_BRA_air_force
-	}
-	icon = {
-		trigger = {
-			NOT = {
-				OR = {
-					original_tag = CHL
-					original_tag = ARG
-					original_tag = BRA
-				}
-			}
-		}
-		value = GFX_goal_generic_build_airforce
+		GFX_goal_generic_build_airforce = yes
 	}
 
 	cost = 5
@@ -2350,7 +2290,6 @@ shared_focus = {
 				free_building_slots = {
 					building = air_base
 					size > 0
-					include_locked = yes
 				}
 				is_owned_and_controlled_by = ROOT
 				NOT = {
@@ -2378,7 +2317,6 @@ shared_focus = {
 				free_building_slots = {
 					building = air_base
 					size > 0
-					include_locked = yes
 				}
 				is_owned_and_controlled_by = ROOT
 				NOT = {
@@ -2766,29 +2704,25 @@ shared_focus = {
 				original_tag = CHL
 			}
 			custom_effect_tooltip = CHL_modify_chilean_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.15 tooltip = air_range_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_strategic_bomber_bombing_factor = 0.15 tooltip = air_strategic_bomber_bombing_factor_tt }
+			add_to_variable = { JUNO_airforce_modifier_air_strategic_bomber_bombing_factor = 0.05 tooltip = air_strategic_bomber_bombing_factor_tt }
 		}
 		ELSE_IF = {
 			limit = {
 				original_tag = BRA
 			}
 			custom_effect_tooltip = BRA_modify_brazilian_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.15 tooltip = air_range_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_strategic_bomber_bombing_factor = 0.15 tooltip = air_strategic_bomber_bombing_factor_tt }
+			add_to_variable = { JUNO_airforce_modifier_air_strategic_bomber_bombing_factor = 0.05 tooltip = air_strategic_bomber_bombing_factor_tt }
 		}
 		ELSE_IF = {
 			limit = {
 				original_tag = ARG
 			}
 			custom_effect_tooltip = ARG_modify_argentine_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.15 tooltip = air_range_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_strategic_bomber_bombing_factor = 0.15 tooltip = air_strategic_bomber_bombing_factor_tt }
+			add_to_variable = { JUNO_airforce_modifier_air_strategic_bomber_bombing_factor = 0.05 tooltip = air_strategic_bomber_bombing_factor_tt }
 		}
 		ELSE = {
 			custom_effect_tooltip = JUNO_modify_south_american_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.15 tooltip = air_range_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_strategic_bomber_bombing_factor = 0.15 tooltip = air_strategic_bomber_bombing_factor_tt }
+			add_to_variable = { JUNO_airforce_modifier_air_strategic_bomber_bombing_factor = 0.05 tooltip = air_strategic_bomber_bombing_factor_tt }
 		}
 	}
 }
@@ -2822,7 +2756,6 @@ shared_focus = {
 				original_tag = CHL
 			}
 			custom_effect_tooltip = CHL_modify_chilean_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_superiority_efficiency = 0.05 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_cas_present_factor = 0.1 tooltip = air_cas_present_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_ground_attack_factor = 0.05 tooltip = ground_attack_factor_tt }
 		}
@@ -2831,7 +2764,6 @@ shared_focus = {
 				original_tag = BRA
 			}
 			custom_effect_tooltip = BRA_modify_brazilian_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_superiority_efficiency = 0.05 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_cas_present_factor = 0.1 tooltip = air_cas_present_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_ground_attack_factor = 0.05 tooltip = ground_attack_factor_tt }
 		}
@@ -2840,13 +2772,11 @@ shared_focus = {
 				original_tag = ARG
 			}
 			custom_effect_tooltip = ARG_modify_argentine_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_superiority_efficiency = 0.05 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_cas_present_factor = 0.1 tooltip = air_cas_present_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_ground_attack_factor = 0.05 tooltip = ground_attack_factor_tt }
 		}
 		ELSE = {
 			custom_effect_tooltip = JUNO_modify_south_american_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_superiority_efficiency = 0.05 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_cas_present_factor = 0.1 tooltip = air_cas_present_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_ground_attack_factor = 0.05 tooltip = ground_attack_factor_tt }
 		}
@@ -2883,33 +2813,25 @@ shared_focus = {
 				original_tag = CHL
 			}
 			custom_effect_tooltip = CHL_modify_chilean_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_superiority_efficiency = 0.1 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_intercept_efficiency = 0.05 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.1 tooltip = air_agility_factor_tt }
 		}
 		ELSE_IF = {
 			limit = {
 				original_tag = BRA
 			}
 			custom_effect_tooltip = BRA_modify_brazilian_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_superiority_efficiency = 0.1 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_intercept_efficiency = 0.05 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.1 tooltip = air_agility_factor_tt }
 		}
 		ELSE_IF = {
 			limit = {
 				original_tag = ARG
 			}
 			custom_effect_tooltip = ARG_modify_argentine_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_superiority_efficiency = 0.1 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_intercept_efficiency = 0.05 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.1 tooltip = air_agility_factor_tt }
 		}
 		ELSE = {
 			custom_effect_tooltip = JUNO_modify_south_american_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_superiority_efficiency = 0.1 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_intercept_efficiency = 0.05 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.1 tooltip = air_agility_factor_tt }
 		}
 	}
 }
@@ -2943,7 +2865,6 @@ shared_focus = {
 				original_tag = CHL
 			}
 			custom_effect_tooltip = CHL_modify_chilean_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.1 tooltip = air_range_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
 		}
 		ELSE_IF = {
@@ -2951,7 +2872,6 @@ shared_focus = {
 				original_tag = BRA
 			}
 			custom_effect_tooltip = BRA_modify_brazilian_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.1 tooltip = air_range_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
 		}
 		ELSE_IF = {
@@ -2959,12 +2879,10 @@ shared_focus = {
 				original_tag = ARG
 			}
 			custom_effect_tooltip = ARG_modify_argentine_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.1 tooltip = air_range_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
 		}
 		ELSE = {
 			custom_effect_tooltip = JUNO_modify_south_american_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.1 tooltip = air_range_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
 		}
 	}
@@ -2998,33 +2916,25 @@ shared_focus = {
 				original_tag = CHL
 			}
 			custom_effect_tooltip = CHL_modify_chilean_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.05 tooltip = air_range_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_ground_attack_factor = 0.1 tooltip = ground_attack_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_defence_factor = 0.1 tooltip = air_defence_factor_tt }
 		}
 		ELSE_IF = {
 			limit = {
 				original_tag = BRA
 			}
 			custom_effect_tooltip = BRA_modify_brazilian_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.05 tooltip = air_range_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_ground_attack_factor = 0.1 tooltip = ground_attack_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_defence_factor = 0.1 tooltip = air_defence_factor_tt }
 		}
 		ELSE_IF = {
 			limit = {
 				original_tag = ARG
 			}
 			custom_effect_tooltip = ARG_modify_argentine_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.05 tooltip = air_range_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_ground_attack_factor = 0.1 tooltip = ground_attack_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_defence_factor = 0.1 tooltip = air_defence_factor_tt }
 		}
 		ELSE = {
 			custom_effect_tooltip = JUNO_modify_south_american_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.05 tooltip = air_range_factor_tt }
 			add_to_variable = { JUNO_airforce_modifier_ground_attack_factor = 0.1 tooltip = ground_attack_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_defence_factor = 0.1 tooltip = air_defence_factor_tt }
 		}
 	}
 }
@@ -3052,39 +2962,6 @@ shared_focus = {
 		}
 
 	completion_reward = {
-		IF = {
-			limit = {
-				original_tag = CHL
-			}
-			custom_effect_tooltip = CHL_modify_chilean_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.05 tooltip = air_range_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_defence_factor = 0.05 tooltip = air_defence_factor_tt }
-		}
-		ELSE_IF = {
-			limit = {
-				original_tag = BRA
-			}
-			custom_effect_tooltip = BRA_modify_brazilian_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.05 tooltip = air_range_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_defence_factor = 0.05 tooltip = air_defence_factor_tt }
-		}
-		ELSE_IF = {
-			limit = {
-				original_tag = ARG
-			}
-			custom_effect_tooltip = ARG_modify_argentine_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.05 tooltip = air_range_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_defence_factor = 0.05 tooltip = air_defence_factor_tt }
-		}
-		ELSE = {
-			custom_effect_tooltip = JUNO_modify_south_american_airforce_ns_intro
-			add_to_variable = { JUNO_airforce_modifier_air_range_factor = 0.05 tooltip = air_range_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
-			add_to_variable = { JUNO_airforce_modifier_air_defence_factor = 0.05 tooltip = air_defence_factor_tt }
-		}
 		add_tech_bonus = {
 			name = SMB_jet_tech_bonus
 			bonus = 0.5
@@ -3356,34 +3233,16 @@ shared_focus = {
 	dynamic = yes
 
 	icon = {
-		trigger = {
+		GFX_focus_CHL_armada_de_chile = {
 			original_tag = CHL
 		}
-		value = GFX_focus_CHL_armada_de_chile
-	}
-	icon = {
-		trigger = {
+		GFX_focus_ARG_navy = {
 			original_tag = ARG
 		}
-		value = GFX_focus_ARG_navy
-	}
-	icon = {
-		trigger = {
+		GFX_focus_BRA_navy = {
 			original_tag = BRA
 		}
-		value = GFX_focus_BRA_navy
-	}
-	icon = {
-		trigger = {
-			NOT = {
-				OR = {
-					original_tag = CHL
-					original_tag = ARG
-					original_tag = BRA
-				}
-			}
-		}
-		value = GFX_goal_generic_build_navy
+		GFX_goal_generic_build_navy = yes
 	}
 
 	cost = 5
@@ -3798,7 +3657,7 @@ shared_focus = {
 			name = SMB_coastal_fleet
 			bonus = 1.0
 			uses = 2
-			category = cl_tech
+			category = ca_tech
 			category = dd_tech
 		}
 	}

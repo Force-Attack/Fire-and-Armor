@@ -22,65 +22,52 @@ POR_historical_plan = {
 
 	ai_national_focuses = {
 		#1936
-		POR_estado_novo
-		POR_continue_the_public_works
-		POR_instituto_superior_tecnico
-		POR_second_navy_reequipment
-		POR_support_the_spanish_nationalists
+		POR_continue_salazars_policies
+		POR_continue_the_public_works_r56
+		POR_support_continued_educational_expansion
+		POR_extend_PVDE_security_duties
+		POR_cooperation_with_the_armed_forces
+		POR_found_the_portuguese_legion
+		POR_study_the_spanish_conflict
 		#1937
-		POR_colonial_assimilation_policy
-		POR_roads_bridges_and_dams
-		POR_portuguese_legion
-		POR_arsenal_do_alfeite
-		POR_a_powerful_merchant_marine
+		POR_silence_militant_revolutionaries
+		POR_utilize_the_budget_surplus
+		POR_push_forward_modest_social_benefits
+		POR_complete_the_military_restructuring
+		POR_institute_of_higher_military_studies
+		POR_expand_ministerial_control
 		#1938
-		POR_army_reorganization
-		POR_observation_mission
-		POR_strengthen_the_regime
-		POR_corpo_do_estado_maior
-		POR_ogme
+		POR_strengthen_the_colonial_administration
+		POR_import_foreign_machinery
+		POR_subsidize_rolling_stock_production
+		POR_modernize_the_national_rail_network
+		POR_continue_the_national_electrification
+		POR_prepare_for_a_war_of_logistics
 		#1939
-		POR_appease_monarchists
-		POR_food_industries
-		POR_merchant_marine_protection
-		POR_metropolitan_army
-		POR_ogma
+		POR_evaluate_the_changing_global_order
+		POR_portugal_first
+		POR_tighten_the_regime
+		POR_modernize_our_infantry
+		POR_never_another_la_lys
 		#1940
-		POR_the_capital_of_espionage
-		POR_concordat_with_the_holy_see
-		POR_textile_industry
-		POR_portuguese_artillery
-		POR_military_research_facilities
-		#1941
-		POR_national_gold_reserves
-		POR_standardization
-		POR_submarine_effort
-		POR_extraction_industries
-		POR_colonial_army
-		#1942
-		POR_national_cruiser_production
-		POR_atlantic_defense_strategy
-		POR_staff_wargames
-		POR_hydroelectricity
-		POR_infrastructure_in_angola
-		#1943
-		POR_proudly_alone
-		POR_develop_north_angola
-		POR_develop_south_angola
-		POR_portuguese_oil
-		POR_fuzileiros
-		POR_naval_research_institute
+		POR_embrace_the_capital_of_espionage
+		POR_solidify_popular_support
+		POR_promote_national_catholicism
+		POR_bolster_the_colonial_garrison
+		POR_modernize_our_artillery_systems
+		#1941 and later
+		POR_expand_the_resource_trade
+		POR_international_and_state_defense_force
+		POR_continue_the_naval_expansion
+		POR_develop_the_angolan_interior
+		POR_develop_mozambique_r56
+		POR_long_term_economic_planning
 	}
 
 	focus_factors = {
-		POR_send_assistance = 0
-		POR_nationalist_intervention = 0
-		POR_iberian_summit = 0
-		POR_the_eastern_menace = 0
-		POR_the_communist_threat = 0
-		POR_national_syndicalism = 0
-		POR_honor_anglo_portuguese_alliance = 0
-		POR_a_royal_wedding = 0
+		POR_unite_against_salazar = 0
+		POR_restore_valiance_to_the_nation = 0
+		POR_reenter_international_affairs = 0
 	}				
 
 	research = {
