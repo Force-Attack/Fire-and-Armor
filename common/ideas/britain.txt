@@ -343,107 +343,9 @@ ideas = {
 			removal_cost = -1	
 		}
 
-		ENG_guided_by_britain_1 = {
 
-			name = ENG_guided_by_britain
 
-			allowed = {
-				always = no
-			}
 
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				political_advisor_cost_factor = -0.15
-				trade_laws_cost_factor = -0.15
-				mobilization_laws_cost_factor = -0.15
-				economy_cost_factor = -0.15
-			}
-
-			picture = eng_guided_by_britain
-			
-			removal_cost = -1	
-
-		}
-
-		ENG_guided_by_britain_2 = {
-
-			name = ENG_guided_by_britain
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				political_advisor_cost_factor = -0.25
-				trade_laws_cost_factor = -0.25
-				mobilization_laws_cost_factor = -0.25
-				economy_cost_factor = -0.25
-				autonomy_gain = 1
-			}
-
-			picture = eng_guided_by_britain
-			
-			removal_cost = -1	
-
-		}
-
-		ENG_guided_by_britain_raj_1 = {
-
-			name = ENG_guided_by_britain
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				political_advisor_cost_factor = -0.33
-				trade_laws_cost_factor = -0.33
-				mobilization_laws_cost_factor = -0.33
-				economy_cost_factor = -0.33
-			}
-
-			picture = eng_guided_by_britain
-			
-			removal_cost = -1	
-
-		}
-
-		ENG_guided_by_britain_raj_2 = {
-
-			name = ENG_guided_by_britain
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				political_advisor_cost_factor = -0.33
-				trade_laws_cost_factor = -0.33
-				mobilization_laws_cost_factor = -0.33
-				economy_cost_factor = -0.33
-				autonomy_gain = 2
-			}
-
-			picture = eng_guided_by_britain
-			
-			removal_cost = -1	
-
-		}
 		public_school_funding = {
 			allowed = {
 				always = no
@@ -3049,7 +2951,27 @@ ideas = {
 				navy_chief_cost_factor = -0.33 
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+ENG_evacuated_colonial_assets = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = tur_balkan_central_bank_wealthy_greece
+			
+			modifier = {
+				consumer_goods_factor = -0.1
+			}
+		}
+}
 
 	political_advisor = {
 		

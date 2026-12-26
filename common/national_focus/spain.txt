@@ -320,16 +320,8 @@ focus_tree = {
 				}
 				has_game_rule = {
 					rule = spr_fragmentation_status
-					option = SPR_15TH_CENTURY_ARAGON
-				}
-				has_game_rule = {
-					rule = spr_fragmentation_status
 					option = SPR_EU4
 				}	
-				has_game_rule = {
-					rule = spr_fragmentation_status
-					option = SPR_EU4_ANDALUSIA
-				}					
 														
 												
 			}
@@ -357,16 +349,6 @@ focus_tree = {
 					type = annex_everything
 				}				
 			}
-			if = {
-				limit = {
-					country_exists = CNR
-				}
-				create_wargoal = {
-					target = CNR
-					expire = 0
-					type = annex_everything
-				}				
-			}			
 			create_wargoal = {
 				target = CAT
 				expire = 0
@@ -719,7 +701,7 @@ focus_tree = {
 		completion_reward = {
 			if = {
 				limit = {
-					is_ai = NO
+					is_ai = no
 				}
 				add_timed_idea = { 
 				idea = SPA_anti_major_cuck_idea
@@ -764,7 +746,7 @@ focus_tree = {
 			activate_mission = SPA_carlist_uprising_mission
 			if = {
 				limit = {
-					is_ai = NO
+					is_ai = no
 				}
 				add_timed_idea = { 
 				idea = SPA_anti_major_cuck_idea
@@ -1076,7 +1058,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					is_ai = NO
+					is_ai = no
 				}
 				random_owned_state = {
 					create_unit = {
@@ -1878,10 +1860,6 @@ focus_tree = {
 						}
 						has_game_rule = {
 							rule = spr_fragmentation_status
-							option = SPR_15TH_CENTURY_ARAGON
-						}
-						has_game_rule = {
-							rule = spr_fragmentation_status
 							option = SPR_EU4
 						}											
 														
@@ -1976,10 +1954,6 @@ focus_tree = {
 							rule = spr_fragmentation_status
 							option = SPR_FRAGMENTED
 						}
-						has_game_rule = {
-							rule = spr_fragmentation_status
-							option = SPR_15TH_CENTURY_ARAGON
-						}																			
 					}	
 				}
 				792 = {
@@ -2016,7 +1990,6 @@ focus_tree = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
 				uses = 1
-				category = cl_tech
 				category = ca_tech
 			}
 			add_tech_bonus = {
@@ -2175,22 +2148,23 @@ focus_tree = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
-				category = naval_gunnery_tech
-				category = naval_shell_tech
+				category = naval_artillery
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
 				category = asw_tech
-				category = torpedo_equipment
+				category = cat_torpedoes
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
-				category = naval_armor_tech
-				category = damage_control_tech
+				category = naval_armor
+				technology = damage_control_1
+				technology = damage_control_2
+				technology = damage_control_3
 				
 			}					
 		}
@@ -2214,7 +2188,6 @@ focus_tree = {
 				name = SPA_commerce_protection
 				bonus = 1
 				uses = 1
-				category = cl_tech
 				category = ca_tech
 			}
 			add_doctrine_cost_reduction = {
@@ -2470,7 +2443,7 @@ focus_tree = {
                 name = infantry_artillery_bonus
                 bonus = 1
                 uses = 1
-                category = r56_jungle_infantry_tech
+                category = rangers_tech_cat
             }			
 		}
 	}
@@ -2600,18 +2573,6 @@ focus_tree = {
 					type = annex_everything
 				}				
 			}			
-            add_tech_bonus = {
-                name = infantry_artillery_bonus
-                bonus = 1
-                uses = 1
-                category = summer_clothing_tech
-			}
-            add_tech_bonus = {
-                name = infantry_artillery_bonus
-                bonus = 1
-                uses = 1
-                category = r56_desert_infantry_tech
-            }						
 		}
 
 		search_filters = {
@@ -3017,7 +2978,11 @@ focus_tree = {
                 name = special_forces_bonus
                 bonus = 1.0
                 uses = 1
-                category = r56_special_forces_training_tech 
+                technology = tech_special_forces
+                technology = advanced_special_forces
+                technology = improved_special_forces
+                technology = extreme_environment_training
+                technology = survival_training 
             }			
 		}
 	}
@@ -3845,7 +3810,7 @@ focus_tree = {
 			activate_mission = SPA_carlist_uprising_mission
 			if = {
 				limit = {
-					is_ai = NO
+					is_ai = no
 				}
 				add_timed_idea = { 
 				idea = SPA_anti_major_cuck_idea
@@ -4244,22 +4209,12 @@ focus_tree = {
 		id = SPA_portuguese_aid
 		available = {
 			NOT = { has_war_with = POR }
-			NOT = {
-				POR = {
-					has_completed_focus = POR_support_a_spanish_monarchy_in_the_war
-				}
-			}
 			any_enemy_country = {
 				NOT = {
 					has_volunteers_amount_from = {
 						tag = POR
 						count > 0
 					}
-				}
-			}
-			NOT = {
-				POR = {
-					has_completed_focus = POR_support_the_spanish_republic
 				}
 			}
 		}
@@ -5445,7 +5400,6 @@ focus_tree = {
 				name = SPA_restart_small_scale_shipbuilding
 				bonus = 1
 				uses = 1
-				category = cl_tech
 				category = ca_tech
 				ahead_reduction = 1
 			}
@@ -5936,7 +5890,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					is_ai = NO
+					is_ai = no
 				}
 				add_timed_idea = { 
 				idea = SPA_anti_major_cuck_idea
@@ -6068,7 +6022,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					is_ai = NO
+					is_ai = no
 				}
 				random_owned_state = {
 					create_unit = {
@@ -7026,10 +6980,6 @@ focus_tree = {
 						}
 						has_game_rule = {
 							rule = spr_fragmentation_status
-							option = SPR_15TH_CENTURY_ARAGON
-						}
-						has_game_rule = {
-							rule = spr_fragmentation_status
 							option = SPR_EU4
 						}											
 														
@@ -7124,10 +7074,6 @@ focus_tree = {
 							rule = spr_fragmentation_status
 							option = SPR_FRAGMENTED
 						}
-						has_game_rule = {
-							rule = spr_fragmentation_status
-							option = SPR_15TH_CENTURY_ARAGON
-						}																			
 					}						
 				}
 				792 = {
@@ -7216,7 +7162,6 @@ focus_tree = {
 				has_government = neutrality
 				OR = {
 					has_completed_focus = GER_the_central_powers
-					has_completed_focus = GER_restore_the_empire
 				}
 				is_faction_leader = yes
 				
@@ -7244,7 +7189,6 @@ focus_tree = {
 						has_government = neutrality
 						OR = {
 							has_completed_focus = GER_the_central_powers
-							has_completed_focus = GER_restore_the_empire
 						}
 						
 						NOT = {
@@ -7734,30 +7678,14 @@ focus_tree = {
 		available = {
 			is_subject = no
 			has_government = neutrality
-			ADR = {
-				exists = yes
-				NOT = {
-					is_in_faction_with = ROOT
-					is_subject_of = ROOT
-				}
-			}
+			always = no # Andorra has no country tag
 		}
-		will_lead_to_war_with = ADR
 		relative_position_id = SPA_restore_the_iberian_union
 		
 		ai_will_do = {
 			factor = 20
 		}
 		completion_reward = {
-			every_state = {
-				limit = { is_core_of = ADR }
-				add_core_of = ROOT
-			}
-			create_wargoal = {
-				type = annex_everything
-				target = ADR
-				expire = 0
-			}
 		}
 	}
 
@@ -7810,7 +7738,10 @@ focus_tree = {
 					name = JAP_expand_the_snlf
 					bonus = 1
 					uses = 1
-					category = amphibious_armor_tech
+					technology = amphibious_tank_chassis
+					technology = amphibious_drive
+					technology = amphibious_tank
+					technology = amphibious_tank_2
 				}				
 			}			
 		}
@@ -7942,22 +7873,23 @@ focus_tree = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
-				category = naval_gunnery_tech
-				category = naval_shell_tech
+				category = naval_artillery
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
 				category = asw_tech
-				category = torpedo_equipment
+				category = cat_torpedoes
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
-				category = naval_armor_tech
-				category = damage_control_tech
+				category = naval_armor
+				technology = damage_control_1
+				technology = damage_control_2
+				technology = damage_control_3
 				
 			}					
 		}
@@ -8006,7 +7938,6 @@ focus_tree = {
 				name = SPA_imperial_security
 				bonus = 1
 				uses = 2
-				category = cl_tech
 				category = ca_tech
 			}
 			add_doctrine_cost_reduction = {
@@ -8672,7 +8603,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					is_ai = NO
+					is_ai = no
 				}
 				random_owned_state = {
 					create_unit = {
@@ -9908,11 +9839,6 @@ focus_tree = {
             if = {
                 limit = {
                     has_dlc = "La Resistance"
-                    NOT = {
-                        any_other_country = {
-                            has_completed_focus = VEN_anarchism_knows_no_borders
-                        }
-                    }
                 }
                 create_operative_leader = {
                     name = "Halyna Kouzmenko"
@@ -9956,16 +9882,6 @@ focus_tree = {
                     nationalities = { CHI }
                 }
             }	
-			if = {
-				limit = {
-					has_dlc = "La Resistance"
-					has_intelligence_agency = yes
-					NOT = {
-						has_done_agency_upgrade = upgrade_linguistic_training
-					}
-				}
-				upgrade_intelligence_agency = upgrade_linguistic_training  
-			}											
 		}
 	}
 
@@ -9983,16 +9899,6 @@ focus_tree = {
 
 		completion_reward = {
 			add_ideas = ENG_special_operations_executive_idea_lar
-			if = {
-				limit = {
-					has_dlc = "La Resistance"
-					has_intelligence_agency = yes
-					NOT = {
-						has_done_agency_upgrade = upgrade_linguistic_training
-					}
-				}
-				upgrade_intelligence_agency = upgrade_linguistic_training  
-			}
 			custom_effect_tooltip = SPR_plant_the_seeds_of_revolution_tt
 			division_template = {
 				name = "Anarchist Militia"
@@ -10067,7 +9973,11 @@ focus_tree = {
                 name = special_forces_bonus
                 bonus = 1.0
                 uses = 1
-                category = r56_special_forces_training_tech 
+                technology = tech_special_forces
+                technology = advanced_special_forces
+                technology = improved_special_forces
+                technology = extreme_environment_training
+                technology = survival_training 
             }
 		}
 	}
@@ -10749,7 +10659,6 @@ focus_tree = {
 				name = SPR_the_peoples_fleet
 				bonus = 1
 				uses = 1
-				category = cl_tech
 				category = ca_tech
 			}
 			add_tech_bonus = {
@@ -12772,7 +12681,6 @@ focus_tree = {
 				name = SPR_a_red_fleet
 				bonus = 1
 				uses = 1
-				category = cl_tech
 				category = ca_tech
 			}
 			add_tech_bonus = {
@@ -12819,22 +12727,23 @@ focus_tree = {
 				name = artillery_bonus
 				bonus = 1
 				uses = 1
-				category = naval_gunnery_tech
-				category = naval_shell_tech
+				category = naval_artillery
 			}
 			add_tech_bonus = {
 				name = SPR_a_red_fleet
 				bonus = 1
 				uses = 1
 				category = asw_tech
-				category = torpedo_equipment
+				category = cat_torpedoes
 			}
 			add_tech_bonus = {
 				name = SPR_a_red_fleet
 				bonus = 1
 				uses = 1
-				category = naval_armor_tech
-				category = damage_control_tech
+				category = naval_armor
+				technology = damage_control_1
+				technology = damage_control_2
+				technology = damage_control_3
 				
 			}							
 			
@@ -12956,7 +12865,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					is_ai = NO
+					is_ai = no
 				}
 				random_owned_state = {
 					create_unit = {
@@ -14148,7 +14057,11 @@ focus_tree = {
                 name = special_forces_bonus
                 bonus = 1.0
                 uses = 1
-                category = r56_special_forces_training_tech 
+                technology = tech_special_forces
+                technology = advanced_special_forces
+                technology = improved_special_forces
+                technology = extreme_environment_training
+                technology = survival_training 
             }			
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_IMPROVEMENT }
@@ -14261,7 +14174,6 @@ focus_tree = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 2
-				category = cl_tech
 				category = ca_tech
 			}
 		}
@@ -14303,22 +14215,23 @@ focus_tree = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
-				category = naval_gunnery_tech
-				category = naval_shell_tech
+				category = naval_artillery
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
 				category = asw_tech
-				category = torpedo_equipment
+				category = cat_torpedoes
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
 				uses = 1
-				category = naval_armor_tech
-				category = damage_control_tech
+				category = naval_armor
+				technology = damage_control_1
+				technology = damage_control_2
+				technology = damage_control_3
 				
 			}					
 		}

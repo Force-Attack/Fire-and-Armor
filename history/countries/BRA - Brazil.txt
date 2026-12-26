@@ -332,6 +332,7 @@ recruit_character = BRA_washington_luis_pereira
 recruit_character = BRA_osvaldo_aranha
 recruit_character = BRA_arlindo_veiga_dos_santos
 recruit_character = BRA_random_army_chief
+if = { limit = { has_dlc = "Trial of Allegiance" } recruit_character = BRA_pedro_gastao }
 
 1939.1.1 = {
 
@@ -395,12 +396,6 @@ recruit_character = BRA_random_army_chief
 		
 
 		#doctrines
-		air_superiority = 1
-		grand_battle_plan = 1
-		trench_warfare = 1
-		fleet_in_being = 1
-		battlefleet_concentration = 1
-		convoy_sailing = 1
 
 
 		#electronics
@@ -422,6 +417,10 @@ recruit_character = BRA_random_army_chief
 		dispersed_industry = 1
 		dispersed_industry2 = 1
 	}
+
+	set_grand_doctrine = grand_battleplan
+	set_grand_doctrine = new_fleet_in_being
+	set_grand_doctrine = new_strategic_destruction
 	complete_special_project = {
 		project = sp:sp_air_radar
 	}
@@ -541,6 +540,30 @@ IF = {
 				fixed_ship_engine_slot = sub_ship_engine_1
 				rear_1_custom_slot = empty
 			}
+		}
+	}
+}
+
+# --- variants used by the 1.20 OOBs ---
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Minas Geraes Class"
+		type = ship_hull_heavy_1
+		name_group = BRA_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = heavy_ship_engine_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_bb_1
+			front_1_custom_slot = empty
+			mid_1_custom_slot = ship_secondaries_1
+			mid_2_custom_slot = ship_secondaries_1
+			rear_1_custom_slot = ship_heavy_battery_1
 		}
 	}
 }

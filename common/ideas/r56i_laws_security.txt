@@ -101,7 +101,7 @@ ideas = {
 				}
 			}
 			
-			Cost = 125
+			cost = 125
 
 			modifier = {
 				compliance_growth = 0.05

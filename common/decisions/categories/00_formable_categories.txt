@@ -1200,12 +1200,15 @@ form_polynesia_category = {
 				OR = {
 					# Polynesia
 					state = 284 #North Island
+					state = 1079
 					state = 629 #Hawaii
 					state = 684 #Caroline Islands
 					state = 638 #Guam
 					state = 641 #Tahiti
 					state = 646 #Saipan
 					state = 723 #South Island
+					state = 1080
+					state = 1081
 					state = 726 #Samoa
 				}
 			}
@@ -1636,5 +1639,52 @@ greater_italy_category = {
 	
 	allowed = {
 		
+	}
+}
+
+# --- added from vanilla 1.20 ---
+form_dacia_category = {
+
+	icon = generic_formable_nations
+	picture = GFX_decision_cat_picture_dacia
+
+	allowed = {
+		OR = {
+			original_tag = ROM # Romania
+			original_tag = MOL
+			original_tag = TRA
+		}
+		has_dlc = "To The Bitter End"
+	}
+	visible = {
+		if = {
+			limit = {
+				original_tag = ROM
+			}
+			has_completed_focus = ROM_reclaim_the_kingdom_dacia
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+form_greater_german_state_category = {
+
+	icon = generic_formable_nations
+
+	picture = GFX_decision_cat_picture_greater_proletarian_germany
+
+	allowed = {
+		has_dlc = "Gotterdammerung"
+	}
+}
+
+ROM_romania_formables_category = {
+	icon = generic_formable_nations
+
+	visible_when_empty = no
+
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
 	}
 }

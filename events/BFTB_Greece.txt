@@ -2954,7 +2954,7 @@ country_event = {
 #Tow the Stalinist Line - Soviet Union is informed of Greece's submission and of Turkey's new hostile move
 country_event = {
 	id = bftb_greece.30
-	title = bftb_greece.30.t
+	title = bftb_greece.29.t
 	desc = bftb_greece.30.desc
 	picture = GFX_report_event_tur_military_affair
 
@@ -7103,5 +7103,61 @@ country_event = {
 				modifier = BFTB_ROM_abandoned_us
 			}
 		}
+	}
+}
+# --- added from vanilla 1.20 ---
+country_event = {
+	id = bftb_greece.236
+	title =  bftb_greece.236.t
+	desc = bftb_greece.236.desc
+	picture = GFX_report_event_tur_military_affair
+
+	is_triggered_only = yes
+	
+	option = {
+		name = bftb_greece.236.a
+		ai_chance = {
+			base = 2
+			modifier = {
+				strength_ratio = {
+					tag = TUR
+					ratio < 1
+				}
+				factor = 0
+			}
+			modifier = {
+				any_other_country = {
+					has_guaranteed = TUR
+					strength_ratio = {
+						tag = ROOT
+						ratio > 1
+					}
+				}
+				factor = 0
+			}
+		}
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = TUR
+		}
+	}
+	option = {
+		name = bftb_greece.236.b
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+country_event = {
+	id = bftb_greece.237
+	title =  bftb_greece.237.t
+	desc = bftb_greece.237.desc
+	picture = GFX_report_event_tur_military_affair
+
+	is_triggered_only = yes
+
+	option = {
+		name = bftb_greece.237.a
 	}
 }

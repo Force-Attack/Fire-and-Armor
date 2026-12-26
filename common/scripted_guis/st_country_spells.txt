@@ -116,17 +116,6 @@ scripted_gui = {
 							is_subject_of = ROOT
 						}
 					}
-					AND = {
-						has_game_rule = {
-							rule = allow_subject_transfers
-							option = LOW_AUTONOMY_ONLY
-						}
-						any_country = {
-							is_ai = yes
-							is_subject_of = ROOT
-							compare_autonomy_state < autonomy_colony
-						}
-					}
 				}
 			}
 		
@@ -152,17 +141,6 @@ scripted_gui = {
 						any_country = {
 							is_ai = yes
 							is_subject_of = ROOT
-						}
-					}
-					AND = {
-						has_game_rule = {
-							rule = allow_subject_transfers
-							option = LOW_AUTONOMY_ONLY
-						}
-						any_country = {
-							is_ai = yes
-							is_subject_of = ROOT
-							compare_autonomy_state < autonomy_colony
 						}
 					}
 				}

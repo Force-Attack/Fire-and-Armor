@@ -1912,24 +1912,24 @@ unit_leader_event = {
 			#log = "Total CAS to produce = [?ROOT.ITA_missiolinis_cas_goal]"
 
 			#Establish goal - Bombers (Nav)
-			#log = "Naval Bombers in stockpile = [?ROOT.num_equipment@nav_bomber_equipment]"
-			set_variable = { ITA_missiolinis_naval_bombers_goal = num_equipment@nav_bomber_equipment }
-			#log = "Naval Bombers deployed = [?ROOT.num_deployed_planes_with_type@nav_bomber_equipment]"
-			add_to_variable = { ITA_missiolinis_naval_bombers_goal = num_deployed_planes_with_type@nav_bomber_equipment }
+			#log = "Naval Bombers in stockpile = [?ROOT.num_equipment@small_plane_naval_bomber_airframe]"
+			set_variable = { ITA_missiolinis_naval_bombers_goal = num_equipment@small_plane_naval_bomber_airframe }
+			#log = "Naval Bombers deployed = [?ROOT.num_deployed_planes_with_type@small_plane_naval_bomber_airframe]"
+			add_to_variable = { ITA_missiolinis_naval_bombers_goal = num_deployed_planes_with_type@small_plane_naval_bomber_airframe }
 			#Add to goal - Bombers (CV Nav)
-			#log = "Naval Bombers in stockpile = [?ROOT.num_equipment@nav_bomber_equipment]"
-			#add_to_variable = { ITA_missiolinis_naval_bombers_goal = num_equipment@nav_bomber_equipment }
-			#log = "Naval Bombers deployed = [?ROOT.num_deployed_planes_with_type@nav_bomber_equipment]"
-			#add_to_variable = { ITA_missiolinis_naval_bombers_goal = num_deployed_planes_with_type@nav_bomber_equipment }
+			#log = "Naval Bombers in stockpile = [?ROOT.num_equipment@small_plane_naval_bomber_airframe]"
+			#add_to_variable = { ITA_missiolinis_naval_bombers_goal = num_equipment@small_plane_naval_bomber_airframe }
+			#log = "Naval Bombers deployed = [?ROOT.num_deployed_planes_with_type@small_plane_naval_bomber_airframe]"
+			#add_to_variable = { ITA_missiolinis_naval_bombers_goal = num_deployed_planes_with_type@small_plane_naval_bomber_airframe }
 			#log = "Total naval bombers in country = [?ROOT.ITA_missiolinis_naval_bombers_goal]"
 			add_to_variable = { ITA_missiolinis_naval_bombers_goal = ITA_missiolinis_bombers_to_produce }
 			#log = "Total naval bombers to produce = [?ROOT.ITA_missiolinis_naval_bombers_goal]"
 
 			#Establish goal - Bombers (Tac)
-			#log = "Tactical Bombers in stockpile = [?ROOT.num_equipment@tac_bomber_equipment]"
-			set_variable = { ITA_missiolinis_tactical_bombers_goal = num_equipment@tac_bomber_equipment }
-			#log = "Tactical Bombers deployed = [?ROOT.num_deployed_planes_with_type@tac_bomber_equipment]"
-			add_to_variable = { ITA_missiolinis_tactical_bombers_goal = num_deployed_planes_with_type@tac_bomber_equipment }
+			#log = "Tactical Bombers in stockpile = [?ROOT.num_equipment@medium_plane_airframe]"
+			set_variable = { ITA_missiolinis_tactical_bombers_goal = num_equipment@medium_plane_airframe }
+			#log = "Tactical Bombers deployed = [?ROOT.num_deployed_planes_with_type@medium_plane_airframe]"
+			add_to_variable = { ITA_missiolinis_tactical_bombers_goal = num_deployed_planes_with_type@medium_plane_airframe }
 			#log = "Total tactical bombers in country = [?ROOT.ITA_missiolinis_tactical_bombers_goal]"
 			add_to_variable = { ITA_missiolinis_tactical_bombers_goal = ITA_missiolinis_bombers_to_produce }
 			#log = "Total tactical bombers to produce = [?ROOT.ITA_missiolinis_tactical_bombers_goal]"
@@ -13313,6 +13313,76 @@ country_event = {
 			type = take_state
 			target = FROM
 			generator = { 454 } 
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+# inert: the mod removed the Italian civil war (commented out above), vanilla bop/ITA.txt still fires it
+country_event = {
+	id = BBA_italy_civil_war.1
+	hidden = yes
+	is_triggered_only = yes
+}
+
+country_event = {
+	id = BBA_italy_council_deposes_duce.2
+	title = BBA_italy_council_deposes_duce.2.t
+	desc = BBA_italy_council_deposes_duce.2.desc
+	picture = GFX_report_event_generic_italian_fascists
+
+	is_triggered_only = yes
+
+	option = { 
+		name = BBA_italy_council_deposes_duce.2.a
+
+		custom_effect_tooltip = ITA_grand_council_considers_intervention_tt
+
+	}
+}
+
+country_event = { #Hidden event
+	id = BBA_italy_interaction_events.411
+	
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = no
+
+	#Italy joins the faction
+	option = { 
+		name = BBA_italy_interaction_events.41.a 
+		ai_chance = {
+			base = 100
+		}
+		if = {
+			limit = {
+				ENG = {
+					is_faction_leader = yes
+				}
+			}
+			ENG = { add_to_faction = FRA }
+			ENG = { add_to_faction = ITA }
+		}
+		else = {
+			ROOT = {
+				create_faction_from_template = {
+					template = faction_template_the_little_entente
+					name = stresa_front_ita
+				}
+				ROOT = { add_to_faction = ITA }
+				ROOT = { add_to_faction = ENG }
+			}
+			every_other_country = {
+				limit = {
+					NOT = {
+						original_tag = ENG
+					}
+					has_country_flag = ITA_add_to_the_stresa_front
+				}
+				ROOT = {
+					add_to_faction = PREV #Add already existing faction members to the new faction
+				}
+			}
 		}
 	}
 }

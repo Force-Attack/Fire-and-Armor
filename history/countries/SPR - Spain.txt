@@ -50,6 +50,9 @@ recruit_character = SPR_jose_millan_astray		#idem modesto
 recruit_character = SPA_rafael_garcia_valino	#idem modesto, DLC-exclusive advisor role also hidden for R56-tree
 recruit_character = SPA_miguel_ponte			#idem modesto, DLC-exclusive advisor role also hidden for R56-tree
 recruit_character = SPR_valentin_gonzalez		#idem modesto
+if = { limit = { has_dlc = "La Resistance" } recruit_character = SPR_anarchist_commune }
+if = { limit = { has_dlc = "La Resistance" } recruit_character = SPR_manuel_azana }
+if = { limit = { has_dlc = "La Resistance" } recruit_character = SPA_karl_pius_von_habsburg }
 
 if = {
 	limit = {
@@ -237,6 +240,7 @@ set_technology = {
 	gw_artillery = 1
 	interwar_antiair = 1
 	basic_train = 1
+	tech_trucks = 1
 }
 if = {
 	limit = { has_dlc = "By Blood Alone" }
@@ -247,6 +251,7 @@ if = {
 			aa_lmg = 1
 			early_bombs = 1
 		
+			bba_early_transport_plane = 1
 		}
 	else = {
 		set_technology = {
@@ -289,7 +294,6 @@ if = {
 		basic_ship_hull_cruiser = 1
 		early_ship_hull_heavy = 1
 		basic_battery = 1
-		basic_medium_battery = 1
 		#basic_secondary_battery = 1
 		basic_torpedo = 1
 		basic_depth_charges = 1
@@ -670,4 +674,41 @@ if = {
 	}
 }
 
-
+# --- variants used by the 1.20 OOBs ---
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Churucca Class"	
+		type = ship_hull_light_2
+		name_group = SPR_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = empty
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Príncipe Alfonso Class"
+		type = ship_hull_cruiser_2
+		name_group = SPR_CL_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			front_1_custom_slot = empty
+			mid_1_custom_slot = ship_torpedo_1
+			mid_2_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_light_medium_battery_1
+		}
+	}
+}

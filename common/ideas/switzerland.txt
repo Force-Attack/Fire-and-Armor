@@ -849,7 +849,20 @@ ideas = {
 				compliance_growth_on_our_occupied_states = -0.7
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+SWI_reduced_training_age = {
+			allowed = {
+				original_tag = SWI 
+			}
+			removal_cost = -1 
+			picture = tfv_can_conscription_crisis
+
+			modifier = {
+					conscription_factor  = 0.1 
+			}
+		}
+}
 
 	
 
@@ -989,6 +1002,27 @@ materiel_manufacturer = {
 
 		}
 	}			
+
+# --- added from vanilla 1.20 ---
+SWI_berna = {
+
+		picture = GFX_idea_SWI_berna
+		
+		allowed = { always = no }
+
+		visible = {
+			NOT = { has_completed_focus = SWI_swiss_armored_divisions }
+		}
+		
+		research_bonus = {
+			motorized_equipment = 0.15
+		}
+		
+		traits = { motorized_equipment_manufacturer }
+		
+		modifier = {
+		}
+	}
 }
 
 # industrial_concern = {	#mostly making trucks the road to 56 role makes more sense
@@ -1038,4 +1072,46 @@ materiel_manufacturer = {
 			}
 		}
 	}
+
+# --- added from vanilla 1.20 ---
+aircraft_manufacturer = {
+SWI_eidgenossische_FW = {
+			
+		available = {
+			has_completed_focus = SWI_swiss_airplane_designs
+		}
+		picture = SWI_eidgenossische_FW
+		
+		allowed = { always = no }
+
+		cost = 50
+		
+		research_bonus = {
+			air_equipment = 0.15
+		}
+		
+		traits = { light_aircraft_manufacturer }
+		
+		modifier = {
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+naval_manufacturer = {
+SWI_werner_risch = {
+		picture = GFX_idea_SWI_werner_risch
+		allowed = { always = no }
+					
+		research_bonus = {
+			naval_equipment = 0.15
+		}
+		
+		traits = { convoy_escort_naval_manufacturer }
+	}
+}
 }

@@ -481,7 +481,1510 @@ ideas = {
 				industrial_capacity_dockyard = 0.2
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+idea_AST_civil_war_on_their_own = {
+
+			picture = generic_intel_bonus
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			cancel = {
+				has_civil_war = no
+			}
+			modifier = {
+				ai_call_ally_desire_factor = -10000
+				ai_join_ally_desire_factor = -10000
+			}
+			rule = {
+				can_decline_call_to_war = yes
+				can_join_factions = no
+			}
+
+		}
+
+ast_foreign_communist_influence_idea = {
+
+			picture = generic_intel_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				stability_factor = -0.05
+				communism_drift = 0.15
+			}
+		}
+
+ast_support_for_comrades_idea = {
+
+			picture = generic_intel_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				send_volunteer_size = 2
+				send_volunteers_tension = -0.5
+				send_volunteer_divisions_required = -0.75
+			}
+		}
+
+ast_support_for_comrades_idea_improved = {
+
+			picture = generic_intel_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				send_volunteer_size = 6
+				send_volunteers_tension = -0.5
+				send_volunteer_divisions_required = -0.75
+			}
+		}
+
+AST_great_depression_taog_spirit_fake = { #Fake for bookmark
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				always = no
+			}
+
+			picture = generic_economic_crisis
+
+			modifier = {
+				consumer_goods_factor = 0.4
+				stability_factor = -0.1
+				industrial_capacity_factory = -0.15
+				industrial_capacity_dockyard = -0.15
+			}
+   		}
+
+AST_citizen_army_spirit_fake = { #Fake for bookmark
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				always = no
+			}
+
+			picture = citizen_militia_1
+
+			modifier = {
+				army_non_core_attack_factor = -0.15
+				army_non_core_defence_factor = -0.15
+			}
+   		}
+
+AST_war_is_coming_spirit_fake = { #Fake for bookmark
+
+   			allowed = {
+				always = no
+			}
+
+			available = {
+				always = no
+			}
+
+			picture = generic_war_preparation
+
+			modifier = {
+				war_support_factor = 0.05
+			}
+   		}
+
+AST_unratified_westminster_act_idea = { #Will apply to vanilla too
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_abandon_the_westminster_system
+
+			cancel = {
+				is_subject = no
+			}
+
+			rule = {
+				can_decline_call_to_war = no 
+			}
+
+		}
+
+AST_australian_war_cabinet_idea = {
+
+			allowed = {
+				always = no
+				original_tag = AST
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_conference
+
+			modifier = {
+				max_planning = 0.1
+				command_power_gain = 0.5
+				max_command_power = 20 
+				custom_modifier_tooltip = AST_australian_war_cabinet_idea_tt
+			}
+		}
+
+AST_australian_war_cabinet_war_idea = {
+
+			allowed = {
+				always = no
+				original_tag = AST
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_conference
+
+			on_add = {
+				add_offsite_building = { 
+					type = arms_factory
+					level = 2 #Edit AST_australian_war_cabinet_war_idea_tt if changed
+				}
+			}
+
+			modifier = {
+				max_planning = 0.1
+				command_power_gain = 0.5
+				max_command_power = 20 
+				custom_modifier_tooltip = AST_australian_war_cabinet_war_idea_tt
+			}
+		}
+
+AST_singapore_strategy_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_fortify_the_borders
+
+			modifier = {
+				civilian_factory_use = 1
+			}
+
+			cancel = {
+				NOT = { controls_state = 1021 } #Singapore
+			}
+
+			on_remove = { #Edit AST_singapore_strategy_idea_desc if changed
+				IF = {
+					limit = {
+						controls_state = 1021
+					}
+					1021 = {
+						add_building_construction = { #edit AST_singapore_strategy_tt /AND/ AST_singapore_strategy_idea_desc if changed
+							type = air_base 
+							level = 2 
+							instant_build = yes
+						}
+						add_building_construction = { #edit AST_singapore_strategy_tt /AND/ AST_singapore_strategy_idea_desc if changed
+							type = naval_base 
+							level = 2 
+							instant_build = yes
+							province = {
+				  				all_provinces = yes
+				  				limit_to_victory_point > 0
+				  				limit_to_coastal = yes
+				  			}
+						}
+						add_building_construction = { #edit AST_singapore_strategy_tt /AND/ AST_singapore_strategy_idea_desc if changed
+							type = coastal_bunker 
+							level = 1 
+							province = {
+				  				all_provinces = yes
+				  				limit_to_victory_point > 0
+				  				limit_to_coastal = yes
+				  			}
+						}
+					}
+				}		
+			}
+		
+		}
+
+AST_all_dressed_up_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = chi_army_corruption3
+
+			cancel = {
+				NOT = {
+					OR = {
+						is_in_faction_with = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
+
+			on_add = {
+				add_offsite_building = { 
+					type = arms_factory
+					level = 2 #Edit AST_all_dressed_up_idea_tt if changed
+				}
+			}
+
+			on_remove = {
+				add_offsite_building = {
+					type = arms_factory
+					level = -2 #Edit AST_all_dressed_up_idea_tt if changed
+				}
+			}
+
+			modifier = {
+				custom_modifier_tooltip = AST_all_dressed_up_idea_tt
+			}
+
+			equipment_bonus = { 
+				infantry_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				support_equipment = {
+					instant = yes
+					build_cost_ic = -0.025
+				}
+				artillery_equipment = {
+					instant = yes
+					build_cost_ic = -0.025
+				}
+			}
+
+		}
+
+AST_no_foreign_battlefields_idea_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = RAJ_independence_movement
+
+			modifier = {
+				autonomy_gain = 0.3
+			}
+
+		}
+
+AST_no_foreign_battlefields_idea_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = RAJ_independence_movement
+
+			modifier = {
+				autonomy_gain = 0.5
+			}
+		}
+
+AST_voluntary_foreign_service_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_volunteer_defence_corps
+
+			modifier = {
+				send_volunteer_divisions_required = -0.50
+				send_volunteers_tension = -0.40
+				send_volunteer_size = 4
+			}
+
+		}
+
+AST_liberty_loans_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_liberty_loans
+
+			modifier = {
+				consumer_goods_factor = -0.1
+			}
+
+		}
+
+AST_faction_training_initiative_idea_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = RAJ_military_into_the_workforce
+
+			cancel = {
+				NOT = {
+					is_in_faction_with = AST
+				}
+			}
+
+			modifier = {
+				training_time_factor = -0.05
+				experience_gain_army_factor = 0.05
+				experience_gain_navy_factor = 0.05
+				experience_gain_air_factor = 0.05
+				custom_modifier_tooltip = AST_faction_training_initiative_idea_1_tt
+			}
+
+		}
+
+AST_faction_training_initiative_idea_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = RAJ_military_into_the_workforce
+
+			cancel = {
+				NOT = {
+					is_in_faction_with = AST
+				}
+			}
+
+			modifier = {
+				training_time_factor = -0.1
+				experience_gain_army_factor = 0.1
+				experience_gain_navy_factor = 0.1
+				experience_gain_air_factor = 0.1
+				custom_modifier_tooltip = AST_faction_training_initiative_idea_2_tt
+			}
+
+		}
+
+AST_temp_political_power_factor_cost = {
+			picture = EST_exploit_the_banks
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+			modifier = { political_power_gain = -0.15 }
+		}
+
+AST_referendum_aviation_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_air_research
+
+			research_bonus = { #Edit AST_political_events.1.a.tt if changed
+				air_equipment = 0.15
+			}
+
+			modifier = { #Edit AST_political_events.1.a.tt if changed	
+				production_speed_air_base_factor = 0.05
+			}
+		}
+
+AST_referendum_marketing_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = PER_fund_state_intelligence_idea
+
+			modifier = { #Edit AST_political_events.1.b.tt if changed
+				consumer_goods_factor = -0.10
+			}
+		}
+
+AST_wool_agreement_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = AST_wool_agreement
+
+			targeted_modifier = {
+	   			tag = AST
+	  			trade_cost_for_target_factor = -0.30
+	  			extra_trade_to_target_factor = 0.15
+	  			
+   			}	
+		}
+
+AST_australian_comforts_fund_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = AST_australian_comforts_fund_idea
+
+			modifier = {
+				army_org_factor = 0.05
+				org_loss_when_moving = -0.1
+   			}	
+		}
+
+AST_cabinet_trust_state_1_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_cabinet_trust1_idea
+
+			modifier = { #Edit AST_cabinet_trust_state_1_tt if changed
+				stability_factor = -0.30
+				political_power_factor = -0.2
+				war_support_factor = -0.15
+			}
+
+		}
+
+AST_cabinet_trust_state_2_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_cabinet_trust2_idea
+
+			modifier = { #Edit AST_cabinet_trust_state_2_tt if changed
+				stability_factor = -0.25
+				political_power_factor = -0.17
+				war_support_factor = -0.12
+			}
+
+		}
+
+AST_cabinet_trust_state_3_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_cabinet_trust3_idea
+
+			modifier = { #Edit AST_cabinet_trust_state_3_tt if changed
+				stability_factor = -0.20
+				political_power_factor = -0.15
+				war_support_factor = -0.10
+			}
+
+		}
+
+AST_cabinet_trust_state_4_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_cabinet_trust4_idea
+
+			modifier = { #Edit AST_cabinet_trust_state_4_tt if changed
+				stability_factor = -0.15
+				political_power_factor = -0.12
+				war_support_factor = -0.07
+			}
+
+		}
+
+AST_cabinet_trust_state_5_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_cabinet_trust5_idea
+
+			modifier = { #Edit AST_cabinet_trust_state_5_tt if changed
+				stability_factor = -0.10
+				political_power_factor = -0.1
+				war_support_factor = -0.05
+			}
+
+		}
+
+AST_british_military_construction_aid_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_fortify_the_borders
+
+			on_add = {
+				add_offsite_building = {
+				    type = industrial_complex
+				    level = 2 #Edit AST_british_military_construction_aid_idea_tt if changed
+				}
+			}
+
+			on_remove = {
+				add_offsite_building = {
+					type = industrial_complex
+					level = -2 #Edit AST_british_military_construction_aid_idea_tt if changed
+				}
+			}
+
+			modifier = {
+				custom_modifier_tooltip = AST_british_military_construction_aid_idea_tt
+			}
+
+		}
+
+AST_country_party_influence_uap = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_add = {
+               	add_to_variable = {
+               		var = AST_uap_votes_daily_var
+                    value = 0.02 
+               	}
+               	AST_votes_change_effect = yes
+			}
+
+			on_remove = {
+               	add_to_variable = {
+               		var = AST_uap_votes_daily_var
+                    value = -0.02 
+               	}
+               	AST_votes_change_effect = yes
+			}
+
+			picture = AST_country_party_influence_spirit
+		
+			modifier = {
+				custom_modifier_tooltip = AST_country_party_influence_uap_tt
+			}
+
+		}
+
+AST_country_party_influence_alp = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_add = {
+				add_to_variable = {
+               		var = AST_alp_votes_daily_var
+                    value = 0.02 
+               	}
+               	AST_votes_change_effect = yes
+			}
+
+			on_remove = {
+				add_to_variable = {
+               		var = AST_alp_votes_daily_var
+                    value = -0.02 
+               	}
+               	AST_votes_change_effect = yes
+			}
+
+			picture = AST_country_party_influence_spirit
+		
+			modifier = {
+				custom_modifier_tooltip = AST_country_party_influence_alp_tt
+			}
+
+		}
+
+AST_anti_fascist_measures = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_banned
+
+			on_add = {
+				set_country_flag = AST_anti_fascist_measures_triggered_flag
+			}
+
+			modifier = {
+				fascism_drift = -0.03
+			}
+
+		}
+
+AST_investigation_branch = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_investigation_branch
+
+			modifier = {
+				subversive_activites_upkeep = -0.5
+			}
+
+		}
+
+AST_TAOG_central_bureau = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_spy_intel
+
+			modifier = {
+				subversive_activites_upkeep = -0.5
+			}
+
+		}
+
+AST_invasion_planning = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			on_remove = {
+				add_ideas = { #Edit AST_invasion_planning_desc if changed
+					AST_war_plan_japan
+				}
+				create_wargoal = {
+	                type = annex_everything
+	                target = JAP
+	            }
+			}
+
+			removal_cost = -1
+
+			picture = CZE_planning_bonus
+
+			modifier = {
+				political_power_cost = 1.0
+				command_power_gain = -0.2
+			}
+
+		}
+
+AST_war_plan_japan = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_japanese_conflict
+
+			targeted_modifier = { 
+				tag = JAP
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.1
+				breakthrough_bonus_against = 0.1
+			}
+
+		}
+
+AST_war_strategy = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_japanese_conflict
+
+			targeted_modifier = { 
+				tag = JAP
+				attack_bonus_against = 0.10
+				defense_bonus_against = 0.20
+			}
+
+		}
+
+AST_australias_glorious_fleet = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = AST_royal_australian_navy
+
+			targeted_modifier = {
+				tag = AST
+				spotting_chance_against = -0.1
+				navy_capital_ship_attack_factor_against = -0.1	
+			}
+		}
+
+AST_australian_culture_investments_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				add_ideas = { 
+					AST_a_sense_of_place
+				}
+			}
+
+			picture = AST_australian_culture_investments
+
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+
+		}
+
+AST_a_sense_of_place = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_a_sense_of_place
+
+			modifier = {
+				political_power_factor = 0.1
+				stability_factor = 0.1
+				war_support_factor = 0.1
+			}
+
+		}
+
+AST_a_sense_of_place_upgraded = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = AST_a_sense_of_place
+
+			modifier = {
+				political_power_factor = 0.1
+				stability_factor = 0.1
+				war_support_factor = 0.15
+				conscription_factor = 0.1
+			}
+
+		}
+
+AST_the_promise_of_nauru = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_deal_with_the_devil
+
+			modifier = {
+				custom_modifier_tooltip = AST_the_promise_of_nauru_tt
+			}
+
+		}
+
+AST_nationalizing_spirit = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_nationalization
+
+			modifier = {
+				industrial_capacity_factory = -0.30
+				industrial_capacity_dockyard = -0.30
+			}
+		}
+
+AST_poor_population_growth = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_immigration
+
+			modifier = { 
+				monthly_population = -0.1
+			}
+
+		}
+
+AST_the_pacific_garrison_1 = { #Supported by oil supply
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_sea_focused_navy
+
+			modifier = { 
+				base_fuel_gain_factor = 0.15
+				convoy_escort_efficiency = 0.15
+				naval_detection = 0.1
+				spotting_chance = 0.1
+			}
+
+		}
+
+AST_the_pacific_garrison_2 = { #Not supported by oil supply
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_sea_focused_navy
+
+			modifier = { 
+				convoy_escort_efficiency = 0.15
+				naval_detection = 0.1
+				spotting_chance = 0.1
+			}
+
+		}
+
+AST_the_pacific_garrison_eng = { #ENG: Supporting AST oil supply
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_sea_focused_navy
+
+			modifier = { 
+				base_fuel_gain_factor = -0.15
+			}
+
+		}
+
+AST_phosphate_commission = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = INS_bangka_bauxite_export
+
+			cancel = {
+				725 = {
+					NOT = {
+						is_owned_by = AST
+					}
+				}
+			}
+
+			modifier = {
+				consumer_goods_factor = -0.10
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+AST_war_carriers_idea = {
+
+			picture = generic_logistics
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				custom_modifier_tooltip = AST_war_carriers_tech_tt
+			}
+		}
+
+AST_strike_ongoing = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ICE_general_strike
+
+			cancel = {
+				OR = {
+					has_completed_focus = AST_all_for_one_one_for_all
+					has_government = communism
+				}
+			}
+
+			modifier = {
+				consumer_goods_factor = 0.10
+				industrial_capacity_factory = -0.10
+				industrial_capacity_dockyard = -0.10
+			}
+		}
+
+AST_communist_ideals = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				 has_government = communism
+			}
+
+			removal_cost = -1
+
+			picture = generic_communism_drift_bonus
+
+			modifier = {
+				democratic_drift = -0.05
+				communism_drift = 0.05
+			}
+		}
+
+AST_toe_the_line_spirit = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+
+AST_defying_american_interference_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_usa_conflict
+
+			targeted_modifier = {
+				tag = USA
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+		}
+
+AST_new_guard_spirit = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = stiff_upper_lip
+
+			modifier = {
+				custom_modifier_tooltip = AST_new_guard_spirit_tt
+			}
+		}
+
+AST_fascist_legion_spirit = {
+		
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = stiff_upper_lip
+
+			modifier = {
+				resistance_target = -0.1
+				compliance_growth = 0.1
+				required_garrison_factor = -0.15
+				resistance_damage_to_garrison = -0.15
+				stability_factor = 0.1
+			}
+		}
+
+AST_monarchist_intervention_spirit = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_monarchist_uprising
+
+			modifier = {
+				stability_factor = 0.15
+				war_support_factor = 0.05
+				neutrality_drift = 0.1
+			}
+
+			on_remove = {
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+
+AST_standard_gauge_railway = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_build_infrastructure
+
+			modifier = {
+				production_speed_rail_way_factor = 0.1
+			}
+		}
+
+AST_central_bureau_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_intel_bonus
+
+			modifier = {
+				decryption_factor = 0.15
+			}
+		}
+
+AST_make_common_cause_idea = {
+
+			picture = PER_unification_initiative_idea
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				autonomy_manpower_share_from_subjects = 0.1
+			}
+			
+		}
+
+AST_IRE_out_of_the_den_idea = {
+
+			picture = FRA_army_of_aggression_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+	   			tag = ENG
+	  			defense_bonus_against = 0.15
+   			}	
+			
+		}
+
+AST_IRE_stationed_troops_idea = {
+
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+			
+		}
+
+AST_scrap_iron_flotilla_taog_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = escort_effort_focus
+
+			equipment_bonus = {
+				ship_hull_light = {
+					instant = yes
+					naval_range = 0.15
+					build_cost_ic = -0.1
+				}
+			}
+
+		}
+
+AST_cruising_for_a_bruising_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_navy_cruiser_warfare
+
+			equipment_bonus = {
+				ship_hull_cruiser = {
+					instant = yes
+					naval_range = 0.15
+					build_cost_ic = -0.1
+				}
+			}
+
+		}
+
+AST_strike_from_down_under_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_navy_submarines
+
+			equipment_bonus = {
+				ship_hull_submarine = {
+					instant = yes
+					naval_range = 0.15
+					sub_visibility = -0.1
+					surface_detection = 0.1
+				}
+			}
+			
+		}
+}
 
 	industrial_concern = {
 		bhp_steel = {
@@ -539,7 +2042,215 @@ ideas = {
 			traits = { electronics_developer }
 		}
 
-	}
+	
+# --- added from vanilla 1.20 ---
+AST_broken_hill_proprietary_company_ic = { 
+
+			picture = AST_broken_hill_proprietary_company
+
+			allowed = { always = no }
+
+			available = {
+			}
+
+
+			visible = {
+				NOT = {
+					OR = {
+						has_completed_focus = AST_broken_hill_propietary_company
+						has_completed_focus = AST_planned_extraction
+					}
+				}
+			}
+
+			research_bonus = {
+				excavation_tech = 0.10
+			}
+		
+			traits = { AST_the_big_australian } 
+
+			modifier = {
+			}
+		}
+
+AST_broken_hill_proprietary_company_improved_ic = { 
+
+			picture = AST_broken_hill_proprietary_company
+
+			allowed = { always = no }
+
+			available = {
+			}
+
+
+			visible = {
+				OR = {
+					has_completed_focus = AST_broken_hill_propietary_company
+					has_completed_focus = AST_planned_extraction
+				}
+
+			}
+
+			research_bonus = {
+				excavation_tech = 0.15
+			}
+		
+			traits = { AST_the_big_australian_upgraded } 
+
+			modifier = {
+			}
+		}
+
+AST_bradford_cotton_mills_ic = {
+
+			picture = AST_bradford_cotton_mills_ic
+
+			allowed = { always = no }
+
+			available = {
+			}
+
+
+			visible = {
+				NOT = {
+					has_completed_focus = AST_wool_agreement
+				}
+			}
+
+			research_bonus = {
+				industry = 0.05
+			}
+		
+			traits = { AST_denim_factory } 
+
+			modifier = {
+			}
+		}
+
+AST_bradford_cotton_mills_improved_ic = {
+
+			picture = AST_bradford_cotton_mills_ic
+
+			allowed = { always = no }
+
+			available = {
+			}
+
+
+			visible = {
+				has_completed_focus = AST_wool_agreement
+			}
+
+			research_bonus = {
+				industry = 0.10
+			}
+		
+			traits = { AST_denim_factory_upgraded } 
+
+			modifier = {
+			}
+		}
+
+AST_mount_isa_mines_ic = { 
+
+			picture = AST_mount_isa_mines_ic
+
+			allowed = { always = no }
+
+			available = {
+			}
+
+
+			visible = {
+				NOT = {
+					has_completed_focus = AST_planned_extraction
+				}
+			}
+
+			research_bonus = {
+				excavation_tech = 0.20
+			}
+		
+			traits = { AST_mount_isa } 
+
+			modifier = {
+			}
+		}
+
+AST_mount_isa_mines_improved_ic = { 
+
+			picture = AST_mount_isa_mines_ic
+
+			allowed = { always = no }
+
+			available = {
+			}
+
+
+			visible = {
+				has_completed_focus = AST_planned_extraction
+			}
+
+			research_bonus = {
+				excavation_tech = 0.25
+			}
+		
+			traits = { AST_mount_isa_upgraded } 
+
+			modifier = {
+			}
+		}
+
+AST_whyalla_steelworks_ic = { 
+
+			picture = AST_whyalla_steelworks_ic
+
+			allowed = { always = no }
+
+			available = {
+			}
+
+
+			visible = {
+				NOT = {
+					has_completed_focus = AST_broken_hill_propietary_company
+				}
+			}
+
+			research_bonus = {
+				industry = 0.05
+			}
+		
+			traits = { AST_steelworks_and_shipyard } 
+
+			modifier = {
+			}
+		}
+
+AST_whyalla_steelworks_improved_ic = { 
+
+			picture = AST_whyalla_steelworks_ic
+
+			allowed = { always = no }
+
+			available = {
+			}
+
+
+			visible = {
+				has_completed_focus = AST_broken_hill_propietary_company
+			}
+
+			research_bonus = {
+				industry = 0.10
+			}
+		
+			traits = { AST_steelworks_and_shipyard_upgraded } 
+
+			modifier = {
+			}
+		}
+}
 
 	tank_manufacturer = {
 		new_south_wales_rc = {
@@ -563,7 +2274,60 @@ ideas = {
 			}
 		}
 
-	}
+	
+# --- added from vanilla 1.20 ---
+AST_american_car_and_foundry_organization_idea = {
+			name = AST_american_car_and_foundry_organization
+
+			picture = AST_american_car_and_foundry
+
+			allowed = { always = no }
+
+			available = {
+				owner = {
+					has_completed_focus = AST_united_states_as_our_keystone
+				}
+			}
+
+			visible = {
+			}
+
+			cost = 150
+
+			research_bonus = {
+				armor = 0.15
+			}
+			
+			traits = { }
+			
+			equipment_bonus = {
+				medium_tank_chassis = {
+					build_cost_ic = -0.1
+				}
+				light_tank_chassis = {
+					build_cost_ic = -0.1
+				}
+			}
+					
+			modifier = {
+			}
+		}
+
+AST_kirov = {
+			name = kirov
+			picture = SOV_kirov
+			allowed = { always = no }
+			visible = {
+				has_completed_focus = AST_westward_battles
+			}
+			research_bonus = {
+				armor = 0.15
+			}
+			traits = { heavy_tank_manufacturer }
+			modifier = {
+			}
+		}
+}
 
 	naval_manufacturer = {
 		
@@ -764,5 +2528,181 @@ ideas = {
 #				factor = 1
 #			}
 #		}
-	}
+	
+# --- added from vanilla 1.20 ---
+AST_gloster_aircraft_organization_idea = {
+			name = AST_gloster_aircraft_organization
+
+			picture = AST_gloster_aircraft
+
+			allowed = { always = no }
+
+			available = {
+				owner = { 
+					OR = {
+						has_completed_focus = AST_solidarity_by_the_empire
+						has_completed_focus = AST_british_pact
+					}
+				}
+			}
+
+			visible = {
+			}
+
+			cost = 150
+
+			research_bonus = {
+				air_equipment = 0.25
+			}
+			
+			traits = { light_aircraft_manufacturer }
+					
+			modifier = {
+			}
+		}
+
+AST_curtiss-wright_organization_idea = {
+			name = AST_curtiss-wright_organization
+
+			picture = AST_curtiss-wright
+
+			allowed = { always = no }
+
+			available = {
+				owner = { 
+					has_completed_focus = AST_united_states_as_our_keystone 
+				}
+			}
+
+			visible = {
+			}
+
+			cost = 150
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+			
+			traits = { multi_role_aircraft_manufacturer }
+					
+			modifier = {
+			}
+		}
+
+AST_lockheed_organization_idea = {
+			name = AST_lockheed_organization
+
+			picture = lockheed
+
+			allowed = { always = no }
+
+			available = {
+				owner = { 
+					has_completed_focus = AST_united_states_as_our_keystone 
+				}
+			}
+
+			visible = {
+			}
+
+			cost = 150
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+			
+			traits = { fuel_efficient_aircraft_manufacturer }
+					
+			modifier = {
+			}
+		}
+
+AST_yakovlev_design_bureau = {
+		    name = yakovlev_design_bureau
+		    picture = yakovlev_design_bureau
+		    allowed = { always = no }
+		    visible = {
+		        has_completed_focus = AST_westward_battles
+		    }
+		    research_bonus = {
+		        air_equipment = 0.15
+		    }
+		    traits = { naval_aircraft_manufacturer }
+		    modifier = {
+		    }
+		}
+}
+
+# --- added from vanilla 1.20 ---
+hidden_ideas = {
+AST_electrical_engineer_hidden_idea = {
+			allowed = {
+				always = no
+			}
+
+			picture = AFG_electrification
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			research_bonus = {
+				electronics = 0.15
+			}
+		}
+
+AST_election_campaign_pp_cost_hidden_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			on_remove = { 
+				IF = {
+					limit = {
+                        check_variable = {
+                            var = AST_campaigning_for_party
+                            value = 1
+                            compare = equals
+                        }
+                    }
+                    add_to_variable = {
+                        var = AST_uap_votes_daily_var
+                        value = -0.05 
+                    }
+                }
+
+                IF = {
+					limit = {
+                        check_variable = {
+                            var = AST_campaigning_for_party
+                            value = 2
+                            compare = equals
+                        }
+                    }
+                    add_to_variable = {
+                        var = AST_alp_votes_daily_var
+                        value = -0.05 
+                    }
+                }
+
+                set_variable = {
+                   	var = AST_campaigning_for_party
+                    value = 0
+               	}
+                AST_votes_change_effect = yes
+			}
+
+			modifier = {
+				political_power_cost = 1.0 #Edit - AST_GET_ALP_CAMPAIGN_POL_POWER_COST /AND/ AST_uap_election_campaign_tt /AND/ AST_alp_election_campaign_tt - if changed
+			}
+		}
+}
 }

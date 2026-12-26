@@ -41,11 +41,9 @@ state = {
 		}
 
 		1938.10.25 = {
-			IF = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender" 
-				}
-			}	
+			buildings = {
+				air_base = 1
+			}
 			owner = CHI
 			controller = JAP		
 		}

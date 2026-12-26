@@ -865,7 +865,38 @@ ideas = {
 
 			}
 		}						
-	}
+	
+# --- added from vanilla 1.20 ---
+POR_timorese_coffe_and_sandalwood_exports_idea = {
+			picture = ETH_coffee_exports
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				original_tag = POR
+			}
+
+			cancel = {
+				721 = {
+					owner = {
+						NOT = {
+							tag = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.1
+				resource_trade_cost_bonus_per_factory = 1
+				custom_modifier_tooltip = POR_if_lose_timor_exports_die_tt
+			}
+		}
+}
 
 	tank_manufacturer = {
 	

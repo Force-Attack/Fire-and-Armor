@@ -3627,7 +3627,7 @@ focus_tree = {
 							ideology = leninism
 							expire = "1965.1.1"
 							traits = {
-								exiled_revolutionary_LaR
+								exiled_revolutionary
 							}
 						}
 					}					
@@ -6022,7 +6022,7 @@ focus_tree = {
 				bonus = 1.0
 				uses = 1
 				category = dd_tech
-				category = cl_tech
+				category = ca_tech
 			}
 			if = {
 				limit = {
@@ -6098,13 +6098,16 @@ focus_tree = {
 					name = artillery_bonus
 					bonus = 1
 					uses = 1
-					category = naval_gunnery_tech
+					category = naval_artillery
 				}
 				add_tech_bonus = {
 					name = artillery_bonus
 					bonus = 1
 					uses = 1
-					category = naval_shell_tech
+					technology = basic_light_shell
+					technology = improved_light_shell
+					technology = basic_heavy_shell
+					technology = improved_heavy_shell
 				}
 				add_tech_bonus = {
 					name = SPR_navy_modernization
@@ -6172,7 +6175,7 @@ focus_tree = {
 					name = SPR_navy_modernization
 					bonus = 2
 					uses = 2
-					category = torpedo_equipment
+					category = cat_torpedoes
 				}
 			}				
 		}
@@ -7436,51 +7439,6 @@ focus_tree = {
 		will_lead_to_war_with = ARG
 	}
 
-	focus = {
-		id = MEX_focus_seize_the_panama_canal_2
-		text = MEX_focus_seize_the_panama_canal
-		icon = GFX_SOV_lessons_of_war_ccp_2d_sov_compatibility
-		prerequisite = { focus = MEX_focus_integrate_the_south_2 }
-		x = 0
-		y = 1
-		relative_position_id = MEX_focus_integrate_the_south_2
-
-		cost = 5
-		
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-			is_subject = no
-			#r56_script_i_am_sane = yes
-			NOT = {
-				has_war_with = USA
-			}
-			NOT = {
-				is_in_faction_with = USA
-			}
-		}
-
-		bypass = {
-			NOT = {
-				USA = {
-					owns_state = 685
-				}
-			}
-		}
-
-		
-		
-		available_if_capitulated = yes
-
-		completion_reward = {
-			unlock_decision_tooltip = MEX_decision_operation_just_cause
-		}
-		will_lead_to_war_with = USA
-	}
 
 	focus = {
 		id = MEX_focus_integrate_the_south_2
@@ -7527,6 +7485,52 @@ focus_tree = {
 			unlock_decision_tooltip = MEX_decision_integrate_panama_canal
 			unlock_decision_tooltip = MEX_decision_integrate_belize
 		}
+	}
+
+	focus = {
+		id = MEX_focus_seize_the_panama_canal_2
+		text = MEX_focus_seize_the_panama_canal
+		icon = GFX_SOV_lessons_of_war_ccp_2d_sov_compatibility
+		prerequisite = { focus = MEX_focus_integrate_the_south_2 }
+		x = 0
+		y = 1
+		relative_position_id = MEX_focus_integrate_the_south_2
+
+		cost = 5
+		
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		available = {
+			is_subject = no
+			#r56_script_i_am_sane = yes
+			NOT = {
+				has_war_with = USA
+			}
+			NOT = {
+				is_in_faction_with = USA
+			}
+		}
+
+		bypass = {
+			NOT = {
+				USA = {
+					owns_state = 685
+				}
+			}
+		}
+
+		
+		
+		available_if_capitulated = yes
+
+		completion_reward = {
+			unlock_decision_tooltip = MEX_decision_operation_just_cause
+		}
+		will_lead_to_war_with = USA
 	}
 
 	focus = {

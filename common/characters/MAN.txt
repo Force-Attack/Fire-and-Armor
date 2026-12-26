@@ -883,4 +883,481 @@ characters={
 	# Girgory Semyonov in Soviet file
 
 
+
+# --- added from vanilla 1.20 ---
+MAN_urzhin_garmaev = {
+		name = MAN_urzhin_garmaev
+
+		portraits = {
+			army = {
+				large = GFX_portrait_MAN_urzhin_garmaev
+				small = GFX_portrait_MAN_urzhin_garmaev_small
+			}
+		}
+
+		corps_commander = {
+			traits = { winter_specialist winter_expert }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 4
+			legacy_id = -1
+		}
+
+	}
+
+MAN_pujie = {
+		name = MAN_pujie
+
+		portraits = {
+			army = {
+				large = GFX_portrait_MAN_pujie
+				small = GFX_portrait_MAN_pujie_military_small
+			}
+			civilian = {
+				small = GFX_portrait_MAN_pujie_civilian_small
+			}
+		}
+
+		#corps_commander = {
+		#	traits = { politically_connected infantry_leader }
+		#	skill = 3
+		#	attack_skill = 2
+		#	defense_skill = 2
+		#	planning_skill = 2
+		#	logistics_skill = 4
+		#	legacy_id = -1
+		#}
+
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = MAN_pujie_theorist
+			ledger = army
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				not_already_hired_except_as = theorist
+			}
+			traits = {
+				military_theorist
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = MAN_pujie
+
+			allowed = {
+				original_tag = MAN
+			}
+
+			visible = {
+			}
+
+			available = {
+				not_already_hired_except_as = political_advisor
+			}
+
+			traits = {
+				JAP_militarist
+			}
+			ai_will_do = {
+				base = 1
+			}
+		}
+
+	}
+
+MAN_jonjurjab = {
+		name = MAN_jonjurjab
+
+		portraits = {
+			army = {
+				large = GFX_portrait_MAN_jonjurjab
+				small = GFX_portrait_MAN_jonjurjab_small
+			}
+		}
+
+		corps_commander = {
+			traits = { cavalry_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+
+		advisor = {
+			slot = high_command
+			idea_token = MAN_jonjurjab
+			ledger = army
+			allowed = {
+				original_tag = MAN
+			}
+			traits = {
+				army_cavalry_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+
+	}
+
+MAN_yu_zishan = {
+		name = MAN_yu_zishan
+
+		portraits = {
+			army = {
+				large = GFX_portrait_MAN_yu_zhishan
+				small = GFX_portrait_MAN_yu_zhishan_small
+			}
+		}
+
+		corps_commander = {
+			traits = { organizer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = -1
+		}
+
+		advisor = {	
+			slot = army_chief
+			idea_token = MAN_yu_zishan
+			allowed = {
+				OR = {
+					original_tag = MAN
+					original_tag = XIC
+				}
+			}
+			traits = {
+				army_chief_defensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+
+	}
+
+MAN_kawashima_naniwa = {
+		name = MAN_kawashima_naniwa
+
+		portraits = {
+			army = {
+				small = GFX_portrait_MAN_kawashima_naniwa_small 
+			}
+		}
+
+		advisor = {
+			slot = air_chief
+			idea_token = MAN_kawashima_naniwa
+			allowed = {
+				original_tag = MAN
+			}
+			traits = {
+				MAN_continental_ronin
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+
+	}
+
+MAN_zhang_yanqing = {
+		name = MAN_zhang_yanqing
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_MAN_zhang_yanqing_small
+			}
+		}	
+
+		advisor = {
+			slot = political_advisor
+			idea_token = MAN_zhang_yanqing
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				
+			}
+			cost = 150
+			traits = { MAN_foreign_minister }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+
+MAN_li_shaogeng = {
+		name = MAN_li_shaogeng
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_MAN_li_shaogeng_small
+			}
+		}	
+
+		advisor = {
+			slot = political_advisor
+			idea_token = MAN_li_shaogeng
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				
+			}
+			cost = 150
+			traits = { SWE_minister_of_transport }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+MAN_chu_kudo = {
+		name = MAN_chu_kudo
+
+		portraits = {
+			army = {
+				small = GFX_portrait_MAN_chu_kudo_small
+			}
+		}	
+
+		advisor = {
+			slot = high_command
+			idea_token = MAN_chu_kudo
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				
+			}
+			cost = 150
+			traits = { army_infantry_2 }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+MAN_yuan_jinkai = {
+		name = MAN_yuan_jinkai
+
+		portraits = {
+			army = {
+				small = GFX_portrait_MAN_yuan_jinkai_small
+			}
+		}	
+
+		advisor = {	
+			slot = army_chief
+			idea_token = MAN_yuan_jinkai
+			allowed = {
+				original_tag = MAN
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+
+	}
+
+MAN_xie_jieshi = {
+		name = MAN_xie_jieshi
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_MAN_xie_jieshi_small
+			}
+		}	
+
+		advisor = {
+			slot = political_advisor
+			idea_token = MAN_xie_jieshi
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				
+			}
+			cost = 150
+			traits = { industry_reformer }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+MAN_ding_chao = {
+		name = MAN_ding_chao
+
+		portraits = {
+			army = {
+				small = GFX_portrait_MAN_ding_chao_small
+			}
+		}	
+
+		advisor = {
+			slot = high_command
+			idea_token = MAN_ding_chao
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				
+			}
+			cost = 150
+			traits = { PRC_guerilla_fighter }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+MAN_li_zhaolin = {
+		name = MAN_li_zhaolin
+
+		portraits = {
+			army = {
+				small = GFX_portrait_MAN_li_zhaolin_military_small
+			}
+			civilian = {
+				small = GFX_portrait_MAN_li_zhaolin_civilian_small
+			}
+		}	
+
+		advisor = {
+			slot = political_advisor
+			idea_token = MAN_li_zhaolin
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				IF = {
+					limit = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+					OR = {
+						has_completed_focus = MAN_tsr_five_people_armies
+						has_completed_focus = MAN_tsr_ally_bandit_leaders
+					}
+				}
+				ELSE = {
+					has_completed_focus = MAN_five_people_armies
+				}
+				not_already_hired_except_as = political_advisor
+			}
+			cost = 150
+			traits = { ARG_communist_insurrectionist }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		advisor = {
+			slot = high_command
+			idea_token = MAN_li_zhaolin_high_command
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				IF = {
+					limit = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+					OR = {
+						has_completed_focus = MAN_tsr_five_people_armies
+						has_completed_focus = MAN_tsr_ally_bandit_leaders
+					}
+				}
+				ELSE = {
+					has_completed_focus = MAN_five_people_armies
+				}
+				not_already_hired_except_as = high_command
+			}
+			cost = 150
+			traits = { army_concealment_2 }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+MAN_kanjurjab = {
+		name = MAN_kanjurjab
+
+		portraits = {
+			army = {
+				small = GFX_portrait_MAN_kanjurjab_small
+			}
+		}	
+
+		advisor = {
+			slot = high_command
+			idea_token = MAN_kanjurjab
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				
+			}
+			cost = 150
+			traits = { army_regrouping_2 }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
+
+MAN_ding_jianxiu = {
+		name = MAN_ding_jianxiu
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_MAN_ding_jianxiu_small
+			}
+		}	
+
+		advisor = {
+			slot = political_advisor
+			idea_token = MAN_ding_jianxiu
+			allowed = {
+				original_tag = MAN
+			}
+			available = {
+				
+			}
+			cost = 150
+			traits = { NOR_fascist_minister_of_supplies }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+	}
 }

@@ -69,7 +69,7 @@ focus_tree = {
 		icon = GFX_focus_EST_era_of_silence
 		mutually_exclusive = { focus = BALTIC_restore_workers_republic focus = EST_rally_the_nation }
 		available = {
-			is_ai = NO
+			is_ai = no
 		}
 		x = 34
 		y = 0
@@ -1169,7 +1169,7 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			is_ai = NO
+			is_ai = no
 		}
 
 		allow_branch = {

@@ -95,11 +95,26 @@ focus_tree = {
 					set_state_flag = SOV_infrastructure_effort_3Inf
 				}
 				651 = {
-					limit = {
-						free_building_slots = {
-							building = infrastructure
-							size > 1
+					if = {
+						limit = {
+							free_building_slots = {
+								building = infrastructure
+								size > 1
+							}
 						}
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+						set_state_flag = SOV_infrastructure_effort_3Inf
+					}
+				}				
+			}
+			218 = {
+				if = {
+					limit = {
+						infrastructure < 3
 					}
 					add_building_construction = {
 						type = infrastructure
@@ -107,51 +122,46 @@ focus_tree = {
 						instant_build = yes
 					}
 					set_state_flag = SOV_infrastructure_effort_3Inf
-				}				
-			}
-			218 = {
-				limit = {
-					infrastructure < 3
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				set_state_flag = SOV_infrastructure_effort_3Inf	
+				}	
 			}
 			234 = {
-				limit = {
-					infrastructure < 3
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				set_state_flag = SOV_infrastructure_effort_3Inf	
+				if = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}	
 			}
 			653 = {
-				limit = {
-					infrastructure < 3
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				set_state_flag = SOV_infrastructure_effort_3Inf	
+				if = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}	
 			}
 			252 = {
-				limit = {
-					infrastructure < 3
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				set_state_flag = SOV_infrastructure_effort_3Inf	
+				if = {
+					limit = {
+						infrastructure < 3
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					set_state_flag = SOV_infrastructure_effort_3Inf
+				}	
 			}
 			229 = {
 				add_extra_state_shared_building_slots = 1
@@ -961,7 +971,6 @@ focus_tree = {
 						free_building_slots = {
 							building = fuel_silo
 							size > 0
-							include_locked = yes
 						}
 						NOT = { has_state_flag = SOV_increase_state_reserves_flag }
 					}
@@ -973,7 +982,6 @@ focus_tree = {
 							free_building_slots = {
 								building = fuel_silo
 								size > 0
-								include_locked = yes
 							}
 							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
 						}
@@ -984,7 +992,6 @@ focus_tree = {
 							free_building_slots = {
 								building = fuel_silo
 								size > 0
-								include_locked = yes
 							}
 							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
 						}
@@ -1003,7 +1010,6 @@ focus_tree = {
 							free_building_slots = {
 								building = fuel_silo
 								size > 0
-								include_locked = yes
 							}
 							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
 						}
@@ -1191,7 +1197,7 @@ focus_tree = {
 				add_building_construction = {
 						type = arms_factory
 						level = 1
-						insant_build = yes
+						instant_build = yes
 				}
 				add_resource = {
 					type = steel
@@ -1236,7 +1242,7 @@ focus_tree = {
 					add_building_construction = {
 						type = arms_factory
 						level = 1
-						insant_build = yes
+						instant_build = yes
 					}
 					add_resource = {
 						type = steel
@@ -3904,7 +3910,6 @@ allow_branch = {
 				bonus = 1.0
 				uses = 1
 				category = ca_tech
-				category = cl_tech
 			}
 
 			#Kronshtadt Class Battlecruiser
@@ -7795,7 +7800,7 @@ allow_branch = {
 			
 			#New
 			hidden_effect = {
-				set_technology = { masterful_blitz = 1 popup = no }
+				unlock_tactic = tactic_masterful_blitz
 			}
 			custom_effect_tooltip = SOV_the_glory_of_the_red_army_masterful_blitz_tactic_tt
 		}
@@ -7835,7 +7840,7 @@ allow_branch = {
 
 			#New
 			hidden_effect = {
-				set_technology = { masterful_blitz = 1 popup = no }
+				unlock_tactic = tactic_masterful_blitz
 			}
 			custom_effect_tooltip = SOV_the_glory_of_the_red_army_masterful_blitz_tactic_tt
 		}
@@ -7874,7 +7879,6 @@ allow_branch = {
 		cost = 5
 
 		mutually_exclusive = { focus = SOV_beaten_but_not_defeated }
-		mutually_exclusive = { focus = SOV_form_a_fifth_column }
 
 		allow_branch = {
 			if = {
@@ -7885,7 +7889,6 @@ allow_branch = {
 					}
 				}
 				NOT = { has_completed_focus = SOV_the_hands_do }
-				NOT = { has_completed_focus = SOV_form_a_fifth_column }
 			}
 		}
 		
@@ -7947,7 +7950,6 @@ allow_branch = {
 						has_completed_focus = SOV_beaten_but_not_defeated
 						has_completed_focus = SOV_the_hands_do
 					}
-					has_completed_focus = SOV_form_a_fifth_column
 				}
 			}
 		}
@@ -9354,7 +9356,6 @@ allow_branch = {
 				}
 				NOT = { has_completed_focus = SOV_the_centre } 
 				NOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-				NOT = { has_completed_focus = SOV_form_a_fifth_column }
 			}
 		}
 		
@@ -10145,7 +10146,7 @@ allow_branch = {
 						has_dlc = "La Resistance"
 					}
 					remove_country_leader_trait = permanent_revolutionary #might have to be changed to be different for DLC
-					add_country_leader_trait = triumphant_revolutionary_LaR
+					add_country_leader_trait = triumphant_revolutionary
 				}			
 				else = {
 					remove_country_leader_trait = permanent_revolutionary
@@ -10162,7 +10163,7 @@ allow_branch = {
 						add_trait = {
 							character = SOV_lev_trotsky
 							slot = country_leader
-							trait = triumphant_revolutionary_LaR
+							trait = triumphant_revolutionary
 						}
 					}			
 					else = {
@@ -10302,7 +10303,6 @@ allow_branch = {
 				has_completed_focus = SOV_the_centre
 				has_completed_focus = SOV_the_right_opposition
 				has_completed_focus = SOV_beaten_but_not_defeated
-				has_completed_focus = SOV_form_a_fifth_column
 			}
 		}
 
@@ -12839,7 +12839,6 @@ allow_branch = {
 					}
 				}
 				NOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-				NOT = { has_completed_focus = SOV_form_a_fifth_column }
 			}
 		}
 		
@@ -13229,7 +13228,6 @@ allow_branch = {
 					}
 				}
 				NOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-				NOT = { has_completed_focus = SOV_form_a_fifth_column }
 			}
 		}
 		
@@ -13326,7 +13324,7 @@ allow_branch = {
 			is_in_faction_with = ROOT
 		}
 	}
-	289 = {
+	1076 = {
 		add_extra_state_shared_building_slots = 3
 		add_building_construction = {
 				type = industrial_complex
@@ -13625,16 +13623,6 @@ IF = {
 			TAN = {
 				exists = yes
 				is_subject = no
-			}
-			if = {
-				limit = {
-					MON = {
-						has_completed_focus = MON_cooperation_with_kuomintang
-					}
-				}
-				NOT = {
-					has_active_mission = MON_the_fate_of_tuva
-				}
 			}
 		}
 
@@ -14242,7 +14230,7 @@ IF = {
 					}
 					if = {
 						limit = {
-							has_tech = basic_medium_battery
+							has_tech = basic_heavy_battery
 						}
 						create_equipment_variant = {
 							name = "Hipper Class"
@@ -15206,7 +15194,7 @@ IF = {
 	focus = {
 		id = SOV_claims_on_poland
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		prerequisite = { focus = SOV_respect_baltic_self_determination focus = SOV_claims_in_baltic }
+		prerequisite = { focus = SOV_claims_in_baltic }
 		x = 0
 		y = 1
 		relative_position_id = SOV_claims_in_baltic
@@ -16345,7 +16333,6 @@ IF = {
 				}
 				add_opinion_modifier = { target = SOV modifier = SOV_supported_china_good }
 			}
-			unlock_decision_category_tooltip = r56_chinese_gui_category
 			set_country_flag = chi_interested_in_china
 		}
 	}
@@ -17059,7 +17046,6 @@ IF = {
 				}
 			}
 
-			unlock_decision_category_tooltip = r56_chinese_gui_category
 			set_country_flag = chi_interested_in_china
 		}
 	}
@@ -17294,7 +17280,7 @@ IF = {
 
 	focus = {
 		id = SOV_unification_of_the_exiles
-		icon = GFX_goal_MAN_contact_rfp
+		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = SOV_beaten_but_not_defeated }
 		x = -4
 		y = 1
@@ -17465,7 +17451,7 @@ IF = {
 			SOV_paranoia_medium_increase_effect = yes
 			add_timed_idea = {
 				idea = SOV_siberian_forest_soldiers_idea
-				years = 1
+				days = 365
 			}
 			#set_country_flag = SOV_embrace_the_black_hundreds_flag
 			#custom_effect_tooltip = SOV_embrace_the_black_hundreds_tt
@@ -17916,7 +17902,6 @@ IF = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_ideas = nationalism_press
 			country_event = { 
 				id = NSB_Soviet_fascist_civil_war.001 hours = 6 random_hours = 6 
 			}
@@ -21123,7 +21108,7 @@ IF = {
 				ahead_reduction = 2
 				bonus = 1.0
 				uses = 1
-				technology = heavy_tank_chassis
+				technology = super_heavy_tank_chassis
 			}
 			add_ideas = SOV_the_iron_wall_of_russian_resolve
 		}
@@ -21519,9 +21504,6 @@ IF = {
 			FRA = {
 				NOT = {
 					has_government = communism
-				}
-				NOT = {
-					has_completed_focus = FRA_compromise_with_germany
 				}
 			}
 		}
@@ -22316,7 +22298,6 @@ IF = {
 				bonus = 1.0
 				uses = 5
 				category = dd_tech
-				category = cl_tech
 				category = ca_tech
 				category = bb_tech
 				category = cv_tech
@@ -22576,7 +22557,7 @@ IF = {
 		}
 
 		allow_branch = {
-			always = NO
+			always = no
 		}
 
 		available = {
@@ -23204,17 +23185,7 @@ IF = {
 			}
 		}
 		available = {
-			FRI = {
-				is_ai = yes
-				has_war = no
-				OR = {
-					has_full_control_of_state = 671
-					has_full_control_of_state = 670
-					has_full_control_of_state = 927
-					has_full_control_of_state = 286
-				}
-				
-			}
+			always = no # needs the removed country FRI
 			VIN = {
 				exists = no
 			}
@@ -23227,14 +23198,6 @@ IF = {
 		relative_position_id = SOV_sino_soviet_treaty
 		completion_reward = {
 			custom_effect_tooltip = SOV_support_yen_bai_mutiny_tt
-			hidden_effect = {
-				FRI = {
-					add_days_mission_timeout = {
-						mission = r56_FRI_nationist_uprising_2
-						days = -5000
-					}
-				}	
-			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}

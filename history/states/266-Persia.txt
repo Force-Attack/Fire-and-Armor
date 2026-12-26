@@ -13,6 +13,9 @@ state={
 
 	history={
 		owner = PER
+		victory_points = {
+			7602 2
+		}
 		buildings = {
 			infrastructure = 2
 			arms_factory = 1

@@ -11708,7 +11708,7 @@ country_event = {
 				CHL = {
 					set_nationality = {
 					    target_country = RAN
-					    character = CHL_jorge_gonzález_von_marées
+					    character = CHL_jorge_gonzales_von_marees
 					}
 				}
 			}
@@ -11788,7 +11788,7 @@ country_event = {
 				RAN = {
 					set_nationality = {
 					    target_country = CHL
-					    character = CHL_jorge_gonzález_von_marées
+					    character = CHL_jorge_gonzales_von_marees
 					}
 				}
 			}
@@ -11837,7 +11837,7 @@ country_event = {
 				}
 			}
 			ELSE = {
-				CHL_jorge_gonzález_von_marées = {
+				CHL_jorge_gonzales_von_marees = {
 					remove_country_leader_role = {
 						ideology = nazism
 					}	

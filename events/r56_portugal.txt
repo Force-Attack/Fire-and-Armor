@@ -2411,40 +2411,6 @@ country_event = {
 					}
 				}
 			}
-			if = {
-				limit = {
-					CAP = { exists = no }
-					controls_state = 702		
-				}
-				release = CAP
-				CAP = {
-					set_politics = { 
-						ruling_party = communism
-						elections_allowed = no
-					}
-					add_popularity = {
-						ideology = communism
-						popularity = 0.35
-					}
-				}
-			}
-			if = {
-				limit = {
-					SAO = { exists = no }
-					controls_state = 705		
-				}
-				release = SAO
-				SAO = {
-					set_politics = { 
-						ruling_party = communism
-						elections_allowed = no
-					}
-					add_popularity = {
-						ideology = communism
-						popularity = 0.35
-					}
-				}
-			}
 		}	
 	}
 	option = {
@@ -2578,7 +2544,7 @@ country_event = {
 			modifier = {
 				factor = 30
 				has_game_rule = {
-					rule = POR_AI_BEHAVIOR
+					rule = POR_ai_behavior
 					option = DEMOCRATIC
 				}
 			}
@@ -3812,7 +3778,6 @@ country_event = {		#The Question of the Rose-Colored Map
 		trigger = {
 			ENG = {
 				OR = {
-					controls_state = 1097
 					controls_state = 771
 					controls_state = 545
 				}
@@ -3832,7 +3797,6 @@ country_event = {		#The Question of the Rose-Colored Map
 				NOT = { has_war_with = ROOT }
 				has_completed_focus = ENG_god_save_the_king
 				OR = {
-					controls_state = 1097
 					controls_state = 771
 					controls_state = 545
 				} 
@@ -3856,7 +3820,6 @@ country_event = {		#The Question of the Rose-Colored Map
 		trigger = {
 			ENG = {
 				OR = {
-					controls_state = 1097
 					controls_state = 771
 					controls_state = 545
 				}
@@ -3894,12 +3857,6 @@ country_event = {		#The Question of the Rose-Colored Map
 			ENG = { 
 				has_completed_focus = ENG_revisit_colonial_policy
 				OR = {
-					1097 = {
-						OR = {
-							is_controlled_by = ENG
-							owner = { is_subject_of = ENG }
-						}
-					}
 					771 = {
 						OR = {
 							is_controlled_by = ENG
@@ -3924,12 +3881,6 @@ country_event = {		#The Question of the Rose-Colored Map
 	option = {
 		name = portugal.66.e	#With Britain gone from the region, who is to stop us now!
 		trigger = {
-			1097 = {
-				NOT = {
-					is_controlled_by = ENG
-					controller = { is_subject_of = ENG }
-				}
-			}
 			OR = {
 				771 = { 
 					NOT = {

@@ -1,0 +1,271 @@
+# Definitions lost in earlier rebases that mod scripts still use (recovered from git history)
+ITA_will_support = {
+	ITA = {
+		exists = yes
+		has_capitulated = no
+		NOT = {
+			has_war_with = ROOT
+		}
+		OR = {
+			has_opinion = { target = ROOT value > 74 }
+			is_in_faction_with = ROOT
+			ROOT = {
+				is_subject_of = ITA
+			}
+		}
+	}
+}
+
+r56_is_caribbean_country = {
+	custom_trigger_tooltip = {
+		tooltip = r56_is_caribbean_country	
+		capital_scope = {
+			OR = {
+				state = 994
+				state = 315
+				state = 690
+				state = 693
+				state = 689
+				state = 318
+				state = 319
+				state = 686
+				state = 972
+				state = 694
+				state = 308
+				state = 692
+				state = 691
+				state = 1079
+				state = 1080
+				state = 1081
+				state = 1082
+				state = 1083
+				state = 1084
+				state = 1085
+			}
+		}
+	}
+}
+
+own_china_proper = {
+	717 = { is_owned_by = ROOT }
+	714 = { is_owned_by = ROOT }
+	328 = { is_owned_by = ROOT }
+	716 = { is_owned_by = ROOT }
+	610 = { is_owned_by = ROOT }
+	715 = { is_owned_by = ROOT }
+	609 = { is_owned_by = ROOT }
+	612 = { is_owned_by = ROOT }
+	611 = { is_owned_by = ROOT }
+	608 = { is_owned_by = ROOT }
+	614 = { is_owned_by = ROOT }
+	597 = { is_owned_by = ROOT }
+	598 = { is_owned_by = ROOT }
+	613 = { is_owned_by = ROOT }
+	596 = { is_owned_by = ROOT }
+	595 = { is_owned_by = ROOT }
+	593 = { is_owned_by = ROOT }
+	592 = { is_owned_by = ROOT }
+	591 = { is_owned_by = ROOT }
+	594 = { is_owned_by = ROOT }
+	599 = { is_owned_by = ROOT }
+	600 = { is_owned_by = ROOT }
+	606 = { is_owned_by = ROOT }
+	607 = { is_owned_by = ROOT }
+	615 = { is_owned_by = ROOT }
+	621 = { is_owned_by = ROOT }
+	622 = { is_owned_by = ROOT }
+	620 = { is_owned_by = ROOT }
+	602 = { is_owned_by = ROOT }
+	603 = { is_owned_by = ROOT }
+	605 = { is_owned_by = ROOT }
+	325 = { is_owned_by = ROOT }
+	283 = { is_owned_by = ROOT }
+	616 = { is_owned_by = ROOT }
+	941 = { is_owned_by = ROOT }
+	942 = { is_owned_by = ROOT }
+	943 = { is_owned_by = ROOT }
+	944 = { is_owned_by = ROOT }
+	945 = { is_owned_by = ROOT }
+	946 = { is_owned_by = ROOT }
+	947 = { is_owned_by = ROOT }
+}
+
+is_available_fighter_HOL = {
+	OR = {
+		AND = {
+			has_tech = fighter1
+			HOL = { 
+				NOT = { has_tech = fighter1}
+			}
+		}
+		AND = {
+			has_tech = fighter2
+			HOL = { 
+				NOT = { has_tech = fighter2}
+			}
+		}
+		AND = {
+			has_tech = fighter3
+			HOL = { 
+				NOT = { has_tech = fighter3}
+			}
+		}
+	}
+	NOT = {
+		has_war_with = HOL
+	}
+}
+
+is_available_heavy_fighter_HOL = {
+	OR = {
+		AND = {
+			has_tech = heavy_fighter1
+			HOL = { 
+				NOT = { has_tech = heavy_fighter1}
+			}
+		}
+		AND = {
+			has_tech = heavy_fighter2
+			HOL = { 
+				NOT = { has_tech = heavy_fighter2}
+			}
+		}
+		AND = {
+			has_tech = heavy_fighter3
+			HOL = { 
+				NOT = { has_tech = heavy_fighter3}
+			}
+		}
+	}
+	NOT = {
+		has_war_with = HOL
+	}
+}
+
+is_available_cas_HOL = {
+	OR = {
+		AND = {
+			has_tech = CAS1
+			HOL = { 
+				NOT = { has_tech = CAS1}
+			}
+		}
+		AND = {
+			has_tech = CAS2
+			HOL = { 
+				NOT = { has_tech = CAS2}
+			}
+		}
+		AND = {
+			has_tech = CAS3
+			HOL = { 
+				NOT = { has_tech = CAS3}
+			}
+		}
+	}
+	NOT = {
+		has_war_with = HOL
+	}
+}
+
+is_available_tac_HOL = {
+	OR = {
+		AND = {
+			has_tech = tactical_bomber1
+			HOL = { 
+				NOT = { has_tech = tactical_bomber1}
+			}
+		}
+		AND = {
+			has_tech = tactical_bomber2
+			HOL = { 
+				NOT = { has_tech = tactical_bomber2}
+			}
+		}
+		AND = {
+			has_tech = tactical_bomber3
+			HOL = { 
+				NOT = { has_tech = tactical_bomber3}
+			}
+		}
+	}
+	NOT = {
+		has_war_with = HOL
+	}
+}
+
+r56_jim_crow_state_check = {
+	custom_trigger_tooltip = {
+		tooltip = r56_USA_state_has_jim_crow_tt
+		OR = {
+			AND = {
+				state = 371
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 370
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 367
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 375
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 374
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 372
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 365
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 366
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 364
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 363
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 362
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 816
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 368
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 369
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 373
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 361
+				has_state_flag = r56_jim_crow_state
+			}
+			AND = {
+				state = 1023
+				has_state_flag = r56_jim_crow_state
+			}
+		}
+	}
+}

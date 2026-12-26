@@ -269,12 +269,6 @@ country_event = {
 
  	option = {
 		name = SAF_event.6.a
-		random_unit_leader = {
-			limit = {
-				has_id  = 5602
-			}		
-			set_nationality = FAK
-		}
  	}
 }
 

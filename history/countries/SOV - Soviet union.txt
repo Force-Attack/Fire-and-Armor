@@ -152,10 +152,8 @@ recruit_character = SOV_anton_turkul
 recruit_character = SOV_yevgeny_miller
 recruit_character = SOV_fedor_abramov
 recruit_character = SOV_grigory_semenov
-recruit_character = SOV_vasily_flug
 recruit_character = SOV_ivan_barbovich
 recruit_character = SOV_isaac_bykadorov
-recruit_character = SOV_bronislav_kaminsky
 recruit_character = SOV_pavel_shatilov
 recruit_character = SOV_peter_pisarev
 recruit_character = SOV_peter_popov
@@ -165,7 +163,6 @@ recruit_character = SOV_anatoly_pepelyaev
 recruit_character = SOV_andrey_shkuro
 recruit_character = SOV_anton_denikin
 recruit_character = SOV_pyotr_krasnov
-recruit_character = SOV_boris_shteifon
 recruit_character = SOV_mikhail_promtov
 recruit_character = SOV_vyacheslav_grigoryevich_naumenko
 recruit_character = SOV_genrikh_pelhau
@@ -181,6 +178,9 @@ recruit_character = SOV_abram_ioffe
 recruit_character = SOV_boris_stechkin
 recruit_character = SOV_arkady_nazarov 
 recruit_character = SOV_vladimir_kotelnikov
+recruit_character = SOV_aleksandr_cherepanov
+recruit_character = SOV_konstantin_voskoboinik
+recruit_character = SOV_bronislav_kaminski
 
 if = {
 	limit = {
@@ -312,10 +312,6 @@ SOV_isaac_bykadorov = {
 	set_character_flag = SOV_exiled_flag
 	set_character_flag = SOV_exiled_army_leader
 }
-SOV_bronislav_kaminsky = {
-	set_character_flag = SOV_exiled_flag
-	set_character_flag = SOV_exiled_army_leader
-}
 SOV_pavel_shatilov = {
 	set_character_flag = SOV_exiled_flag
 	set_character_flag = SOV_exiled_army_leader
@@ -344,17 +340,9 @@ SOV_vyacheslav_grigoryevich_naumenko = {
 	set_character_flag = SOV_exiled_flag
 	set_character_flag = SOV_exiled_army_leader
 }
-SOV_boris_shteifon = {
-	set_character_flag = SOV_exiled_flag
-	set_character_flag = SOV_exiled_army_leader
-}
 SOV_mikhail_promtov = {
 	set_character_flag = SOV_exiled_flag 
 	set_character_flag = SOV_exiled_army_leader
-}
-SOV_vasily_flug = { 
-	set_character_flag = SOV_exiled_flag 
-	set_character_flag = SOV_exiled_army_leader 
 }
 SOV_genrikh_pelhau = { 
 	set_character_flag = SOV_exiled_flag 
@@ -891,6 +879,7 @@ if = {
 			basic_medium_airframe = 1
 			aircraft_construction = 1
 			air_torpedoe_1 = 1
+			bba_early_transport_plane = 1
 		}
 	else = {
 		set_air_oob = "SOV_1936_air_legacy"
@@ -900,7 +889,6 @@ if = {
 			early_bomber = 1
 			strategic_bomber1 = 1
 			naval_bomber1 = 1
-			flying_boat = 1
 		}
 	}
 }
@@ -995,13 +983,14 @@ set_technology = {
 	#basic_heavy_tank = 1  # PLACEHOLDER
 	#basic_medium_tank = 1 # PLACEHOLDER
 
-	mass_assault = 1
-	fleet_in_being = 1
 	synth_oil_experiments = 1
 	fuel_silos = 1
 	fuel_refining = 1
 	basic_train = 1
 }
+
+set_grand_doctrine = mass_assault
+set_grand_doctrine = new_fleet_in_being
 if = {
 	limit = {
 		has_dlc = "La Resistance"
@@ -1041,6 +1030,7 @@ if = {
 		basic_depth_charges = 1
 		#basic_secondary_battery = 1
 		mtg_transport = 1
+		basic_ship_hull_cruiser = 1
 	}
 }
 if = {
@@ -1096,10 +1086,9 @@ set_popularities = {
 	communism = 88
 }
 
-create_faction = Comintern
+create_faction_from_template = faction_template_comintern
 add_to_faction = SOV
 add_to_faction = MON
-add_to_faction = TAN
 
 
 #add_ideas = {
@@ -1986,6 +1975,65 @@ if = {
 			mid_1_custom_slot = empty
 			mid_2_custom_slot = empty
 			rear_1_custom_slot = empty
+		}
+	}
+}
+
+# --- variants used by the 1.20 OOBs ---
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+			name = "Kirov Class"
+			type = ship_hull_cruiser_2
+			name_group = SOV_CA_HISTORICAL
+			parent_version = 0
+			modules = {
+			fixed_ship_battery_slot = ship_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			mid_1_custom_slot = ship_airplane_launcher_1
+			mid_2_custom_slot = ship_anti_air_1
+			rear_1_custom_slot = ship_medium_battery_1
+			}
+			}
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	create_equipment_variant = {
+			name = "Leningrad & Minsk Class"
+			type = destroyer_1
+			upgrades = {
+			ship_torpedo_upgrade = 3
+			destroyer_engine_upgrade = 3
+			ship_ASW_upgrade = 3
+			ship_anti_air_upgrade = 3
+			}
+	}
+	create_equipment_variant = {
+			name = "Series IX Srednyaya"
+			type = submarine_2
+			upgrades = {
+			ship_reliability_upgrade = 1
+			sub_engine_upgrade = 1
+			sub_stealth_upgrade = 1
+			sub_torpedo_upgrade = 1
+			}
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Series II Leninets"				# represents Leninets series II, XI
+		type = ship_hull_submarine_2
+		name_group = SOV_SS_LENINETS
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = ship_mine_layer_sub
 		}
 	}
 }

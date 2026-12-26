@@ -102,24 +102,7 @@ leader_traits = {
 		}
 
 	}
-	
-	no_grind = { 
-		type = land
-		trait_type = personality_trait
-		
-		non_shared_modifier = {
-			experience_gain_factor = -9.99
-		}
 
-		new_commander_weight = {
-			factor = 1
-		}
-				corps_commander_modifier = {
-			max_commander_army_size = 100
-		}
-
-	}
-	
 	brilliant_strategist = { 
 		type = land
 		trait_type = personality_trait
@@ -262,6 +245,7 @@ leader_traits = {
 	trait_cautious = { 
 		type = land
 		trait_type = personality_trait
+		leader_default_proximity_offset = 1
 		
 		modifier = {
 			planning_speed = -0.20
@@ -298,6 +282,7 @@ leader_traits = {
 	trait_reckless = { 
 		type = land
 		trait_type = personality_trait
+		leader_default_proximity_offset = -1
 		
 		modifier = {
 			planning_speed = 0.20
@@ -1416,7 +1401,6 @@ leader_traits = {
 		ai_will_do = {
 			factor = 1
 		}
-		enable_ability = extra_fuel_reserves
 		attack_skill_factor = 2
 		
 		gui_row = 1
@@ -3657,4 +3641,341 @@ naval_lineage = {
 		}
 	}
 
+
+	# --- added from vanilla 1.20 ---
+	brave = {
+		type = land
+		trait_type = personality_trait
+		
+		modifier = {
+			org_loss_at_low_org_factor = -0.1
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+		
+		defense_skill = 1
+	}
+
+	motivated = { 
+		type = land
+		trait_type = status_trait
+		
+		attack_skill = 1
+
+		non_shared_modifier = {
+			army_morale_factor = 0.10
+		}
+	}
+
+	trait_HUN_fascist_sympathies = {
+
+		type = all
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		allowed = {
+			FROM = {
+				original_tag = HUN
+			}
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	trait_HUN_vitez = {
+
+		type = all
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		allowed = {
+			FROM = {
+				original_tag = HUN
+			}
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	trait_JAP_kodoha_sympathizer = {
+
+		type = all
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		allowed = {
+			FROM = {
+				original_tag = JAP
+			}
+		}
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+	}
+
+	JAP_royal_lineage = { 
+		type = all
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		allowed = {
+			FROM = {
+				original_tag = JAP
+			}
+		}
+		modifier = {
+			
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	JAP_tohokai_sympathies = {
+
+		type = all
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		allowed = {
+			FROM = {
+				original_tag = JAP
+			}
+		}
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+	}
+
+	JAP_IJA_loyalist = {
+
+		type = all
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		allowed = {
+			FROM = {
+				original_tag = JAP
+			}
+		}
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+	}
+
+	JAP_government_supporter = {
+
+		type = all
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		allowed = {
+			FROM = {
+				original_tag = JAP
+			}
+		}
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+	}
+
+	expeditionary_leader_trait = {
+		type = land
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		
+		modifier = {
+			max_commander_army_size = -18
+			max_army_group_size = -4
+			army_non_core_attack_factor = 0.10
+			army_non_core_defence_factor = 0.10
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	inspirational_bagpiper = { 
+		type = { land }
+		trait_type = personality_trait
+		
+		modifier = {
+			wounded_chance_factor = 0.65
+			experience_gain_army_unit_factor = 0.1
+			army_strength_factor = 0.1  
+		}
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+	}
+
+	loyalty_to_britain = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+	}
+
+	loyalty_to_pakistan = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+	}
+
+	loyalty_to_india = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+	}
+
+	IRQ_golden_square_member = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+	}
+
+	PRC_survivor_of_the_long_march = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+		modifier = {
+			out_of_supply_factor = -0.1
+			equipment_capture = 0.03
+		}
+		
+	}
+
+	SIC_dubious_loyalty = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+		modifier = {
+			
+		}
+		
+	}
+
+	YUN_dubious_loyalty = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+		modifier = {
+			
+		}
+		
+	}
+
+	CHI_dubious_loyalty = {
+		type = { land navy }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+		modifier = {
+			
+		}
+		
+	}
+
+	XSM_dubious_loyalty = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+
+		modifier = {
+			
+		}
+		
+	}
+
+	CHI_watched_officer = {
+		type = { land navy }
+		trait_type = personality_trait
+
+		new_commander_weight = {
+			factor = 0
+		}
+
+		modifier = {
+			experience_gain_factor = -0.25
+		}
+	}
+
+	INS_loyalty_to_indonesia = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+	}
+
+	INS_loyalty_to_netherlands = {
+		type = { land }
+		trait_type = personality_trait
+		
+		new_commander_weight = {
+			factor = 0  
+		}
+	}
 }

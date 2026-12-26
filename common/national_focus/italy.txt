@@ -77,7 +77,7 @@ focus_tree = {
 		cost = 5
 
 		allow_branch = {
-			always = NO
+			always = no
 		}
 
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -4353,9 +4353,9 @@ focus_tree = {
 					limit = {
 						is_ai = yes
 					}
-					set_technology = {
-						trench_warfare = 0
-						mobile_warfare = 1
+					if = {
+						limit = { has_doctrine = grand_battleplan }
+						set_grand_doctrine = new_mobile_warfare
 					}
 				}
 			}
@@ -6631,7 +6631,7 @@ focus_tree = {
 				name = ITA_cavagnari_plan
 				bonus = 1.5
 				uses = 1
-				category = cl_tech
+				category = ca_tech
 			}
 
 			#Update NS icon
@@ -6962,7 +6962,7 @@ focus_tree = {
 			else = {
 				has_tech = improved_destroyer
 			}
-			has_tech = decimetric_radar
+			has_tech = cavity_magnatron
 		}
 
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH}
@@ -8835,7 +8835,7 @@ focus_tree = {
 
 		completion_reward = {
 			swap_ruler_traits = {
-				remove = soldier_king
+				remove = the_soldier_king
 				add = soldier_king_2
 			}
 			add_popularity = {
@@ -9016,7 +9016,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ITA_disband_the_partisans
-		icon = GFX_goal_MAN_confront_gorillas
+		icon = GFX_goal_generic_partisans
 		cost = 10
 		prerequisite = {
 			focus = ITA_referendum_on_the_monarchy
@@ -15569,7 +15569,6 @@ focus_tree = {
 				OR = {
 					exists = no
 					is_subject_of = ITA
-					has_completed_focus = alb_ita_treaty
 				}
 			}
 			AND = {
@@ -16447,13 +16446,6 @@ focus_tree = {
 				date < 1940.03.01
 				factor = 0.05
 			}
-			modifier = {
-				is_historical_focus_on = no
-				GER = {
-					has_completed_focus = GER_alliance_with_italy
-				}
-				factor = 100
-			}
 		}
 
 		available = {
@@ -16746,12 +16738,6 @@ focus_tree = {
 					has_government = fascism
 				}
 				factor = 0
-			}
-			modifier = {
-				GER = {
-					has_completed_focus = GER_prepare_italian_invasion
-				}
-				add = 100
 			}
 		}
 

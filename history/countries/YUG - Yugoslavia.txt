@@ -65,6 +65,8 @@ recruit_character = YUG_ivan_ribar
 recruit_character = YUG_dimitrije_ljotic
 recruit_character = YUG_ivo_lola_ribar
 recruit_character = YUG_peter_ii
+recruit_character = SOV_vasily_flug
+recruit_character = SOV_boris_shteifon
 
 
 if = {
@@ -118,9 +120,10 @@ set_technology = {
 	interwar_antitank = 1
 	gw_artillery = 1
 	interwar_antiair = 1
-	superior_firepower = 1
 	basic_train = 1
 }
+
+set_grand_doctrine = superior_firepower
 if = {
 	limit = {
 		NOT = { has_dlc = "By Blood Alone" }
@@ -273,11 +276,6 @@ if = {
 		support_weapons = 1
 
 		#doctrines
-		air_superiority = 1
-		fleet_in_being = 1
-		battlefleet_concentration = 1
-		convoy_sailing = 1
-		sup_delay = 1
 
 		#electronics
 		electronic_mechanical_engineering = 1
@@ -294,6 +292,10 @@ if = {
 		construction1 = 1
 		concentrated_industry = 1
 	}
+
+	set_grand_doctrine = superior_firepower
+	set_grand_doctrine = new_fleet_in_being
+	set_grand_doctrine = new_strategic_destruction
 	complete_special_project = {
 		project = sp:sp_air_radar
 	}

@@ -1441,12 +1441,6 @@ country_event = {
 					original_tag = INS
 				}
 				set_cosmetic_tag = INS_ALT
-				remove_ideas = {
-					INS_army_idea
-					INS_economy_idea
-					INS_science_idea
-					INS_political_idea
-				}
 			}
 		}
 	}

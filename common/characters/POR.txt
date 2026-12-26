@@ -744,7 +744,6 @@ characters = {
 			available = {
 				if = {
 					limit = { has_global_flag = por_lar_focus_tree }
-					NOT = { has_completed_focus = POR_estado_novo } 
 				}
 				else = { has_government = communism }
 				if = {
@@ -804,7 +803,6 @@ characters = {
 					if = {
 						limit = { has_global_flag = por_lar_focus_tree }
 						OR = {
-							has_completed_focus = POR_limited_self_rule 
 							has_completed_focus = POR_allow_free_elections 
 						}
 					}
@@ -939,7 +937,6 @@ characters = {
 						has_completed_focus = POR_popular_front
 					}
 					else = { has_completed_focus = POR_advance_the_cause_for_equality }
-					NOT = { has_idea = r56i_laws_gender_patriarchy } 
 				}
 				cost = 75
 				traits = {	#56
@@ -964,7 +961,6 @@ characters = {
 				allowed = { original_tag = POR }
 				available = {
 					has_completed_focus = POR_advance_the_cause_for_equality
-					NOT = { has_idea = r56i_laws_gender_patriarchy } 
 				}
 				cost = 75
 				traits = {	#56
@@ -991,7 +987,6 @@ characters = {
 					if = {
 						limit = { has_global_flag = por_lar_focus_tree }
 						OR = {
-							has_completed_focus = POR_appease_monarchists 
 							has_completed_focus = POR_a_royal_wedding 
 						}
 					}
@@ -1163,7 +1158,6 @@ characters = {
 				available = {
 					if = {
 						limit = { has_global_flag = por_lar_focus_tree }
-						NOT = { has_completed_focus = POR_popular_front }
 					}
 					else = { 
 						NOT = { has_completed_focus = POR_unite_against_salazar }
@@ -1204,7 +1198,6 @@ characters = {
 			}
 			available = {
 				OR = {
-					has_completed_focus = POR_appease_monarchists 
 					has_completed_focus = POR_a_royal_wedding 
 				}
 			}
@@ -1322,7 +1315,6 @@ characters = {
 				available = {
 					if = {
 						limit = { has_global_flag = por_lar_focus_tree }
-						NOT = { has_completed_focus = POR_popular_front }
 					}
 					else = {
 						NOT = { has_completed_focus = POR_unite_against_salazar }
@@ -1370,7 +1362,6 @@ characters = {
 			visible = {
 				OR = {
 					has_completed_focus = POR_storm_the_national_assembly
-					has_completed_focus = POR_allow_free_elections
 				}
 			}
 		}
@@ -1400,7 +1391,6 @@ characters = {
 			visible = {
 				OR = {
 					has_completed_focus = POR_restore_the_empire
-					has_completed_focus = POR_restoration_of_the_monarchy
 				}
 			}
 		}
@@ -1490,7 +1480,6 @@ characters = {
 			visible = {
 				OR = {
 					has_completed_focus = POR_storm_the_national_assembly
-					has_completed_focus = POR_allow_free_elections
 				}
 			}
 		}
@@ -1973,7 +1962,6 @@ characters = {
 				if = {
 					limit = { has_global_flag = por_lar_focus_tree }
 					OR = {
-						has_completed_focus = POR_nationalize_industry
 						has_completed_focus = POR_british_industrial_investments
 					}
 				}
@@ -2219,9 +2207,90 @@ characters = {
 		}
 
 		scientist = {
-			traits = { scientist_trait_r56_research_focused scientist_trait_gifted_engineer  }
+			traits = { scientist_trait_gifted_engineer  }
 			skills = {
 				specialization_air = 1
+			}
+		}
+	}
+
+# --- added from vanilla 1.20 ---
+POR_humberto_carmona = {
+		advisor = {
+			slot = army_chief
+			idea_token = POR_humberto_carmona
+			allowed = {
+				original_tag = POR
+				NOT = {
+					has_dlc = "La Resistance"
+				}
+			}
+			traits = {
+				army_chief_drill_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name = POR_humberto_carmona
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_3"
+			}
+		}
+	}
+
+POR_francisco_da_costa_gomes = {
+		advisor = {
+			slot = high_command
+			idea_token = POR_francisco_da_costa_gomes
+			ledger = army
+			allowed = {
+				original_tag = POR
+				has_dlc = "La Resistance"
+			}
+			traits = {
+				army_infantry_2
+			}
+			cost = 100
+			ledger = army
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name = POR_francisco_da_costa_gomes
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_3"
+			}
+		}
+	}
+
+POR_agostinho_lourenco = {
+		advisor = {
+			slot = political_advisor
+			idea_token = POR_agostinho_lourenco
+			allowed = {
+				original_tag = POR
+				has_dlc = "La Resistance"
+			}
+			available = {
+				has_intelligence_agency = yes
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					has_intelligence_agency = no
+					factor = 0
+				}
+			}
+			traits = { head_of_intelligence }
+		}
+		name = POR_agostinho_lourenco
+		portraits = {
+			army = {
+				small = "GFX_idea_POR_agostinho_lourenco"
 			}
 		}
 	}

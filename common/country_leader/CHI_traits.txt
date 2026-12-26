@@ -38,13 +38,7 @@
 @air_command_factor_2 = 0.60
 @air_command_factor_3 = 0.80
 
-@experience_gain_low = 0.03
-@experience_gain_medium = 0.06
-@experience_gain_high = 0.08
 
-@chief_experience_gain_low = 0.20
-@chief_experience_gain_medium = 0.30
-@chief_experience_gain_high = 0.40
 @chief_experience_gain_high_old_guard = 0.15
 ###Todo remove commented advisor experience gains
 
@@ -137,7 +131,7 @@ leader_traits = {
 		army_core_attack_factor = 0.03
 		army_core_defence_factor = 0.03
 		#intel_from_operatives_factor = 0.20
-		army_experience = 0.02
+		experience_gain_army = 0.02
 	}
 
 	democratic_reformer_china = {
@@ -178,11 +172,11 @@ leader_traits = {
 	democratic_convsersative = {
 		stability_factor = 0.05
 		democratic_drift = 0.05
-		production_speed_infrastructure_complex_factor = 0.20
+		production_speed_infrastructure_factor = 0.20
 	}
 	democratic_liberal = {
 		political_power_factor = 0.10
-		democratic = 0.05
+		democratic_drift = 0.05
 	}
 	facist_dictator = {
 		industrial_capacity_factory = 0.05

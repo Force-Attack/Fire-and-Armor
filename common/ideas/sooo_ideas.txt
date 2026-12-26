@@ -96,7 +96,6 @@ ideas = {
 				always = yes
 			}
 
-			allowed_civi
 
 			removal_cost = -1
 

@@ -3367,19 +3367,7 @@ ideas = {
 			#		build_cost_ic = -0.1
 			#		instant = yes
 			#	}
-				fighter_bomber_equipment = {
-					build_cost_ic = -0.1
-					instant = yes
-				}
-				hfighter_bomber_equipment = {
-					build_cost_ic = -0.1
-					instant = yes
-				}
 				small_plane_naval_bomber_airframe = {
-					build_cost_ic = -0.1
-					instant = yes
-				}
-				med_maritime_equipment = {
 					build_cost_ic = -0.1
 					instant = yes
 				}
@@ -3387,7 +3375,7 @@ ideas = {
 					build_cost_ic = -0.1
 					instant = yes
 				}
-				heavy_fighter_equipment = {
+				medium_plane_fighter_airframe = {
 					build_cost_ic = -0.1
 					instant = yes
 				}
@@ -3573,7 +3561,66 @@ ideas = {
 				naval_morale_factor = 0.1
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+FRA_scw_intervention_republicans_focus = {
+			picture = FRA_scw_intervention_republicans_focus
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				send_volunteer_divisions_required = -0.5
+				send_volunteers_tension = -0.5
+			}
+		}
+
+FRA_matignon_agreements = {
+			picture = generic_production_bonus
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+				stability_factor = 0.1
+				consumer_goods_factor = 0.10
+			}
+		}
+
+ABDA_corps_expeditionnaire_spirit = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_volunteer_expedition_bonus
+
+			targeted_modifier = {
+				tag = JAP
+				defense_bonus_against = 0.10
+			}
+		}
+}
 	
 	tank_manufacturer = {
 		designer = yes
@@ -3971,7 +4018,20 @@ ideas = {
 			traits = { heavy_aircraft_manufacturer_2 }
 		}
 		
-	}
+	
+# --- added from vanilla 1.20 ---
+SNCAC = {
+			picture = FRA_sncac			
+			allowed = { always = no }
+			visible = { has_completed_focus = FRA_reorganize_the_aviation_industry }	
+			available = { has_country_flag = FRA_SNCAC_formed }	
+			research_bonus = {
+				air_equipment = 0.3
+			}
+			
+			traits = { aircraft_manufacturer }
+		}
+}
 	
 	naval_manufacturer = {
 		designer = yes

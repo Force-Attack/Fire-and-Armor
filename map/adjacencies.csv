@@ -28,14 +28,18 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 7396;1401;sea;5615;-1;-1;-1;-1;;Bangka Belitung-Sumatra
 1342;10279;sea;2737;-1;-1;-1;-1;;Java-Sumatra
 7396;4211;sea;4225;-1;-1;-1;-1;;Bangka-Belitung
+7290;13412;sea;9081;-1;-1;-1;-1;;NZ Samoa 
 1460;12126;sea;812;-1;-1;-1;-1;;Tanahbala-Sumatra
 12126;1428;sea;812;-1;-1;-1;-1;;Tanahbala-Siberut
+12126;13397;sea;812;-1;-1;-1;-1;;Tanahbala-Other Island 
 4306;4608;sea;5666;-1;-1;-1;-1;;Soerbaja-Madura
 7654;4273;sea;2239;-1;-1;-1;-1;;Java-Bali
-7293;4273;sea;2239;-1;-1;-1;-1;;Bali-Lombok
-7293;10191;sea;2239;-1;-1;-1;-1;;Lombok-W.Nusa Tenggara
-12162;1298;sea;2124;-1;-1;-1;-1;;West Nusa Tenggara-East Nusa Tenggara
-12151;10219;sea;5414;-1;-1;-1;-1;;East Nusa Tenggara-Pulau Alor
+7293;13386;sea;2239;-1;-1;-1;-1;;Bali-Lombok
+7293;13388;sea;2239;-1;-1;-1;-1;;Lombok-W.Nusa Tenggara
+13391;1298;sea;2124;-1;-1;-1;-1;;West Nusa Tenggara-East Nusa Tenggara
+13393;10219;sea;5414;-1;-1;-1;-1;;East Nusa Tenggara-Pulau Alor
+13393;12151;sea;5414;-1;-1;-1;-1;;East Nusa Tenggara-Pulau Alor 2 
+13394;10219;sea;5414;-1;-1;-1;-1;;East Nusa Tenggara-Pulau Alor 3 
 12444;10222;sea;5515;-1;-1;-1;-1;;Sulawesi-Pulau Buton
 1293;4269;sea;8751;-1;-1;-1;-1;;Surigao-Leyte
 1311;4228;sea;2856;-1;-1;-1;-1;;San Bernardino Strait
@@ -239,22 +243,21 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 5064;2078;impassable;-1;-1;-1;-1;-1;;South Afghanistan
 1421;10184;sea;2899;-1;-1;-1;-1;;Sulu-Mindanao
 12118;1224;sea;8751;-1;-1;-1;-1;;Cebu-Samar
-
-
+5864;5838;;-1;-1;-1;-1;-1;OTRANTO_STRAIT;Otranto Strait
+7333;4346;impassable;-1;-1;-1;-1;-1;;Kokoda Track
+7333;12995;impassable;-1;-1;-1;-1;-1;;Kokoda Track
+7333;7378;impassable;-1;-1;-1;-1;-1;;Kokoda Track
+10231;12995;impassable;-1;-1;-1;-1;-1;;Kokoda Track
+13401;13396;sea;436;-1;-1;-1;-1;;Aceh-Islands
+1428;13395;sea;812;-1;-1;-1;-1;;Padang-Islands
 7992;10875;impassable;-1;-1;-1;-1;-1;;West Africa
-
 13228;4135;impassable;-1;-1;-1;-1;-1;;gibraltar
 4135;10094;impassable;-1;-1;-1;-1;-1;;gibraltar
 4135;7153;impassable;-1;-1;-1;-1;-1;;gibraltar
-
 12831;12717;impassable;-1;-1;-1;-1;-1;;raj afghan
-
 7519;5087;impassable;-1;-1;-1;-1;-1;;china afghan
-
 4923;1766;impassable;-1;-1;-1;-1;-1;;china russia
-
 1399;4728;sea;5488;-1;-1;-1;-1;;Kurl Islands 3
-
 5087;10821;impassable;-1;-1;-1;-1;-1;;raj china
 1970;10821;impassable;-1;-1;-1;-1;-1;;raj china
 1970;5042;impassable;-1;-1;-1;-1;-1;;raj china
@@ -265,28 +268,19 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 10802;7273;impassable;-1;-1;-1;-1;-1;;raj china
 10802;12884;impassable;-1;-1;-1;-1;-1;;raj china
 1961;12884;impassable;-1;-1;-1;-1;-1;;raj china
-
 12892;12807;impassable;-1;-1;-1;-1;-1;;raj china
 12892;4900;impassable;-1;-1;-1;-1;-1;;raj china
 4435;4900;impassable;-1;-1;-1;-1;-1;;raj china
 4435;2014;impassable;-1;-1;-1;-1;-1;;raj china
 8010;2014;impassable;-1;-1;-1;-1;-1;;raj china
 12860;2014;impassable;-1;-1;-1;-1;-1;;raj china
-12860;2098;impassable;-1;-1;-1;-1;-1;;raj china
-
 5018;10810;impassable;-1;-1;-1;-1;-1;;raj china
-
-
-
 11618;11615;impassable;-1;-1;-1;-1;-1;;italy austria 
 11618;671;impassable;-1;-1;-1;-1;-1;;italy austria 
-
-
 607;9600;impassable;-1;-1;-1;-1;-1;;italy swiss
 607;3641;impassable;-1;-1;-1;-1;-1;;italy swiss
 6635;3641;impassable;-1;-1;-1;-1;-1;;italy swiss
 6635;636;impassable;-1;-1;-1;-1;-1;;italy swiss
-
 611;778;impassable;-1;-1;-1;-1;-1;;italy france
 611;9745;impassable;-1;-1;-1;-1;-1;;italy france
 9745;6780;impassable;-1;-1;-1;-1;-1;;italy france
@@ -295,7 +289,6 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 9738;3764;impassable;-1;-1;-1;-1;-1;;italy france
 11721;3764;impassable;-1;-1;-1;-1;-1;;italy france
 11721;6975;impassable;-1;-1;-1;-1;-1;;italy france
-
 3898;6915;impassable;-1;-1;-1;-1;-1;;spain france
 3898;6931;impassable;-1;-1;-1;-1;-1;;spain france
 3898;3915;impassable;-1;-1;-1;-1;-1;;spain france
@@ -306,12 +299,6 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 915;9884;impassable;-1;-1;-1;-1;-1;;spain france
 11838;9884;impassable;-1;-1;-1;-1;-1;;spain france
 11838;11697;impassable;-1;-1;-1;-1;-1;;spain france
-
-
-
-
-
-5864;5838;;-1;-1;-1;-1;-1;OTRANTO_STRAIT;Otranto Strait
 -1;-1;;-1;-1;-1;-1;-1;-1 
 #Start province ID;End province ID;Adjacency type;Through province ID;Starting X position;Starting Y position;Ending X position;Ending Y position;Adjacency rule;Comment
 

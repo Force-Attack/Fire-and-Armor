@@ -350,7 +350,7 @@ JAP_development_northern_islands = {
 				limit = {
 					has_state_category = rural
 				}
-				set_state_category = developed_rural
+				set_state_category = town
 			}
 		}
 	}
@@ -1684,7 +1684,6 @@ JAP_pacific_guardian = {
 
 		available = {
 			country_exists = KOR
-			country_exists = NKR
 		}
 
 		days_mission_timeout = 180
@@ -1700,7 +1699,6 @@ JAP_pacific_guardian = {
 			has_full_control_of_state = 919
 			has_full_control_of_state = 920
 			KOR = { exists = no }
-			NKR = { exists = no }
 		}
 
 		complete_effect = {
@@ -1799,24 +1797,6 @@ JAP_pacific_guardian = {
 						has_full_control_of_state = 928
 					}
 				}
-				FRI = {
-					OR = {
-						is_puppet_of = FRA
-						is_puppet = no
-					}
-					
-					OR = {
-						has_full_control_of_state = 670
-						has_full_control_of_state = 671
-						has_full_control_of_state = 286
-						has_full_control_of_state = 741
-						has_full_control_of_state = 924
-						has_full_control_of_state = 925
-						has_full_control_of_state = 926
-						has_full_control_of_state = 927
-						has_full_control_of_state = 928
-					}
-				}
 			}
 		}
 
@@ -1837,14 +1817,6 @@ JAP_pacific_guardian = {
 		}
 
 		complete_effect = {
-			if = {
-				limit = {
-					FRI = {
-						is_puppet_of = FRA
-					}	
-				}
-				FRA = { country_event = { id = wtt_japan.1 } }
-			}
 			
 		}
 	}
@@ -4141,6 +4113,69 @@ operations = {
 			GER = { country_event = { id = wtt_japan.115 hours = 6 } }
 		}
 	}
+
+# --- added from vanilla 1.20 ---
+JAP_tauran_border_incident_forgotten_1 = {
+
+		icon = border_war
+
+		allowed = { always = no } #Activated from effect
+
+		visible = {
+			has_global_flag = tauran_incident_has_begun_flag 
+			OR = {
+				AND = {
+					owns_state = 761
+					is_subject = no
+				}
+				AND = {
+					any_subject_country = {
+						owns_state = 761
+					}
+				}
+			}
+		}
+
+		available = {
+				
+			OR = {
+				has_border_war_with = MON # Japan/MAN shouldn't lose war support if they actually use the window of opportunity
+				has_global_flag = initial_tauran_decision_taken_flag
+			}
+				
+		}
+
+		highlight_states = {
+	 		highlight_state_targets = {
+				state = 819
+				state = 761
+			} 
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+
+		days_mission_timeout = 30
+
+		fire_only_once = yes
+
+		is_good = no
+		
+		timeout_effect = {
+			add_political_power = -25 
+			add_war_support = -0.05 #Shameful Display
+			MON = {
+				country_event = {
+					id = SEA_border_incidents_events.8
+					days = 1
+				}	
+			}
+			hidden_effect = {
+				set_global_flag = failed_to_assault_in_time_flag
+			}
+		}
+	}
 }
 
 prospect_for_resources = {
@@ -4980,5 +5015,2982 @@ prospect_for_resources = {
 				}
 			}
 		}
+	}
+}
+# --- added from vanilla 1.20 ---
+war_measures = {
+CHI_china_pledging_to_hold_state_mission = {
+
+		icon = GFX_decision_generic_prepare_civil_war
+
+		highlight_states = {
+			highlight_states_trigger = {
+				has_state_flag = CHI_holding_state_mission_flag
+			} 
+		}
+
+		allowed = {
+			always = no #overridden by activate_mission
+		}
+
+		visible = {
+			has_war_with = CHI
+			is_major = yes
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CHI_holding_state_mission_trigger
+				CHI = {
+					NOT = {
+						has_active_mission = CHI_holding_state_mission
+					}
+				}
+			}
+			
+		}
+		
+		days_mission_timeout = CHI.CHI_holding_state_mission_time_var 
+
+		complete_effect = {
+
+			effect_tooltip = {
+				CHI = {
+					add_war_support = -0.05
+				}
+			}
+
+		}
+
+		is_good = no
+
+		timeout_effect = {
+
+			effect_tooltip = {
+				CHI = {
+					add_war_support = 0.05
+					add_cic = var:demonstrate_resolve_cic_reward
+					if = {
+						limit = {
+							NOT = {
+								has_dynamic_modifier = {
+									modifier = CHI_american_support
+								}
+							}
+						}
+
+						add_equipment_to_stockpile = {
+							type = artillery_equipment
+							amount = var:demonstrate_resolve_art_reward
+							producer = SOV
+						}
+					}
+					else = {
+						add_equipment_to_stockpile = {
+							type = artillery_equipment
+							amount = var:demonstrate_resolve_art_reward
+							producer = USA
+						}
+					}
+					every_subject_country = {
+						add_autonomy_score = { 
+							value = -30 
+							localization = CHI_holding_state_mission
+						}
+					}
+				}
+			}
+
+			
+		}
+		
+	}
+}
+
+# --- added from vanilla 1.20 ---
+JAP_boeitai_category = {
+JAP_raise_the_boeitai = {
+		icon = GFX_decision_generic_prepare_civil_war
+	
+		allowed = {
+			original_tag = JAP
+		}
+	
+		available = {
+			OR = {
+				has_defensive_war = yes
+				AND = {
+					has_war_support > 0.45
+					has_offensive_war = yes
+				}
+			}
+			NOT = { has_country_flag = JAP_raise_boeitai_active }
+			has_civil_war = no
+		}
+		
+		visible = {
+		}
+	
+		cost = 25
+
+		ai_will_do = {
+			base = 250
+		}
+		
+		fire_only_once = no
+		days_remove = 14
+		remove_effect = {
+			
+			set_country_flag = JAP_raise_boeitai_active
+			custom_effect_tooltip = JAP_raise_boeitai_tt
+			add_stability = -0.05
+			set_variable = { deployed_divs = 0 }
+
+			# The corps form where the enemy actually is, not in Tokyo, and create_unit only places on provinces we control.
+			# Which tiers exist cannot change inside the loop, so resolve them once instead of rescanning every owned state per division.
+			set_temp_variable = { JAP_levy_tier_beachhead = 0 }
+			set_temp_variable = { JAP_levy_tier_threatened = 0 }
+			set_temp_variable = { JAP_levy_tier_coastal = 0 }
+			if = {
+				limit = {
+					any_owned_state = { JAP_boeitai_beachhead_state = yes }
+				}
+				set_temp_variable = { JAP_levy_tier_beachhead = 1 }
+			}
+			if = {
+				limit = {
+					any_owned_state = { JAP_boeitai_threatened_state = yes }
+				}
+				set_temp_variable = { JAP_levy_tier_threatened = 1 }
+			}
+			if = {
+				limit = {
+					any_owned_state = { JAP_boeitai_coastal_state = yes }
+				}
+				set_temp_variable = { JAP_levy_tier_coastal = 1 }
+			}
+			while_loop_effect = {
+				limit = {
+					check_variable = { deployed_divs < JAP_levy_cap }
+				}
+				add_to_variable = { deployed_divs = 1 }
+
+				# Tier availability is resolved above - create_unit changes nothing the tier triggers test.
+				if = {
+					limit = {
+						check_variable = { JAP_levy_tier_beachhead > 0 }
+						check_variable = { deployed_divs < 5 } #only the first four corps hold the beachhead, the rest form behind it
+					}
+					random_owned_state = {
+						limit = { JAP_boeitai_beachhead_state = yes }
+						create_unit = {
+							division = "division_template =\"Kokumin Giyū Sentōtai\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+							owner = JAP
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_levy_tier_threatened > 0 }
+					}
+					random_owned_state = {
+						limit = { JAP_boeitai_threatened_state = yes }
+						create_unit = {
+							division = "division_template =\"Kokumin Giyū Sentōtai\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+							owner = JAP
+							count = 1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { JAP_levy_tier_coastal > 0 }
+					}
+					random_owned_state = {
+						limit = { JAP_boeitai_coastal_state = yes }
+						create_unit = {
+							division = "division_template =\"Kokumin Giyū Sentōtai\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+							owner = JAP
+							count = 1
+						}
+					}
+				}
+				else = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template =\"Kokumin Giyū Sentōtai\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+							owner = JAP
+							count = 1			
+							prioritize_location = 1097
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+JAP_the_peoples_state_decisions = {
+JAP_securing_control_over_osaka_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_gre_faction_management
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 35
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+			
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.03
+			}	
+
+			custom_effect_tooltip = JAP_securing_control_over_osaka_mission_tt
+
+			hidden_effect = { activate_mission = JAP_army_politically_purging_disloyal_young_officers_mission }
+			
+		}
+	}
+
+# --- added from vanilla 1.20 ---
+JAP_army_politically_purging_disloyal_young_officers_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_SWE_set_army_budget
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+			
+			custom_effect_tooltip = JAP_army_politically_purging_disloyal_young_officers_mission_2_tt
+			hidden_effect = {
+				every_army_leader = {
+					limit = {
+						has_trait = JAP_IJA_loyalist
+						NOT = {
+							is_character = JAP_tadaichi_wakamatsu
+						}
+						NOT = { has_character_flag = JAP_do_not_align_me_flag }
+					}
+					random_select_amount = 1
+					set_character_flag = JAP_do_not_align_me_flag
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = JAP_army_politically_purging_disloyal_young_officers_mission_tt
+			hidden_effect = {
+				set_country_flag = JAP_IJA_secured_first_bit_of_army_support_flag
+			}
+
+			hidden_effect = { activate_mission = JAP_army_recruiting_more_conscripts_mission }
+
+		}
+	}
+
+	JAP_army_recruiting_more_conscripts_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_generic_military
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			custom_effect_tooltip = JAP_army_recruiting_more_conscripts_mission_tt
+
+			hidden_effect = {
+				set_country_flag = JAP_IJA_recruited_more_conscripts_flag
+			}
+
+			hidden_effect = { activate_mission = JAP_army_broadcasting_militarist_propaganda_mission }
+
+		}
+	}
+
+	JAP_army_broadcasting_militarist_propaganda_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_hol_radio_oranje
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			add_stability = -0.05
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.05
+			}	
+
+			#hidden_effect = {
+			#	set_country_flag = JAP_IJA_recruited_more_conscripts_flag
+			#}
+
+			hidden_effect = { activate_mission = JAP_army_smuggling_kwantung_army_units_to_the_home_islands_mission }
+
+		}
+	}
+
+	JAP_army_smuggling_kwantung_army_units_to_the_home_islands_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_infiltrate_state
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			custom_effect_tooltip = JAP_army_smuggling_kwantung_army_units_to_the_home_islands_mission_tt
+
+			hidden_effect = {
+				set_country_flag = JAP_IJA_recruited_kwantung_army_units_for_cw_flag
+			}
+
+			hidden_effect = { activate_mission = JAP_tokko_arresting_anti_army_disidents_mission }
+
+		}
+	}
+
+	JAP_tokko_arresting_anti_army_disidents_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_generic_arrest
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			custom_effect_tooltip = JAP_tokko_arresting_anti_army_disidents_mission_tt
+			show_ideas_tooltip = JAP_mitsumasa_yonai
+
+			hidden_effect = {
+				set_country_flag = JAP_IJA_arrested_advisors_flag
+				JAP_mitsumasa_yonai = {
+					set_portraits = {
+						civilian = {
+							small = GFX_portrait_JAP_mitsumasa_yonai_civilian_imprisoned
+						}
+					}
+				}
+			}
+
+			hidden_effect = { activate_mission = JAP_army_securing_navy_support_mission }
+
+		}
+	}
+
+	JAP_army_securing_navy_support_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_SWE_set_navy_budget
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+			
+			custom_effect_tooltip = JAP_army_securing_navy_support_mission_tt
+			
+			hidden_effect = {
+				set_country_flag = JAP_IJA_secured_more_navy_support_support_flag
+			}
+
+			hidden_effect = { activate_mission = JAP_army_ensuring_loyalty_within_the_regiments_mission }
+
+		}
+	}
+
+	JAP_army_ensuring_loyalty_within_the_regiments_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_generic_army_support
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+			
+			custom_effect_tooltip = JAP_army_ensuring_loyalty_within_the_regiments_mission_tt
+			
+			hidden_effect = {
+				set_country_flag = JAP_IJA_secured_more_army_support_support_flag
+			}
+
+			hidden_effect = { activate_mission = JAP_army_broadcasting_militarist_propaganda_2_mission }
+
+		}
+	}
+
+	JAP_army_broadcasting_militarist_propaganda_2_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_hol_radio_oranje
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			add_stability = -0.05
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.05
+			}	
+
+			hidden_effect = { activate_mission = JAP_army_securing_army_arsenals_mission }
+
+		}
+	}
+
+	JAP_army_securing_army_arsenals_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_generic_industry
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 84
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			tag = JAP
+			NOT = {
+				has_completed_focus = JAP_revoke_the_peace_preservation_law
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			custom_effect_tooltip = JAP_army_securing_army_arsenals_mission_tt	
+			show_ideas_tooltip = JAP_army_arsenals_emptied_idea
+
+			hidden_effect = {
+				set_country_flag = JAP_IJA_secured_army_arsenals_flag
+			}
+
+			#hidden_effect = { activate_mission = JAP_army_smuggling_kwantung_army_units_to_the_home_islands_mission }
+
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+JAP_imperial_influence_decision_cat = {
+JAP_army_faction_demands_military_factories = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_army_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 180
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_army_faction_demands_military_factories_tt
+				num_of_military_factories > JAP_desired_military_factories 
+			}
+		}
+
+		cancel_effect = {
+
+			army_experience = 10
+			add_timed_idea = {
+				idea = JAP_temporary_factory_output_bonus_idea
+				days = 90
+			}	
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_army_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_army_faction_demand_failure = 5 } #Severity fed to the shared army failure event
+			country_event = {
+				id = SEA_imperial_influence_events.100
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_army_faction_loss = yes
+			}
+		}
+	}
+
+JAP_army_faction_demands_political_appointment = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_army_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 90
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			amount_taken_ideas = {
+				amount > 0
+				slots = { army_chief }
+			}
+		}
+
+		cancel_effect = {
+
+			add_command_power = 10
+			army_experience = 10
+
+			add_mastery_bonus  = {
+				bonus = 0.15
+				days = 180
+				name = JAP_supreme_council_for_direction_of_war
+				track = operations
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_army_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_army_faction_demand_failure = 1 } #Severity fed to the shared army failure event
+			country_event = {
+				id = SEA_imperial_influence_events.100
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_army_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_army_faction_demands_conscription_law_change = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_army_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 90
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			IF = {
+				limit = {
+					has_country_flag = JAP_in_on_disarmed_nation_flag 
+				}
+				OR = {
+					has_idea = volunteer_only
+					has_idea = limited_conscription
+					has_idea = extensive_conscription
+					has_idea = service_by_requirement
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_volunteer_only_flag
+				}
+				OR = {
+					has_idea = limited_conscription
+					has_idea = extensive_conscription
+					has_idea = service_by_requirement
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_limited_conscription_flag
+				}
+				OR = {
+					has_idea = extensive_conscription
+					has_idea = service_by_requirement
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_extensive_conscription_flag
+				}
+				OR = {
+					has_idea = service_by_requirement
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_service_by_requirement_flag
+				}
+				OR = {
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_all_adults_serve_flag
+				}
+				has_idea = scraping_the_barrel
+			}
+		}
+
+		cancel_effect = {
+
+			add_command_power = 10
+			army_experience = 10
+
+			add_timed_idea = {
+				idea = JAP_temporary_manpower_growth_bonus_idea
+				days = 90
+			}	
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_army_faction_gain = yes
+			
+			clr_country_flag = JAP_military_demands_conscription_law_change
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = JAP_in_on_disarmed_nation_flag
+					}
+					clr_country_flag = JAP_in_on_disarmed_nation_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_volunteer_only_flag
+					}
+					clr_country_flag = JAP_in_on_volunteer_only_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_limited_conscription_flag
+					}
+					clr_country_flag = JAP_in_on_limited_conscription_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_extensive_conscription_flag
+					}
+					clr_country_flag = JAP_in_on_extensive_conscription_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_service_by_requirement_flag
+					}
+					clr_country_flag = JAP_in_on_service_by_requirement_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_all_adults_serve_flag
+					}
+					clr_country_flag = JAP_in_on_all_adults_serve_flag
+				}
+			}
+
+		}
+
+		timeout_effect = { #Fails
+			clr_country_flag = JAP_military_demands_conscription_law_change
+			set_variable = { JAP_army_faction_demand_failure = 3 } #Severity fed to the shared army failure event
+			country_event = {
+				id = SEA_imperial_influence_events.100
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_army_faction_loss = yes
+			}
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = JAP_in_on_disarmed_nation_flag
+					}
+					clr_country_flag = JAP_in_on_disarmed_nation_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_volunteer_only_flag
+					}
+					clr_country_flag = JAP_in_on_volunteer_only_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_limited_conscription_flag
+					}
+					clr_country_flag = JAP_in_on_limited_conscription_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_extensive_conscription_flag
+					}
+					clr_country_flag = JAP_in_on_extensive_conscription_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_service_by_requirement_flag
+					}
+					clr_country_flag = JAP_in_on_service_by_requirement_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_all_adults_serve_flag
+					}
+					clr_country_flag = JAP_in_on_all_adults_serve_flag
+				}
+			}
+
+		}
+	}
+
+JAP_army_faction_demands_larger_army = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_army_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			IF = {
+				limit = {
+					has_country_flag = JAP_has_less_than_600k_flag 
+				}
+				has_army_manpower = {
+					size > 600000
+				}	
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_has_less_than_750k_flag 
+				}
+				has_army_manpower = {
+					size > 750000
+				}	
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_has_less_than_1mil_flag 
+				}
+				has_army_manpower = {
+					size > 1000000
+				}	
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_has_less_than_1_and_a_half_mil_flag 
+				}
+				has_army_manpower = {
+					size > 1500000
+				}	
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_has_less_than_2mil_flag 
+				}
+				has_army_manpower = {
+					size > 2000000
+				}	
+			}
+		}
+
+		cancel_effect = {
+
+			army_experience = 15
+
+			add_mastery_bonus  = {
+				bonus = 0.15
+				days = 180
+				name = JAP_enact_the_national_conscription_law
+				track = infantry
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_army_faction_gain = yes
+			
+			hidden_effect = {
+				IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_600k_flag
+					}
+					clr_country_flag = JAP_has_less_than_600k_flag
+				}
+				ELSE_IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_750k_flag
+					}
+					clr_country_flag = JAP_has_less_than_750k_flag
+				}
+				ELSE_IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_1mil_flag
+					}
+					clr_country_flag = JAP_has_less_than_1mil_flag
+				}
+				ELSE_IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_1_and_a_half_mil_flag
+					}
+					clr_country_flag = JAP_has_less_than_1_and_a_half_mil_flag
+				}
+				ELSE_IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_2mil_flag
+					}
+					clr_country_flag = JAP_has_less_than_2mil_flag
+				}
+			}
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_army_faction_demand_failure = 4 } #Severity fed to the shared army failure event
+			country_event = {
+				id = SEA_imperial_influence_events.100
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_army_faction_loss = yes
+			}
+			hidden_effect = {
+				IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_600k_flag
+					}
+					clr_country_flag = JAP_has_less_than_600k_flag
+				}
+				ELSE_IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_750k_flag
+					}
+					clr_country_flag = JAP_has_less_than_750k_flag
+				}
+				ELSE_IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_1mil_flag
+					}
+					clr_country_flag = JAP_has_less_than_1mil_flag
+				}
+				ELSE_IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_1_and_a_half_mil_flag
+					}
+					clr_country_flag = JAP_has_less_than_1_and_a_half_mil_flag
+				}
+				ELSE_IF = {
+					limit = {	
+						has_country_flag = JAP_has_less_than_2mil_flag
+					}
+					clr_country_flag = JAP_has_less_than_2mil_flag
+				}
+			}
+		}
+	}
+
+JAP_army_faction_demands_more_trucks = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_army_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 270
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			has_equipment = {
+				motorized_equipment > 199
+				show_current = yes
+			}
+		}
+
+		cancel_effect = {
+
+			army_experience = 15
+
+			add_timed_idea = {
+				idea = JAP_temporary_better_supply_lines_bonus_idea
+				days = 90
+			}	
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_army_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_army_faction_demand_failure = 2 } #Severity fed to the shared army failure event
+			country_event = {
+				id = SEA_imperial_influence_events.100
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_army_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_army_faction_demands_more_tanks = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_army_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			OR = {
+				AND = {
+					NOT = { has_tech = basic_medium_tank_chassis }
+					has_equipment = {
+						light_tank_chassis > 999
+					}
+				}
+				AND = {
+					has_tech = basic_medium_tank_chassis
+					has_equipment = {
+						medium_tank_chassis > 299
+					}
+				}
+			}
+		}
+
+		cancel_effect = {
+
+			army_experience = 15
+
+			add_mastery_bonus  = {
+				bonus = 0.15
+				days = 180
+				name = JAP_rethink_armor_doctrine
+				track = armor
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_army_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_army_faction_demand_failure = 4 } #Severity fed to the shared army failure event
+			country_event = {
+				id = SEA_imperial_influence_events.100
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_army_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_army_faction_demands_more_artillery = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_army_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			has_equipment = {
+				artillery_equipment > 299
+			}
+		}
+
+		cancel_effect = {
+
+			army_experience = 15
+
+			add_mastery_bonus  = {
+				bonus = 0.15
+				days = 180
+				name = JAP_adopt_new_assault_doctrine
+				track = combat_support
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_army_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_army_faction_demand_failure = 3 } #Severity fed to the shared army failure event
+			country_event = {
+				id = SEA_imperial_influence_events.100
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_army_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_naval_faction_demands_dockyards = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_naval_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 180
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_naval_faction_demands_dockyards_tt
+				num_of_naval_factories > JAP_desired_naval_factories 
+			}
+		}
+
+		cancel_effect = {
+
+			navy_experience = 15
+
+			add_timed_idea = {
+				idea = JAP_temporary_dockyard_output_bonus_idea
+				days = 90
+			}	
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_naval_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_naval_faction_demand_failure = 5 } #Severity fed to the shared navy failure event
+			country_event = {
+				id = SEA_imperial_influence_events.200
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_naval_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_naval_faction_demands_political_appointment = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_naval_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 90
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			amount_taken_ideas = {
+				amount > 0
+				slots = { navy_chief }
+			}
+		}
+
+		cancel_effect = {
+
+			add_command_power = 10
+			navy_experience = 15
+
+			add_doctrine_cost_reduction = {
+				name = JAP_expand_navy_technical_department
+				cost_reduction = 0.75
+				uses = 1
+				category = naval
+			}	
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_naval_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_naval_faction_demand_failure = 1 } #Severity fed to the shared navy failure event
+			country_event = {
+				id = SEA_imperial_influence_events.200
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_naval_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_naval_faction_demands_conscription_law_change = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_naval_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 90
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			IF = {
+				limit = {
+					has_country_flag = JAP_in_on_disarmed_nation_flag 
+				}
+				OR = {
+					has_idea = volunteer_only
+					has_idea = limited_conscription
+					has_idea = extensive_conscription
+					has_idea = service_by_requirement
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_volunteer_only_flag
+				}
+				OR = {
+					has_idea = limited_conscription
+					has_idea = extensive_conscription
+					has_idea = service_by_requirement
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_limited_conscription_flag
+				}
+				OR = {
+					has_idea = extensive_conscription
+					has_idea = service_by_requirement
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_extensive_conscription_flag
+				}
+				OR = {
+					has_idea = service_by_requirement
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_service_by_requirement_flag
+				}
+				OR = {
+					has_idea = all_adults_serve
+					has_idea = scraping_the_barrel
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_all_adults_serve_flag
+				}
+				has_idea = scraping_the_barrel
+			}
+		}
+
+		cancel_effect = {
+
+			add_command_power = 10
+			navy_experience = 10
+
+			add_timed_idea = {
+				idea = JAP_temporary_manpower_growth_bonus_idea
+				days = 90
+			}	
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			clr_country_flag = JAP_military_demands_conscription_law_change
+			JAP_small_naval_faction_gain = yes
+			
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = JAP_in_on_disarmed_nation_flag
+					}
+					clr_country_flag = JAP_in_on_disarmed_nation_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_volunteer_only_flag
+					}
+					clr_country_flag = JAP_in_on_volunteer_only_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_limited_conscription_flag
+					}
+					clr_country_flag = JAP_in_on_limited_conscription_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_extensive_conscription_flag
+					}
+					clr_country_flag = JAP_in_on_extensive_conscription_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_service_by_requirement_flag
+					}
+					clr_country_flag = JAP_in_on_service_by_requirement_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_all_adults_serve_flag
+					}
+					clr_country_flag = JAP_in_on_all_adults_serve_flag
+				}
+			}
+		}
+
+		timeout_effect = { #Fails
+			clr_country_flag = JAP_military_demands_conscription_law_change
+			set_variable = { JAP_naval_faction_demand_failure = 3 } #Severity fed to the shared navy failure event
+			country_event = {
+				id = SEA_imperial_influence_events.200
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_naval_faction_loss = yes
+				
+			}
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = JAP_in_on_disarmed_nation_flag
+					}
+					clr_country_flag = JAP_in_on_disarmed_nation_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_volunteer_only_flag
+					}
+					clr_country_flag = JAP_in_on_volunteer_only_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_limited_conscription_flag
+					}
+					clr_country_flag = JAP_in_on_limited_conscription_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_extensive_conscription_flag
+					}
+					clr_country_flag = JAP_in_on_extensive_conscription_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_service_by_requirement_flag
+					}
+					clr_country_flag = JAP_in_on_service_by_requirement_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_all_adults_serve_flag
+					}
+					clr_country_flag = JAP_in_on_all_adults_serve_flag
+				}
+			}
+		}
+	}
+
+JAP_naval_faction_demands_more_carriers = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_naval_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 545
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			has_navy_size = {
+				unit = carrier
+				size > 10
+			}
+		}
+
+		cancel_effect = {
+
+			navy_experience = 15
+
+			add_mastery_bonus  = {
+				bonus = 0.15
+				days = 180
+				name = JAP_focus_on_aircraft_carriers
+				track = carriers
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_naval_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_naval_faction_demand_failure = 6 } #Severity fed to the shared navy failure event
+			country_event = {
+				id = SEA_imperial_influence_events.200
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_naval_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_naval_faction_demands_more_carriers_and_battleships = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_naval_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 545
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			AND = {
+				has_navy_size = {
+					unit = carrier 
+					size > 8
+				}
+				has_navy_size = {
+					archetype = ship_hull_heavy
+					size > 12
+				}
+			}
+		}
+
+		cancel_effect = {
+
+			navy_experience = 15
+
+			add_mastery_bonus  = {
+				bonus = 0.1
+				days = 180
+				name = JAP_balanced_naval_approach
+				track = carriers
+			}
+			add_mastery_bonus  = {
+				bonus = 0.1
+				days = 180
+				name = JAP_balanced_naval_approach
+				track = capital_ships
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_naval_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_naval_faction_demand_failure = 7 } #Severity fed to the shared navy failure event
+			country_event = {
+				id = SEA_imperial_influence_events.200
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_naval_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_naval_faction_demands_more_battleships = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_naval_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 545
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			has_navy_size = {
+				archetype = ship_hull_heavy
+				size > 15
+			}
+		}
+
+		cancel_effect = {
+
+			navy_experience = 15
+
+			add_mastery_bonus  = {
+				bonus = 0.15
+				days = 180
+				name = JAP_sea_battleship_initiative
+				track = capital_ships
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_naval_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_naval_faction_demand_failure = 6 } #Severity fed to the shared navy failure event
+			country_event = {
+				id = SEA_imperial_influence_events.200
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_naval_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_naval_faction_demands_strike_south_happen_mission = {
+
+		priority = 10
+
+		icon = GFX_decision_JAP_naval_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			has_completed_focus = JAP_strike_the_southern_road
+			OR = {
+				has_war_with = ENG
+				has_war_with = USA
+				has_war_with = PHI
+				has_war_with = INS
+				has_war_with = MAL
+			}
+		}
+
+		cancel_effect = {
+			add_mastery_bonus  = {
+				bonus = 0.25
+				days = 180
+				name = JAP_strike_the_southern_road
+				track = capital_ships
+			}
+			add_mastery_bonus  = {
+				bonus = 0.25
+				days = 180
+				name = JAP_strike_the_southern_road
+				track = carriers
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_command_power = 25
+			add_war_support = 0.05
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_big_naval_faction_gain = yes
+		}
+
+		timeout_effect = { #Fails
+			
+			country_event = {
+				id = SEA_imperial_influence_events.501
+				hours = 1
+			}
+			effect_tooltip = {
+				navy_experience = -50
+				add_command_power = -50
+				add_political_power = -50
+				add_war_support = -0.1
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+				
+				JAP_small_naval_faction_loss = yes
+			}
+		}
+	}
+
+JAP_zaibatsu_faction_demands_factories = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_zaibatsu_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 180
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			custom_trigger_tooltip = {
+				tooltip = JAP_zaibatsu_faction_demands_dockyards_tt
+				num_of_civilian_factories > JAP_desired_civilian_factories
+			}
+		}
+
+		cancel_effect = {
+
+			add_timed_idea = {
+				idea = JAP_temporary_construction_bonus_idea
+				days = 90
+			}	
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_zaibatsu_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_zaibatsu_faction_demand_failure = 4 } #Severity fed to the shared zaibatsu failure event
+			country_event = {
+				id = SEA_imperial_influence_events.300
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_zaibatsu_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_zaibatsu_faction_demands_political_appointment = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_zaibatsu_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 90
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			OR = {
+				JAP_yosuke_matsuoka = {
+					is_political_advisor = yes
+				}
+				JAP_koyata_iwasaki = {
+					is_political_advisor = yes
+				}
+				JAP_chikuhei_nakajima = {
+					is_political_advisor = yes
+				}
+				JAP_yoshisuke_aikawa = {
+					is_political_advisor = yes
+				}
+				JAP_kenjiro_matsumoto = {
+					is_political_advisor = yes
+				}
+			}
+		}
+
+		cancel_effect = {
+
+			add_political_power = 25
+
+			add_cic = 500 
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_zaibatsu_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_zaibatsu_faction_demand_failure = 1 } #Severity fed to the shared zaibatsu failure event
+			country_event = {
+				id = SEA_imperial_influence_events.300
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_zaibatsu_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_zaibatsu_faction_demands_economy_law_change = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_zaibatsu_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 90
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			IF = {
+				limit = {
+					has_country_flag = JAP_in_on_total_economic_mobilization_flag
+				}
+				OR = {
+					has_idea = war_economy
+					has_idea = partial_economic_mobilisation
+					has_idea = low_economic_mobilisation
+					has_idea = civilian_economy
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_war_economy_flag
+				}
+				OR = {
+					has_idea = partial_economic_mobilisation
+					has_idea = low_economic_mobilisation
+					has_idea = civilian_economy
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_partial_economic_mobilisation_flag
+				}
+				OR = {
+					has_idea = low_economic_mobilisation
+					has_idea = civilian_economy
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_in_on_low_economic_mobilisation_flag
+				}
+				has_idea = civilian_economy
+			}
+		}
+
+		cancel_effect = {
+
+			add_cic = 1000 
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_zaibatsu_faction_gain = yes
+			
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = JAP_in_on_total_economic_mobilization_flag
+					}
+					clr_country_flag = JAP_in_on_total_economic_mobilization_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_war_economy_flag
+					}
+					clr_country_flag = JAP_in_on_war_economy_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_partial_economic_mobilisation_flag
+					}
+					clr_country_flag = JAP_in_on_partial_economic_mobilisation_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_low_economic_mobilisation_flag
+					}
+					clr_country_flag = JAP_in_on_low_economic_mobilisation_flag
+				}
+			}
+
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_zaibatsu_faction_demand_failure = 3 } #Severity fed to the shared zaibatsu failure event
+			country_event = {
+				id = SEA_imperial_influence_events.300
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_zaibatsu_faction_loss = yes
+			}
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = JAP_in_on_total_economic_mobilization_flag
+					}
+					clr_country_flag = JAP_in_on_total_economic_mobilization_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_war_economy_flag
+					}
+					clr_country_flag = JAP_in_on_war_economy_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_partial_economic_mobilisation_flag
+					}
+					clr_country_flag = JAP_in_on_partial_economic_mobilisation_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_in_on_low_economic_mobilisation_flag
+					}
+					clr_country_flag = JAP_in_on_low_economic_mobilisation_flag
+				}
+			}
+
+		}
+	}
+
+JAP_zaibatsu_faction_demands_industrial_company_employment = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_zaibatsu_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 90
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			OR = {
+				has_idea = sumitomo
+				has_idea = mitsubishi_civilian
+				has_idea = mitsui_bank
+				has_idea = yasuda_zaibatsu
+			}
+		}
+
+		cancel_effect = {
+
+			add_tech_bonus = {
+				name = JAP_zaibatsu_faction_demands_industrial_company_employment
+				bonus = 0.25
+				uses = 1
+				category = cat_production
+			}
+			add_tech_bonus = {
+				name = JAP_zaibatsu_faction_demands_industrial_company_employment
+				bonus = 0.25
+				uses = 1
+				category = excavation_tech
+			}
+			add_tech_bonus = {
+				name = JAP_zaibatsu_faction_demands_industrial_company_employment
+				bonus = 0.25
+				uses = 1
+				category = construction_tech
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_zaibatsu_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_zaibatsu_faction_demand_failure = 2 } #Severity fed to the shared zaibatsu failure event
+			country_event = {
+				id = SEA_imperial_influence_events.300
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_zaibatsu_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_government_faction_demands_political_appointment = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_civic_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			amount_taken_ideas = {
+				amount > 2
+				slots = { political_advisor }
+			}
+		}
+
+		cancel_effect = {
+
+			add_political_power = 50
+
+			add_popularity = {
+				ideology = ROOT
+				popularity = 0.05
+			}	
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_government_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_government_faction_demand_failure = 2 } #Severity fed to the shared government failure event
+			country_event = {
+				id = SEA_imperial_influence_events.400
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_government_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_government_faction_demands_trade_law_change = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_civic_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			IF = {
+				limit = {
+					has_country_flag = JAP_is_on_closed_economy_flag
+				}
+				OR = {
+					has_idea = limited_exports
+					has_idea = export_focus
+					has_idea = free_trade
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_is_on_limited_exports_flag
+				}
+				OR = {
+					has_idea = export_focus
+					has_idea = free_trade
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_flag = JAP_is_on_export_focus_flag
+				}
+				has_idea = free_trade
+			}
+		}
+
+		cancel_effect = {
+
+			add_political_power = 15
+
+			add_timed_idea = {
+				idea = JAP_temporary_infra_construction_bonus_idea
+				days = 90 
+			}	
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_government_faction_gain = yes
+			
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = JAP_is_on_closed_economy_flag
+					}
+					clr_country_flag = JAP_is_on_closed_economy_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_is_on_limited_exports_flag
+					}
+					clr_country_flag = JAP_is_on_limited_exports_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_is_on_export_focus_flag
+					}
+					clr_country_flag = JAP_is_on_export_focus_flag
+				}
+			}
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_government_faction_demand_failure = 2 } #Severity fed to the shared government failure event
+			country_event = {
+				id = SEA_imperial_influence_events.400
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_government_faction_loss = yes
+			}
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = JAP_is_on_closed_economy_flag
+					}
+					clr_country_flag = JAP_is_on_closed_economy_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_is_on_limited_exports_flag
+					}
+					clr_country_flag = JAP_is_on_limited_exports_flag
+				}
+				ELSE_IF = {
+					limit = {
+						has_country_flag = JAP_is_on_export_focus_flag
+					}
+					clr_country_flag = JAP_is_on_export_focus_flag
+				}
+			}
+		}
+	}
+
+JAP_government_faction_demands_limited_army_influence = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_civic_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			JAP_army_faction_is_at_most_meddling = yes
+		}
+
+		cancel_effect = {
+
+			add_political_power = 50
+
+			add_stability = 0.05
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			clr_country_flag = JAP_government_faction_demands_more_influence
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_government_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_government_faction_demand_failure = 5 } #Severity fed to the shared government failure event
+			clr_country_flag = JAP_government_faction_demands_more_influence
+			country_event = {
+				id = SEA_imperial_influence_events.400
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_government_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_government_faction_demands_limited_navy_influence = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_civic_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			JAP_naval_faction_is_at_most_meddling = yes
+		}
+
+		cancel_effect = {
+
+			add_political_power = 50
+
+			add_stability = 0.05
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			clr_country_flag = JAP_government_faction_demands_more_influence
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_government_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_government_faction_demand_failure = 5 } #Severity fed to the shared government failure event
+			clr_country_flag = JAP_government_faction_demands_more_influence
+			country_event = {
+				id = SEA_imperial_influence_events.400
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_government_faction_loss = yes
+				
+			}
+		}
+	}
+
+JAP_government_faction_demands_limited_zaibatsu_influence = {
+
+		priority = 1
+
+		icon = GFX_decision_JAP_civic_faction
+
+		allowed = { always = no }
+
+		visible = {
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 365
+
+		is_good = no
+
+		#fire_only_once = yes
+
+		#cancel_if_not_visible = yes
+		cancel_trigger = {
+			JAP_zaibatsu_faction_is_at_most_meddling = yes
+		}
+
+		cancel_effect = {
+
+			add_political_power = 50
+
+			add_stability = 0.05
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			clr_country_flag = JAP_government_faction_demands_more_influence
+			JAP_faction_demand_finalize_mission_effect = yes
+			JAP_faction_demand_add_to_successful_missions = yes
+			JAP_small_government_faction_gain = yes
+			
+		}
+
+		timeout_effect = { #Fails
+			set_variable = { JAP_government_faction_demand_failure = 5 } #Severity fed to the shared government failure event
+			clr_country_flag = JAP_government_faction_demands_more_influence
+			country_event = {
+				id = SEA_imperial_influence_events.400
+				hours = 1
+			}
+			effect_tooltip = {
+				JAP_small_government_faction_loss = yes
+				
+			}
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+JAP_kwantung_army_decisions = {
+JAP_kwantung_army_impatience = {
+
+		priority = 100
+
+		icon = GFX_decision_jap_conquer_china #GFX_decision_generic_ignite_civil_war
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = JAP.kwantung_army_timeout_time_var # 725, Should timeout about half a year after the historical Marco Polo Bridge Incident
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			hidden_trigger = {
+				original_tag = JAP
+				has_civil_war = no
+				is_subject = no 
+			}
+			NOT = { has_war_with = CHI }
+			NOT = {
+				has_completed_focus = JAP_subdue_the_kwantung_army
+			}
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			IF = {
+				limit = {
+					OR = {
+						HBC = {
+							OR = {
+								controls_state = 608
+								controls_state = 614
+							}
+						}
+						XIC = {
+							OR = {
+								controls_state = 608
+								controls_state = 614
+							}
+						}
+						CHI = { #if CHI owns one of these states, they get the event
+							OR = {
+								controls_state = 608
+								controls_state = 614
+								controls_state = 743 
+							}
+						}
+					}	
+				}
+				CHI = {
+					country_event = {
+						id = china.1
+						days = 1
+						random_days = 3
+					}	
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					PRC = { #only fires the event for PRC if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
+						AND = {
+							controls_state = 608
+							controls_state = 614
+						}
+					}
+				}
+				PRC = {
+					country_event = {
+						id = china.1
+						days = 1
+						random_days = 3
+					}	
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					SHX = { #only fires the event for SHX if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
+						AND = {
+							controls_state = 608
+							controls_state = 614
+						}
+					}
+				}
+				SHX = {
+					country_event = {
+						id = china.1
+						days = 1
+						random_days = 3
+					}	
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					SND = { #only fires the event for SND if they control ALL of the states (to ensure that only one of them gets it, to avoid issues when one selects to turn over the states and the other doesn't)
+						AND = {
+							controls_state = 608
+							controls_state = 597
+							controls_state = 614
+						}
+					}
+				}
+				SND = {
+					country_event = {
+						id = china.1
+						days = 1
+						random_days = 3
+					}	
+				}
+			}
+			ELSE = {
+				608 = {
+					OWNER = {
+						country_event = {
+							id = china.1
+							days = 1
+							random_days = 3
+						}
+					}
+				}
+			}
+			add_named_threat = { threat = 2 name = JAP_intervene_in_china } # From threat = 1 to 2 due to no escalation tension
+
+			hidden_effect = {
+				set_country_flag = JAP_kwantung_army_went_in_on_china
+			}
+
+		}
+
+	}
+
+JAP_the_suiyuan_offensive_mission = {
+
+		priority = 100
+
+		icon = GFX_decision_generic_operation
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 56 # Historically went from October 1936 to 19 December 1936
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			original_tag = JAP
+			has_civil_war = no
+			is_subject = no 
+			NOT = { has_war_with = CHI }
+			has_war_with = SHX
+			has_subject = MEN
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			custom_effect_tooltip = JAP_the_suiyuan_offensive_mission_tt
+
+			country_event = {
+				id = SEA_japan_foreign_policy.29
+				hours = 6
+			}	
+
+			hidden_effect = {
+				clr_country_flag = JAP_suiyuan_campaign_has_started_flag
+				set_country_flag = JAP_suiyuan_campaign_has_ended_flag
+			}
+
+		}
+
+	}
+}
+
+# --- added from vanilla 1.20 ---
+JAP_kodoha_insurgency_decisions = {
+JAP_increase_takahashi_korekiyo_security_decision  = {
+
+		priority = 80
+
+		icon = GFX_decision_SWI_no_elected_president
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				OR = {
+					has_country_flag = JAP_AI_RANDOM_DEMOCRATIC
+					has_game_rule = {
+						rule = JAP_ai_behavior
+						option = DEMOCRATIC
+					}
+				}
+			}
+		}
+
+		allowed = {  
+		}
+
+		visible = { 
+			has_active_mission = JAP_aizawa_trial_ongoing # This is to make it dissappear afterwards
+			has_country_flag = JAP_can_now_save_advisors_flag
+		}
+
+		available = {
+			has_active_mission = JAP_aizawa_trial_ongoing # This is to show that it will dissappear afterwards
+		}
+
+		fire_only_once = yes
+
+		cost = 40
+
+		complete_effect = {
+
+			custom_effect_tooltip = JAP_increase_takahashi_korekiyo_security_decision_tt
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = JAP_will_not_impact_focus_choices_tt
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			show_ideas_tooltip = JAP_takahashi_korekiyo
+
+			hidden_effect = {
+				set_country_flag = JAP_korekiyo_protected_flag
+			}
+
+		}
+
+		remove_effect = {
+		}
+
+	}
+
+JAP_increase_jotaro_watanabe_security_decision  = {
+
+		priority = 70
+
+		icon = GFX_decision_generic_belgian_colonial_helmet
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 10
+				OR = {
+					has_country_flag = JAP_AI_RANDOM_DEMOCRATIC
+					has_game_rule = {
+						rule = JAP_ai_behavior
+						option = DEMOCRATIC
+					}
+				}
+			}
+		}
+
+		allowed = {  
+		}
+
+		visible = { 
+			has_active_mission = JAP_aizawa_trial_ongoing # This is to make it dissappear afterwards
+			has_country_flag = JAP_can_now_save_advisors_flag
+		}
+
+		available = {
+			has_active_mission = JAP_aizawa_trial_ongoing # This is to show that it will dissappear afterwards
+		}
+
+		fire_only_once = yes
+
+		cost = 40
+
+		complete_effect = {
+
+			custom_effect_tooltip = JAP_increase_jotaro_watanabe_security_decision_tt
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = JAP_will_not_impact_focus_choices_tt
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			show_ideas_tooltip = JAP_jotaro_watanabe
+
+			hidden_effect = {
+				set_country_flag = JAP_watanabe_protected_flag
+			}
+
+		}
+
+		#modifier = {
+		#	command_power_gain = -0.2
+		#}
+
+		remove_effect = {
+		}
+
+	}
+
+# --- added from vanilla 1.20 ---
+JAP_aizawa_trial_ongoing = {
+
+		priority = 100
+
+		icon = GFX_decision_generic_police_action 
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+			has_civil_war = no
+			has_government = neutrality
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = JAP_aizawas_trial_over_flag
+					hidden_trigger = {
+						has_country_flag = JAP_1939_start_date_initiated
+					}
+				}
+			}
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		days_mission_timeout = 56 # Should timeout on Feb 25, so the coup d'etat can fire on the 26th
+
+		fire_only_once = yes
+
+		activation = {
+			original_tag = JAP
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		timeout_effect = {
+
+			country_event = {
+				id = SEA_japan.1
+				hours = 6
+			}	
+			custom_effect_tooltip = JAP_aizawa_trial_ongoing_tt
+
+		}
+
 	}
 }

@@ -1,0 +1,8 @@
+# Definitions lost in earlier rebases that mod scripts still use (recovered from git history)
+GER_mefo_bills_level_down = {
+	add_to_variable = {
+		GER_mefo_bills_political_power_cost = -0.15
+		tooltip = GER_mefo_bills_decrease_pp_cost_effect_tt
+	}
+}
+

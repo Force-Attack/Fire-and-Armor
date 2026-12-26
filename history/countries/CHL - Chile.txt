@@ -23,11 +23,13 @@ set_technology = {
 	gw_artillery = 1
 	basic_train = 1
 
+	tech_trucks = 1
 }
 if = {
 	limit = { has_dlc = "By Blood Alone" }
 		set_technology = {
 			engines_1 = 1		
+			air_torpedoe_1 = 1
 		}
 		set_air_oob = "CHL_1936_air_bba"
 	else = {
@@ -229,11 +231,6 @@ IF = {
 	recruit_character = CHL_carlos_huayquinir
 
 	else = {
-		add_ideas = {
-			CHL_agrarian_reform
-			CHL_depression1
-			CHL_dissident_activity_1
-		}
 		diplomatic_relation = {
 			country = ARG
 			relation = non_aggression_pact

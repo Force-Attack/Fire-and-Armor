@@ -185,11 +185,11 @@ country_event = {
     immediate = {
         if = {
             limit = { has_country_flag = NZL_has_supermarine_mio_access }
-            set_variable = { name = aircraft_choice_text value = 1 }
+            set_variable = { aircraft_choice_text = 1 }
         }
         else_if = {
             limit = { has_country_flag = NZL_has_fairey_mio_access }
-            set_variable = { name = aircraft_choice_text value = 2 }
+            set_variable = { aircraft_choice_text = 2 }
         }
     }
 
@@ -198,13 +198,13 @@ country_event = {
 
    		if = {
 			limit = {
-				check_variable = { name = aircraft_choice_text value = 1 }
+				check_variable = { aircraft_choice_text = 1 }
 			}
 			custom_effect_tooltip = new_zealand.14.tt_supermarine
 		}
 		else_if = {
 			limit = {
-				check_variable = { name = aircraft_choice_text value = 2 }
+				check_variable = { aircraft_choice_text = 2 }
 			}
 			custom_effect_tooltip = new_zealand.14.tt_fairey
 		}	
@@ -215,6 +215,7 @@ country_event = {
 country_event = {
     id = new_zealand.15
     title = new_zealand.15.t
+    desc = new_zealand.15.d
     picture = GFX_report_event_generic_usa_treaty
     is_triggered_only = yes
 
@@ -270,6 +271,7 @@ country_event = {
 country_event = {
     id = new_zealand.16
     title = new_zealand.16.t
+    desc = new_zealand.16.d
     picture = GFX_report_event_generic_usa_treaty
     is_triggered_only = yes
 
@@ -315,6 +317,7 @@ country_event = {
 country_event = {
     id = new_zealand.17
     title = new_zealand.17.t
+    desc = new_zealand.17.d
     picture = GFX_report_event_generic_usa_treaty
     is_triggered_only = yes
 
@@ -389,6 +392,7 @@ country_event = {
 country_event = {
     id = new_zealand.18
     title = new_zealand.18.t
+    desc = new_zealand.18.d
     picture = GFX_report_event_generic_construction_site
     is_triggered_only = yes
 
@@ -417,6 +421,7 @@ country_event = {
 country_event = {
     id = new_zealand.19
     title = new_zealand.19.t
+    desc = new_zealand.19.d
     picture = GFX_report_event_generic_construction_site
     is_triggered_only = yes
 
@@ -446,6 +451,7 @@ country_event = {
 country_event = {
     id = new_zealand.20
     title = new_zealand.20.t
+    desc = new_zealand.20.d
     picture = GFX_report_event_generic_construction_site
     is_triggered_only = yes
 

@@ -757,10 +757,6 @@ spriteTypes = {
 
 ###------> GRE <><> <><> <><> <><> <><>
 	spriteType = {
-		name = "GFX_idea_GRE_eon"
-		texturefile = "gfx/interface/ideas/gre/companies/r56_idea_GRE_company_eon.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_spap"
 		texturefile = "gfx/interface/ideas/gre/companies/r56_idea_GRE_company_spap.dds"
 	}
@@ -877,22 +873,6 @@ spriteTypes = {
 	}
 
 ###------> HUN <><> <><> <><> <><> <><>
-	spriteType = {
-		name = "GFX_idea_mw_tank"
-		texturefile = "gfx/interface/ideas/hun/companies/r56_idea_HUN_company_manfred_weiss.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_haesz"
-		texturefile = "gfx/interface/ideas/hun/companies/r56_idea_HUN_company_haesz.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_raba"
-		texturefile = "gfx/interface/ideas/hun/companies/r56_idea_HUN_company_raba.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_digep"
-		texturefile = "gfx/interface/ideas/hun/companies/r56_idea_HUN_company_digep.dds"
-	}
 
 
 ###------> INS <><> <><> <><> <><> <><>
@@ -1143,10 +1123,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/kor/companies/r56_idea_KOR_hyundai.dds"
 	}
 	spriteType = {
-		name = "GFX_idea_KOR_korea_aerospace_industries"
-		texturefile = "gfx/interface/ideas/kor/companies/r56_idea_KOR_korea_aerospace_industries.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_KOR_hanwha_aerospace"
 		texturefile = "gfx/interface/ideas/kor/companies/r56_idea_KOR_hanwha.dds"
 	}
@@ -1204,15 +1180,9 @@ spriteTypes = {
 
 ###------> LUX <><> <><> <><> <><> <><>
 	spriteType = {
-		name = "GFX_idea_ARBED"
-		texturefile = "gfx/interface/ideas/lux/companies/r56_idea_LUX_ARBED.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_LUX_sola"
 		texturefile = "gfx/interface/ideas/lux/companies/r56_idea_LUX_company_sola.dds"
 	}
-
-
 
 ###------> MAL <><> <><> <><> <><> <><>
 	spriteType = {
@@ -1290,10 +1260,6 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_idea_VAM.dds"
 		texturefile = "gfx/interface/ideas/mex/companies/r56_idea_MEX_company_VAM.dds"
-	}
-	SpriteType = {
-		name = "GFX_idea_rodriguez.dds"
-		texturefile = "gfx/interface/ideas/mex/companies/r56_idea_MEX_company_rodriguez.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_MEX_state_railroad_company"
@@ -1624,8 +1590,6 @@ spriteType = {
 		texturefile = "gfx/interface/ideas/sov/companies/r56_idea_SOV_company_uralmash.dds"
 	}
 
-
-
 ###------> SPR <><> <><> <><> <><> <><>
 	spriteType = {
 		name = "GFX_idea_Instalaza_SA"
@@ -1875,10 +1839,6 @@ spriteType = {
 		texturefile = "gfx/interface/ideas/vin/idea_VIN_vietnam_electricity.dds"
 	}
 
-	spriteType = {
-		name = "GFX_idea_VIN_vietnam_electricity"
-		texturefile = "gfx/interface/ideas/vin/idea_VIN_vietnam_electricity.dds"
-	}
 
 ###------> VEN <><> <><> <><> <><> <><>
 	spriteType = {

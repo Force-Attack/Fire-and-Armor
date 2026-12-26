@@ -1,8 +1,11 @@
 state={
 	id=790
 	name="STATE_790"
+	resources = {
+		coal = 6
+	}
 
-	history={
+	history = {
 		owner = SPR
 		victory_points = {
 			11707 3

@@ -1,6 +1,8 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			# all states, used by the mod's formable nation categories to highlight the map
+			every_state = { add_to_array = { global.r56_formables_states_array = THIS.id } }
 			# Add Canals
 			IF = {
 				limit = {
@@ -127,6 +129,13 @@ on_actions = {
 		random_events = {
 			100 = ace_promoted.1
 			5 = ace_promoted.2
+		}
+
+		effect = {
+			if = {
+				limit = { original_tag = SIA }
+				add_to_variable = { SIA_ace_count = 1 }
+			}
 		}
 	}
 
@@ -354,17 +363,28 @@ on_actions = {
 				}
 				abandon_colony_tag = yes
 			}
-			FROM = {
-				add_opinion_modifier = {
-					modifier = faction_traitor
-					target = ROOT
-					days = 365
+			IF = {
+				limit = {
+					NOT = {
+						ROOT = { #We should remove this
+							has_country_flag = leave_faction_happily_flag
+						}
+						FROM = { is_subject_of = ROOT } # This shouldn't really be possible outside of specific content so best to block
+						ROOT = { is_subject_of = FROM } # If the effect is desired, add something custom
+					}
 				}
+				FROM = {
+					add_opinion_modifier = {
+						modifier = faction_traitor
+						target = ROOT
+						days = 365
+					}
 
-				add_opinion_modifier = {
-					modifier = faction_traitor_trade
-					target = ROOT
-					days = 365
+					add_opinion_modifier = {
+						modifier = faction_traitor_trade
+						target = ROOT
+						days = 365
+					}
 				}
 			}
 		}
@@ -524,23 +544,11 @@ on_actions = {
 	on_declare_war = {
 		effect = {
 			#make sure Germany doesn't force ideology on France for the achievement
-			if = {
-				limit = {
-					FROM = { original_tag = FRA }
-					tag = GER
-				}
-				set_country_flag = invalid_for_danzig_achievement
-			}
+			
 			#make sure warlords don't use the same guy
 			if = {
 				limit = {
-					OR = {
-						original_tag = YUN
-						original_tag = SIK
-						original_tag = GXC
-						original_tag = SHX
-						original_tag = XSM
-					}
+					is_chinese_warlord = yes
 				}
 				if = {
 					limit = {
@@ -714,28 +722,6 @@ on_actions = {
 						idea = civil_war_surprise_attack_plan
 						days = 30
 					}
-				}
-			}
-
-			if = {
-				limit = {
-					FROM = {
-						has_civil_war = yes
-						original_tag = SPR
-					}
-					has_civil_war = yes
-					original_tag = SPR
-
-				}
-				random_country = {
-					limit = {
-						original_tag = FRA
-						OR = {
-							has_completed_focus = FRA_right_wing_rhetoric
-							has_completed_focus = FRA_utilize_the_leagues
-						}
-					}
-					country_event = { id = france.32 }
 				}
 			}
 		}
@@ -942,6 +928,27 @@ on_actions = {
 						}
 					}
 				}
+				#ok, so if a country starts a civil war, and loses, a dynamic country with the generic focus tree will take its place
+				#if germany capitulates this dynamic country, it will lose its cores as the game will merge the original country and dynamic country, deleting the dynamic tag to clear space
+				#this means the country capitulated technically has "no cores"
+				#this if statement exists to mitigate the edge case:
+				if = {
+					limit = {
+						is_dynamic_country = yes
+						all_country_with_original_tag = { #confirm that this dynamic country has in fact "taken over" the original country, and that the original country doesn't still exist
+							original_tag_to_check = ROOT
+							OR = {
+								tag = ROOT
+								exists = no
+							}
+						}
+					}
+					set_variable = {
+						var = GER_has_capitulated_to_germany_dynamic_country_original_tag #D04=POL for instance. if the flag below is set, the value of this variable will be used instead of the tag of the country for calculating cores
+						value = ROOT.original_tag
+					}
+					set_country_flag = GER_has_capitulated_to_germany_is_dynamic_country
+				}
 				ROOT = {
 					set_country_flag = GER_has_capitulated_to_germany
 					add_to_array = { 
@@ -968,6 +975,16 @@ on_actions = {
 				add_state_core = 848
 				add_state_core = 975
 				add_state_core = 976
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					tag = GRE
+					date < 1945.01.01
+				}
+				set_global_flag = achievement_anzac_failed
 			}
 		}
 	}
@@ -1103,6 +1120,21 @@ on_actions = {
 				}
 
 				635 = { set_state_flag = prevent_auto_flip_after_capitulation }
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						original_tag = FRA
+						is_in_faction = yes
+					}
+
+					1071 = { is_fully_controlled_by = ROOT }
+				}
+
+				1071 = { set_state_flag = prevent_auto_flip_after_capitulation }
 			}
 		}
 	}
@@ -1577,6 +1609,24 @@ on_actions = {
 				}
 			}
 		}
+
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							FROM = { original_tag = FRA }
+							tag = GER
+						}
+						AND = {
+							FROM = { tag = GER }
+							original_tag = FRA
+						}
+					}
+				}
+				set_country_flag = invalid_for_danzig_achievement
+			}
+		}
 	}
 	#ROOT - country that just went to peace
 	on_peaceconference_ended = {
@@ -1629,6 +1679,44 @@ on_actions = {
 				}
 				ROOT = {
 					remove_from_array = { global.colonial_powers = THIS }
+				}
+			}
+		}
+
+		effect = {
+			FROM = {
+				if = {
+					limit = {
+						original_tag = HUN
+						is_subject = yes
+						OR = {
+							has_cosmetic_tag = HUN_GREATER
+							has_cosmetic_tag = HUN_GREATER_COMMUNIST_STATE
+						}
+					}
+					drop_cosmetic_tag = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					273 = {
+						owner = {
+							NOT = { owns_state = 662 }
+						}
+					}
+					662 = {
+						owner = {
+							NOT = { has_war_with = 273.owner }
+						}
+					}
+				}
+				662 = {
+					owner = {
+						transfer_state = 273
+					}
 				}
 			}
 		}
@@ -1696,8 +1784,16 @@ on_actions = {
 			if = {
 				limit = {
 					OR = {
-						TAG = ENG
 						TAG = USA
+						AND = {
+							TAG = ENG
+							USA = {
+								divisions_in_state = {
+									state = 126
+									size > 0
+								}
+							}
+						}
 					}
 					FROM = { original_tag = GER }
 					FROM = { has_war_with = ROOT }
@@ -2082,6 +2178,30 @@ on_actions = {
 				}
 			}
 		}
+
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						tag = ENG
+						is_in_faction_with = ENG
+					}
+					controls_state = 35
+					FROM.FROM = { state = 36 }
+					ENG = {
+						is_ai = no
+						any_unit_leader = {
+							is_character = ENG_bernard_montgomery
+							is_leading_army_in_province = {
+								province = 9363
+								include_field_marshal = yes
+							}
+						}
+					}
+				}
+				ENG = { set_country_flag = achievement_a_bridge_too_far }
+			}
+		}
 	}
 
 
@@ -2102,7 +2222,11 @@ on_actions = {
 					trait = sick
 					days = 30
 				}
-				unit_leader_event = { id = generic.17 }
+				set_unit_leader_flag = {
+					flag = recently_sick
+					value = 1
+					days = 180
+				}
 			}
 		}
 	}
@@ -2123,7 +2247,6 @@ on_actions = {
 					trait = wounded
 					days = 90
 				}
-				unit_leader_event = { id = generic.18 }
 			}
 		}
 	}
@@ -2144,7 +2267,6 @@ on_actions = {
 					trait = wounded
 					days = 90
 				}
-				unit_leader_event = { id = generic.18 }
 			}
 		}
 	}
@@ -2171,7 +2293,11 @@ on_actions = {
 							 size > 0
 							 state = PREV
 						}
-						 has_tech = marines_commandos_demolition 
+						has_mastery_level = {
+							amount = 3
+						 	sub_doctrine = marines_1
+						 	#has_tech = marines_commandos_demolition - old equivalent
+						} 
 					}
 					NOT = { has_state_flag = marines_commando_effect }
 					OWNER = { NOT = { tag = ROOT } }
@@ -2206,18 +2332,26 @@ on_actions = {
 
 	on_unit_leader_promote_from_ranks_veteran = { #Unit leader scope, FROM is unit
 		effect = {
-			FROM = {
-				add_random_valid_trait_from_unit = {
-					character = ROOT
+			if = {
+				limit = {
+					is_navy_leader = yes
+					OWNER = { is_ai = no }
 				}
+				OWNER = { set_country_flag = achievement_navy_promoted_from_ranks }
 			}
-			set_unit_leader_flag = field_promotion_achievement
+			
 		}
 	}
 
 	on_unit_leader_promote_from_ranks_green = { #Unit leader scope, FROM is unit
 		effect = {
-			set_unit_leader_flag = field_promotion_achievement
+			if = {
+				limit = {
+					is_navy_leader = yes
+					OWNER = { is_ai = no }
+				}
+				OWNER = { set_country_flag = achievement_navy_promoted_from_ranks }
+			}
 		}
 	}
 
@@ -2251,7 +2385,13 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { 
-					FROM = { has_tech = paras_dispersed_drop } 
+					FROM = { 
+						has_mastery_level = {
+							amount = 1
+							sub_doctrine = paratroopers_1
+						}
+						#has_tech = paras_dispersed_drop - old equivalent
+					} 
 					NOT = { 
 						has_state_flag = {
 						    flag = para_drop_effect
@@ -2264,7 +2404,13 @@ on_actions = {
 			}
 			if = {
 				limit = { 
-					FROM = { has_tech = paras_combat_drop } 
+					FROM = { 
+						has_mastery_level = {
+							amount = 1
+							sub_doctrine = paratroopers_2
+						}
+						#has_tech = paras_combat_drop  - old equivalent
+					} 
 					NOT = { 
 						has_state_flag = {
 						    flag = para_drop_effect
@@ -2343,6 +2489,15 @@ on_actions = {
 				635 = { clr_state_flag = prevent_auto_flip_after_capitulation }
 			}
 		}
+
+		effect = {
+			if = {
+				limit = {
+					1071 = { has_state_flag = prevent_auto_flip_after_capitulation }
+				}
+				1071 = { clr_state_flag = prevent_auto_flip_after_capitulation }
+			}
+		}
 	}
 
 	on_startup = {
@@ -2356,6 +2511,218 @@ on_actions = {
 				}
 				every_country = {
 					add_ideas = special_forces_cap_idea
+				}
+			}
+		}
+
+		effect = {
+			IF = {
+				limit = {
+					has_dlc = "Thunder at Our Gates"
+				}
+				285 = {
+					add_building_construction = {
+						type = cataract_dam_mountain
+						level = 1
+						instant_build = yes
+						province =  4864
+					}
+				}
+				ELSE = {
+					285 = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							instant_build = yes
+							province =  4864
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			IF = {
+				limit = {
+					any_country = {
+						any_core_state = {
+							OR = {
+								is_on_continent = australia
+								is_on_continent = asia
+							}		
+						}
+						capital_scope = {
+							OR = {
+								is_on_continent = australia
+								is_on_continent = asia
+							}
+						}
+						OR =  {
+							exists = yes
+							exists = no
+						}
+					}
+				}
+				every_possible_country = {
+					limit = {
+						any_core_state = {
+							OR = {
+								is_on_continent = australia
+								is_on_continent = asia
+							}		
+						}
+						capital_scope = {
+							OR = {
+								is_on_continent = australia
+								is_on_continent = asia
+							}
+						}
+					}
+					add_to_array = { global.asian_and_oceanian_countries = THIS }
+				}
+			}
+		}
+
+		effect = {
+			IF = {
+				limit = {
+					any_country = {
+						any_core_state = {
+							is_on_continent = asia
+						}
+						capital_scope = {
+							is_on_continent = asia
+						}
+						OR =  {
+							exists = yes
+							exists = no
+						}
+					}
+				}
+				every_possible_country = {
+					limit = {
+						any_core_state = {
+							is_on_continent = asia
+						}
+						capital_scope = {
+							is_on_continent = asia
+						}
+					}
+					add_to_array = { global.asian_countries = THIS }
+				}
+			}
+		}
+
+		effect = {
+			IF = {
+				limit = {
+					any_country = {
+						any_core_state = {
+							is_on_continent = south_america
+						}
+						capital_scope = {
+							is_on_continent = south_america
+						}
+						OR =  {
+							exists = yes
+							exists = no
+						}
+					}
+				}
+				every_possible_country = {
+					limit = {
+						any_core_state = {
+							is_on_continent = south_america
+						}
+						capital_scope = {
+							is_on_continent = south_america
+						}
+					}
+					add_to_array = { global.south_american_countries = THIS }
+				}
+			}
+		}
+
+		effect = {
+			IF = {
+				limit = {
+					any_country = {
+						any_core_state = {
+							is_on_continent = middle_east
+						}
+						capital_scope = {
+							is_on_continent = middle_east
+						}
+						OR =  {
+							exists = yes
+							exists = no
+						}
+					}
+				}
+				every_possible_country = {
+					limit = {
+						any_core_state = {
+							is_on_continent = middle_east
+						}
+						capital_scope = {
+							is_on_continent = middle_east
+						}
+					}
+					add_to_array = { global.middle_eastern_countries = THIS }
+				}
+			}
+		}
+
+		effect = {
+			GER = { #Axis and Poland just didn't get along
+				add_ai_strategy = {
+				   type = alliance
+				   id = POL
+				   value = -2000
+				}
+			}
+			POL = {
+				add_ai_strategy = {
+				   type = alliance
+				   id = GER
+				   value = -2000
+				}
+			}
+			RAJ = {
+				if = {
+					limit = { 
+						has_dlc = "Together for Victory" 
+						NOT = { has_dlc = "Graveyard of Empires" }
+					}
+					
+					
+					set_variable = { RAJ_agrarian_society_value = -0.70 }
+					add_dynamic_modifier = { modifier = RAJ_agrarian_society_dynamic }
+					remove_ideas = RAJ_agrarian_society #For startup screen
+				}
+			}
+			GER = { #Axis and Austria just didn't get along
+				IF = {
+					limit = {
+						is_historical_focus_on = yes
+					}
+				}
+				add_ai_strategy = {
+				   type = alliance
+				   id = AUS
+				   value = -2000
+				}
+			}
+			AUS = {
+				IF = {
+					limit = {
+						is_historical_focus_on = yes
+					}
+				}
+				add_ai_strategy = {
+				   type = alliance
+				   id = GER
+				   value = -2000
 				}
 			}
 		}
@@ -2474,6 +2841,170 @@ on_monthly_GER = {
 					GER_add_mefo_bills_penalty = yes #Clamps CGFF too 100% and adds penalties
 				}
 				GER_reduce_mefo_bills_penalty = yes #This is a fail-safe, in case it wasn't lowered elsewhere but should have been
+			}
+		}
+	}
+
+	on_deployed_leader_defeated = {
+		effect = {
+			if = {
+				limit = { can_be_captured = yes }
+				# TODO TAOG: a percentage chance to be captured? Other effects otherwise?
+
+				# is_in_state requires the leader to still be deployed, so check before capture_by
+				if = {
+					limit = {
+						is_in_state = 224
+						FROM = { is_ai = no }
+					}
+					FROM = {
+						set_country_flag = achievement_captured_general_in_bryansk
+					}
+				}
+
+				capture_by = FROM
+				FROM = {
+					if = {
+						limit = { is_ai = no }
+						set_country_flag = achievement_captured_a_general
+					}
+				}
+				if = {
+					limit = {
+						is_field_marshal = yes
+						FROM = { is_ai = no }
+					}
+					FROM = {
+						set_country_flag = achievement_captured_a_field_marshal
+					}
+				}
+				if = {
+					limit = {
+						tag = GER
+						FROM = { is_ai = no }
+					}
+					if = {
+						limit = { is_character = GER_erwin_rommel }
+						FROM = { set_country_flag = achievement_captured_rommel }
+					}
+				}
+			}
+			else = {
+				# uncapturable leaders (e.g. country leaders) get wounded instead
+				if = {
+					limit = { NOT = { has_trait = wounded } }
+					add_timed_unit_leader_trait = {
+						trait = wounded
+						days = 90
+					}
+				}
+			}
+		}
+	}
+
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					date > 1941.06.22
+					surrender_progress > 0.30
+					NOT = { has_country_flag = achievement_steiner_reached_surrender }
+				}
+				set_country_flag = achievement_steiner_reached_surrender
+			}
+		}
+	}
+
+	on_monthly_CZE = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = CZE_update_weapon_sales
+				}
+				clr_country_flag = CZE_update_weapon_sales
+				if = {
+					limit = {
+						has_idea = CZE_skoda_weapon_sales_dummy_idea
+					}
+					subtract_from_variable = { weapon_sales_industry_points = weapon_sales_factory_var }
+					subtract_from_variable = { CZE_weapon_sales_duration = 1 }
+				}
+	
+				if = {
+					limit = {
+						OR = {
+							check_variable = { weapon_sales_factory_var = 4 }
+							check_variable = { weapon_sales_industry_points > 20 }
+						}
+					}
+					if = {
+						limit = {
+							OR = {
+								NOT = {
+									has_idea = CZE_skoda_weapon_sales_dummy_idea
+								}
+								check_variable = { weapon_sales_factory_var = 2 }
+							}
+						}
+						if = {
+							limit = {
+								check_variable = { weapon_sales_factory_var = 2 }
+							}
+							remove_ideas = CZE_skoda_weapon_sales_dummy_idea
+						}
+						set_variable = { weapon_sales_factory_var = 4 }
+						set_variable = { CZE_weapon_sales_duration = weapon_sales_industry_points }
+						divide_variable = { CZE_weapon_sales_duration = weapon_sales_factory_var }
+						add_timed_idea = {
+							idea = CZE_skoda_weapon_sales_dummy_idea
+							months = CZE_weapon_sales_duration
+						}
+						add_offsite_building = { type = industrial_complex level = weapon_sales_factory_var }
+					}
+					else = {
+						set_variable = { CZE_weapon_sales_duration_2 = weapon_sales_industry_points }
+						divide_variable = { CZE_weapon_sales_duration_2 = weapon_sales_factory_var }
+
+						set_variable = { CZE_weapon_sales_duration_temp = CZE_weapon_sales_duration }
+						set_variable = { CZE_weapon_sales_duration = CZE_weapon_sales_duration_2 }					#set variable to new idea duration
+						subtract_from_variable = { CZE_weapon_sales_duration_2 = CZE_weapon_sales_duration_temp }	#calculate months to add
+
+						modify_timed_idea = {
+							idea = CZE_skoda_weapon_sales_dummy_idea
+							months = CZE_weapon_sales_duration_2
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = {
+								has_idea = CZE_skoda_weapon_sales_dummy_idea
+							}
+						}
+						set_variable = { weapon_sales_factory_var = 2 }
+						set_variable = { CZE_weapon_sales_duration = weapon_sales_industry_points }
+						divide_variable = { CZE_weapon_sales_duration = weapon_sales_factory_var }
+						add_timed_idea = {
+							idea = CZE_skoda_weapon_sales_dummy_idea
+							months = CZE_weapon_sales_duration
+						}
+						add_offsite_building = { type = industrial_complex level = weapon_sales_factory_var }
+					}
+					else = {			#idea was previously already there
+						set_variable = { CZE_weapon_sales_duration_2 = weapon_sales_industry_points }
+						divide_variable = { CZE_weapon_sales_duration_2 = weapon_sales_factory_var }
+
+						set_variable = { CZE_weapon_sales_duration_temp = CZE_weapon_sales_duration }
+						set_variable = { CZE_weapon_sales_duration = CZE_weapon_sales_duration_2 }					#set variable to new idea duration
+						subtract_from_variable = { CZE_weapon_sales_duration_2 = CZE_weapon_sales_duration_temp }	#calculate months to add
+
+						modify_timed_idea = {
+							idea = CZE_skoda_weapon_sales_dummy_idea
+							months = CZE_weapon_sales_duration_2
+						}
+					}
+				}
 			}
 		}
 	}

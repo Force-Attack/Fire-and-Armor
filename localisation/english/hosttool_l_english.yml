@@ -8,7 +8,7 @@
  OBSERVER:0 "§HObserve§!\nMoves player to observer mode\n\n"
  OBSERVER_DELAYED:0 ""
 
- WHITEPEACE:0 "§HWhitepeace§!\nCountry will be whitepeaced with every enemy\n\n"first_marked_state
+ WHITEPEACE:0 "§HWhitepeace§!\nCountry will be whitepeaced with every enemy\n\n"
  WHITEPEACE_DELAYED:0 ""
   
  CLEAR_ALL_MARKINGS:0 "§HClear All Marks§!\nEvery mark on world will be removed\n\n"

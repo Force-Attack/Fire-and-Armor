@@ -156,9 +156,6 @@ ideas = {
 				}
 				else = {
 					OR = {
-						has_completed_focus = DEN_Nationalization_of_Key_Industries
-						has_completed_focus = DEN_Steel_Investments
-						has_completed_focus = DEN_Royal_Industries
 						has_completed_focus = DEN_Bolster_Danish_Corporations
 					}
 				}
@@ -789,7 +786,117 @@ ideas = {
  				army_artillery_defence_factor = 0.1 
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+DEN_declaration_of_neutrality_no_BBA = { 
+			name = DEN_declaration_of_neutrality
+			removal_cost = -1
+			picture = neutrality_idea 
+
+			allowed = {
+ 				always = no
+ 			}
+
+ 			available = {
+				has_country_flag = DEN_neutrality_flag
+				is_in_faction = no
+				is_subject = no
+				has_war = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+ 			modifier = {
+ 				custom_modifier_tooltip = DEN_denmark_becomes_a_puppet_tt
+				join_faction_tension = 1
+ 				justify_war_goal_time = 0.25
+ 				guarantee_tension = 1.0
+ 				send_volunteers_tension = 0.25
+				enemy_justify_war_goal_time = 0.25
+				ai_badass_factor = 0.01    # Will receive 1% of the threat from others
+				ai_get_ally_desire_factor = -100
+			}
+		}
+
+DEN_fake_neglected_military_ns = { 
+			name = DEN_neglected_military_dynamic_modifier
+			removal_cost = -1
+			picture = generic_neglected_military 
+
+			allowed = {
+ 				always = no
+ 			}
+
+ 			allowed_civil_war = {
+				always = no
+			}
+
+			available = {
+				always = no
+			}
+
+ 			modifier = {
+ 				mobilization_speed = -0.2
+				surrender_limit = -0.2
+				planning_speed = -0.1
+			}
+		}
+
+DEN_fake_economic_crisis_ns = { 
+			name = DEN_economic_crisis_dynamic_modifier
+			removal_cost = -1
+			picture = generic_economic_crisis 
+
+			allowed = {
+ 				always = no
+ 			}
+
+ 			allowed_civil_war = {
+				always = no
+			}
+
+			available = {
+				always = no
+			}
+
+ 			modifier = {
+ 				monthly_population = -0.1
+ 				stability_weekly = -0.001
+ 				neutrality_drift = 0.02
+ 				democratic_drift = -0.05
+			}
+		}
+
+DEN_fake_industrial_capability_2_ns = { 
+			name = DEN_industrial_capability_dynamic_modifier
+			removal_cost = -1
+			picture = SOV_third_five_year_plan 
+
+			allowed = {
+ 				always = no
+ 			}
+
+ 			allowed_civil_war = {
+				always = no
+			}
+
+			available = {
+				always = no
+			}
+
+ 			modifier = {
+ 				custom_modifier_tooltip = DEN_industrial_research_bonus_tt
+ 				local_resources_factor = 0.1
+ 				consumer_goods_factor = 0.2
+ 				line_change_production_efficiency_factor = -0.05
+ 				industrial_capacity_factory = -0.1
+ 				industrial_capacity_dockyard = -0.1
+ 				equipment_conversion_speed = -0.05
+			}
+		}
+}
 
 
 	hidden_ideas = {

@@ -535,8 +535,6 @@ ideas = {
 
 				experience_gain_motorized_combat_factor = 0.1
 				experience_gain_mechanized_combat_factor = 0.1
-				experience_gain_mot_shocktroop_combat_factor = 0.1
-				experience_gain_mech_shocktroop_combat_factor = 0.1
 				unit_light_armor_design_cost_factor = -1
 				#light_tank_destroyer_brigade
 				unit_medium_armor_design_cost_factor = -1
@@ -546,8 +544,6 @@ ideas = {
 				#heavy_tank_destroyer_brigade 
 				unit_motorized_design_cost_factor = -1
 				unit_mechanized_design_cost_factor = -1
-				unit_mot_shocktroop_design_cost_factor = -1
-				unit_mech_shocktroop_design_cost_factor = -1
 			}
 			ai_will_do = {
 				factor = 1.5
@@ -595,12 +591,8 @@ ideas = {
 			modifier = {
 				unit_marine_design_cost_factor = -1
 				unit_marine_commando_design_cost_factor = -1
-				unit_shocktroop_design_cost_factor = -1
 				unit_paratrooper_design_cost_factor = -1
-				unit_jaeger_design_cost_factor = -1
 				unit_mountaineers_design_cost_factor = -1
-				unit_jungletroop_design_cost_factor = -1
-				unit_desertinfantry_design_cost_factor = -1				
 				naval_invasion_capacity = 10
 				extra_paratrooper_supply_grace = 24
 				extra_marine_supply_grace = 24
@@ -626,8 +618,6 @@ ideas = {
 				unit_motorized_design_cost_factor = -1
 				unit_mechanized_design_cost_factor = -1
 				unit_bicycle_battalion_design_cost_factor = -1
-				unit_mot_shocktroop_design_cost_factor = -1
-				unit_mech_shocktroop_design_cost_factor = -1
 			}
 			ai_will_do = {
 				factor = 1.5
@@ -842,7 +832,34 @@ ideas = {
 				}
 			}
 		}							
-	}	
+	
+# --- added from vanilla 1.20 ---
+CZE_legacy_of_the_czechoslovak_legion_army_spirit = { #Pfot
+			ledger = army
+			picture = tur_sub_zero_survival_training
+			allowed = { 
+				original_tag = CZE
+				has_dlc = "Peace For Our Time"
+			}
+			visible = {
+				NOT = {
+					has_completed_focus = CZE_revive_the_czechoslovak_legion_dynamic
+				}
+			}
+			modifier = {
+				trait_winter_specialist_xp_gain_factor = 0.10
+				acclimatization_cold_climate_gain_factor = 0.05
+				army_retreat_speed_factor = 0.05
+				winter_attrition_factor = -0.05
+				army_experience_from_volunteers = 0.05
+				#tactic_delay_preferred_weight_factor = 0.25
+			}
+
+			ai_will_do = {
+				base = 0
+			}
+		}
+}	
 
 	division_command_spirit = {
 		static_warfare_spirit = {
@@ -1186,7 +1203,6 @@ ideas = {
 			}
 			modifier = {
 				tactic_guerrilla_tactics_preferred_weight_factor = 1
-				tactic_double_envelopment_preferred_weight_factor = 1
 				supply_consumption_factor = -0.05
 				#experience_gain_infantry_combat_factor = 0.05
 				out_of_supply_factor = -0.10

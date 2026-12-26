@@ -24,7 +24,7 @@ if = {
 }
 
 recruit_character = MAN_aisin_gioro_puyi
-recruit_character = AN_zhao_shangzhi
+recruit_character = MAN_zhao_shangzhi
 recruit_character = MAN_ma_zhanshan
 recruit_character = MAN_zhang_haipeng
 recruit_character = MAN_zhang_jinghui
@@ -57,6 +57,10 @@ recruit_character = MAN_zang_shiyi
 recruit_character = MAN_shunroku_hata
 recruit_character = MAN_hatazo_adachi
 recruit_character = MAN_yasuji_okamura
+recruit_character = MAN_yu_zishan
+recruit_character = MAN_jonjurjab
+recruit_character = MAN_pujie
+recruit_character = MAN_kanjurjab
 if = {
 	limit = { has_dlc = "No Step Back" }
 	recruit_character = SOV_grigory_semyonov
@@ -114,7 +118,6 @@ set_convoys = 5
 		unlock_national_focus = MAN_pacify_the_countryside
 		remove_ideas = MAN_banditry
 
-		complete_national_focus = MAN_army_modernization
 		complete_national_focus = MAN_mukden_military_academy
 		complete_national_focus = MAN_law_university
 		complete_national_focus = MAN_obedience
@@ -123,22 +126,15 @@ set_convoys = 5
 		unlock_national_focus = MAN_first_five_year_plan
 		add_timed_idea = { days = 1275 idea = MAN_five_year_plan_industry }
 
-		complete_national_focus = MAN_trade_delegation
 		complete_national_focus = MAN_expand_the_textile_industry
 		complete_national_focus = MAN_hoankyoku
 		complete_national_focus = MAN_invite_japanese_investors
-		complete_national_focus = MAN_expand_the_railways
 		complete_national_focus = MAN_develop_aluminum_sources
-		complete_national_focus = MAN_social_research_unit
 	}
 	
 	oob = "MAN_1939"
 	set_technology = {
 		#doctrines
-		grand_battle_plan = 1
-		trench_warfare = 1
-		fleet_in_being = 1
-		battlefleet_concentration = 1
 
 		#electronics
 		electronic_mechanical_engineering = 1
@@ -155,6 +151,9 @@ set_convoys = 5
 		dispersed_industry = 1
 		dispersed_industry2 = 1
 	}
+
+	set_grand_doctrine = grand_battleplan
+	set_grand_doctrine = new_fleet_in_being
 	complete_special_project = {
 		project = sp:sp_air_radar
 	}

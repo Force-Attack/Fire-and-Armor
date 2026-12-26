@@ -43,7 +43,7 @@ POL_historical_plan = {
 		#1940
 		POL_invest_in_the_old_polish_region
 		POL_modernize_congressional_factories
-		POL_Polish_Revanchism
+		POL_polish_revanchism
 		POL_align_with_the_west					#in vanilla, the list is rather illogical and this is in 1938, but they only do one of the prerequisites of those focuses in 1940, so moved here since we do political stuff early
 		#POL_lithuanian_ultimatum				#R56 has POL_Lithuanian_Constitutional_Crisis decision instead (has to be done before POL_camp_of_national_unity), this focus places guarantees which isnt historical
 		POL_warsaw_main_railway_station

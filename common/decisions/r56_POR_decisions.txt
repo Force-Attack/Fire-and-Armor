@@ -1906,13 +1906,6 @@ POR_together_against_salazar = {
 		fire_only_once = yes
 		ai_will_do = { 
 			base = 0 
-			modifier = {
-				add = 999
-				has_game_rule = {
-					rule = POR_ai_behavior_r56
-					option = PORTUGALS_PATH_TO_MARXISM_LENINISM
-				}
-			}
 		}
 		visible = { has_completed_focus = POR_seek_international_support }
 		available = {

@@ -1371,7 +1371,6 @@ characters = {
 				}
 				available = {
 					OR = {
-						has_completed_focus = CAN_strengthen_the_commonwealth_ties
 						has_completed_focus = CAN_permanent_joint_defense_board
 					}
 					if = {
@@ -1765,7 +1764,7 @@ characters = {
 						original_tag = CAN
 						has_dlc = "Together for Victory"
 					}
-					original_tag = QBC
+					original_tag = QUE
 				}
 			}
 			visible = {
@@ -2121,9 +2120,6 @@ characters = {
 						original_tag = CAN
 						has_global_flag = can_tfv_focus_tree
 					}
-					NOT = {
-						has_completed_focus = CAN_national_resources_mobilization_act
-					}
 				}
 				else_if = {
 					limit = {
@@ -2195,4 +2191,106 @@ characters = {
 		}
 	}
 	# Illusive Gentleman auto-generated
+
+# --- added from vanilla 1.20 ---
+CAN_first_nations_council = { 
+		name = CAN_first_nations_council
+		portraits = {
+			civilian = {
+				large = GFX_portrait_first_nations_canada_council
+				#small = GFX_portrait_AFA_mohamed_yayyo_small
+			}
+			
+		}
+		
+	}
+
+CAN_percival_john_montague={
+		name=CAN_percival_john_montague
+		portraits={
+			army={
+				large=GFX_portrait_CAN_percival_john_montague
+				small=GFX_portrait_CAN_percival_john_montague_small
+			}
+		}
+		corps_commander={
+			skill=3
+			attack_skill=1
+			defense_skill=1
+			planning_skill=3
+			logistics_skill=5
+			legacy_id=-1
+		}
+	}
+
+CAN_alasdair_murray={
+		name=CAN_alasdair_murray
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = CAN_alasdair_murray
+			allowed = {
+				original_tag = CAN
+			}
+			traits = {
+				navy_chief_commerce_raiding_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+CAN_james_stanley_scott={
+		name=CAN_james_stanley_scott
+		portraits={
+			army={
+				small="GFX_idea_generic_air_europe_2"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = CAN_james_stanley_scott
+			ledger = air
+			allowed = {
+				original_tag = CAN
+			}
+			traits = {
+				air_bomber_interception_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+CAN_lindsay_gordon = {
+		name=CAN_lindsay_gordon
+		portraits={
+			army={
+				small="GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = CAN_lindsay_gordon
+			ledger = air
+			allowed = {
+				original_tag = CAN
+			}
+			traits = {
+				air_air_combat_training_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
 }

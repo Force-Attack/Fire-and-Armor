@@ -727,7 +727,6 @@ characters={
 			}
 			available = {	
 				OR = {
-				 has_completed_focus = NZL_reconcile_political_opponents
 				 has_completed_focus = NZL_invite_radical_labour_exiles
 				}
 			}			
@@ -771,4 +770,185 @@ characters={
 		}
 	}
 	
+
+# --- added from vanilla 1.20 ---
+NZL_eric_prendergast={
+		name=NZL_eric_prendergast
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_europe_3"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = NZL_eric_prendergast
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}		
+	}
+
+NZL_a_j_stallworthy={
+		name=NZL_a_j_stallworthy
+		portraits={
+			army={
+				small="GFX_idea_NZL_a_j_stallworthy" #small="GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor={			
+			slot = air_chief
+			idea_token = NZL_a_j_stallworthy
+			allowed = {
+				original_tag = NZL
+			}
+			traits = {
+				air_chief_reform_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}		
+	}
+
+NZL_bob_semple={
+		name=NZL_bob_semple
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_3"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = NZL_bob_semple
+			allowed  = {
+				original_tag  = NZL
+			}
+			available = { 
+				has_completed_focus = NZL_ministry_of_public_works
+			}
+			traits  = {
+				NZL_minister_of_public_works
+			}
+		}		
+	}
+
+NZL_leslie_lefeaux={
+		name=NZL_leslie_lefeaux
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_2"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = NZL_leslie_lefeaux
+			allowed  = {
+				original_tag  = NZL
+			}
+			available = { 
+				
+			}
+			traits  = {
+				NZL_reserve_bank_governor
+			}
+		}		
+	}
+
+NZL_william_polson={
+		name=NZL_william_polson
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_3"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = NZL_william_polson
+			allowed  = {
+				original_tag  = NZL
+			}
+			available = { 
+				NOT = {
+					has_government = communism
+				}
+			}
+			traits  = {
+				agrarian_nationalist
+			}
+		}		
+	}
+
+NZL_alexander_galbraith={
+		name=NZL_alexander_galbraith
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_2"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = NZL_alexander_galbraith
+			allowed  = {
+				original_tag  = NZL
+			}
+			available = { 
+				has_government = communism
+			}
+			traits  = {
+				ICE_trade_unionist
+			}
+		}		
+	}
+
+NZL_bernard_ashwin={
+		name=NZL_bernard_ashwin
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_1"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = NZL_bernard_ashwin
+			allowed  = {
+				original_tag  = NZL
+			}
+			available = { 
+				
+			}
+			traits  = {
+				NZL_treasury_secretary
+			}
+		}		
+	}
+
+NZL_vic_wilcox={
+		name=NZL_vic_wilcox
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_3"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = NZL_vic_wilcox
+			allowed  = {
+				original_tag  = NZL
+			}
+			available = { 
+				has_government = communism
+			}
+			traits  = {
+				soviet_economist
+			}
+		}		
+	}
 }

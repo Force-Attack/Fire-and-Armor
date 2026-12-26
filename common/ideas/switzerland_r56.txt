@@ -16,7 +16,6 @@ ideas = {
 			
 			available = {
 				tag = SWI
-				NOT = { has_completed_focus = SWI_new_mil }
 			}
 			
 			visible = {
@@ -122,7 +121,6 @@ ideas = {
 			
 			allowed = {
 				original_tag = SWI
-				NOT = { has_completed_focus = SWI_end_con }
 			}
 			
 			allowed_civil_war = {
@@ -138,7 +136,6 @@ ideas = {
 			
 			allowed = {
 				original_tag = SWI
-				NOT = { has_completed_focus = SWI_end_con }
 			}
 			
 			allowed_civil_war = {
@@ -154,7 +151,6 @@ ideas = {
 			
 			allowed = {
 				original_tag = SWI
-				NOT = { has_completed_focus = SWI_end_con }
 			}
 			
 			allowed_civil_war = {
@@ -170,7 +166,6 @@ ideas = {
 			
 			allowed = {
 				original_tag = SWI
-				NOT = { has_completed_focus = SWI_end_con }
 			}
 			
 			allowed_civil_war = {
@@ -410,7 +405,6 @@ ideas = {
 			
 			modifier = {
 				mobilization_speed = 0.25
-				conscription_factor = 0.15
 				political_power_cost = 0.10
 				conscription_factor = 0.1
 			}
@@ -1322,23 +1316,7 @@ ideas = {
 					instant = yes
 					build_cost_ic = -0.05
 				}
-				hfighter_bomber_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				fighter_bomber_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				strat_maritime_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
 				large_plane_maritime_patrol_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				med_maritime_equipment = {
 					instant = yes
 					build_cost_ic = -0.05
 				}

@@ -447,15 +447,11 @@ focus = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_tech_bonus = {
+			add_doctrine_cost_reduction = {
 				name = land_doc_bonus
-				bonus = 1
+				cost_reduction = 0.5
 				uses = 1
-				technology = etax_army_focus
-				technology = etax_army_firepower
-				technology = etax_army_defense
-				technology = etax_army_firepower_2
-				technology = etax_army_defense_2
+				category = land_doctrine
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -602,7 +598,7 @@ focus = {
 				bonus = 1
 				ahead_reduction = 1
 				uses = 1
-				category = cl_tech
+				category = ca_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2233,7 +2229,7 @@ focus = {
 			add_command_power = 25
 			add_field_marshal_role = {
 				character = HON_samuel_zemurray
-				traits = { meticulous organizer logistics_wizard politically_connected }
+				traits = { organizer logistics_wizard politically_connected }
 				skill = 4
 				attack_skill = 2
 				defense_skill = 2
@@ -4004,11 +4000,6 @@ focus = {
 		mutually_exclusive = { focus =  HON_status_quo}
 		mutually_exclusive = { focus =  HON_suggest_fascism}
 		available = {
-			NOT = {
-				SPR = {
-					has_completed_focus = SPR_king_juan_iii
-				}
-			}
 		}
 		
 		x = 27

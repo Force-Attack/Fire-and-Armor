@@ -44,9 +44,9 @@ set_technology = {
 	tech_field_hospital = 1
 	gw_artillery = 1
 	interwar_antiair = 1
-	trench_warfare = 1
 	aluminum_production_1 = 1
 	basic_train = 1
+	fuel_silos = 1
 }
 
 if = {
@@ -98,7 +98,6 @@ set_politics = {
 }
 
 set_variable = { SWI_manpower_pool = 250000 }
-country_event = { id = BBA_switzerland.1 days = 15 random_days = 20 }	#starting event for the guilding principles, bop setup - was 35 day focus, turned into random one
 
 #removed some vanilla ones since they were convenient to turn into similar r56 entries
 recruit_character = SWI_federal_council			#adjusted and added BBA instance

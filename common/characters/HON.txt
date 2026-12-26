@@ -589,4 +589,49 @@ characters={
 			}
 		}
 	}
+
+# --- added from vanilla 1.20 ---
+HON_lorenzo_ferrera={
+		name="Lorenzo Ferrera"
+		portraits={
+			civilian={
+				large=GFX_portrait_Lorenzo_Ferrera
+			}
+		}
+		country_leader={
+			ideology=marxism
+			traits={ armaments_organizer quartermaster_general }
+			expire="1947.1.1.12"
+			id=-1
+		}
+	}
+
+HON_pedro_figueroa={
+		name="Pedro Figueroa"
+		portraits={
+			civilian={
+				large=GFX_portrait_Pedro_Figueroa
+			}
+		}
+		country_leader={
+			ideology=fascism_ideology
+			traits={ financial_expert }
+			expire="1953.1.1.12"
+			id=-1
+		}
+	}
+
+HON_lisandro_machado={
+		name="Lisandro Machado"
+		portraits={
+			civilian={
+				large=GFX_portrait_Lisandro_Machado
+			}
+		}
+		country_leader={
+			ideology=despotism
+			expire="1943.1.1.12"
+			id=-1
+		}
+	}
 }

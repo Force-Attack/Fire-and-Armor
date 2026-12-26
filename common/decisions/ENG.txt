@@ -346,7 +346,7 @@ ENG_weapons_purchases_category = {
 			factor = 1
 			modifier = {
 				has_equipment = {
-					tac_bomber_equipment < 1
+					medium_plane_airframe < 1
 				}
 				factor = 5
 			}
@@ -3972,7 +3972,7 @@ ENG_appeal_to_imperial_loyalists = {
 					}
 				}
 				hidden_effect = {
-					load_focus_tree = { tree = r56_canadian_focus keep_completed = yes }
+					load_focus_tree = { tree = canadian_focus keep_completed = yes }
 					CAN_enforce_loyalty = yes
 				}	
 				hidden_effect = { country_event = { id = mtg_britain.112 days = 1 } }
@@ -7378,6 +7378,45 @@ ENG_concessions_to_the_trade_unions = {
 	#		add_political_power = 10
 	#	}
 	#}
+
+# --- added from vanilla 1.20 ---
+ENG_expected_decolonization = { # timer for the player to see how much longer they have to decolonize before they get a civil war
+
+		icon = eng_abdication_crisis
+		
+		available = {
+			has_completed_focus = ENG_decolonization
+		}
+
+		days_mission_timeout = 730
+
+		fire_only_once = yes
+
+		activation = {
+			tag = ENG
+			has_completed_focus = ENG_concessions_to_the_trade_unions
+			NOT = { has_completed_focus = ENG_decolonization }
+			has_government = communism
+			has_country_flag = ENG_switched_to_communism_civil_war_flag
+		}
+
+		visible = {
+			tag = ENG
+			NOT = { has_completed_focus = ENG_decolonization }
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = no
+
+		complete_effect = {
+			custom_effect_tooltip = ENG_expected_decolonization_tt
+		}
+
+		timeout_effect = {
+			country_event = { id = mtg_britain.55 }
+		}
+	}
 }
 
 

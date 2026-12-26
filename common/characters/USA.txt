@@ -2503,4 +2503,32 @@ characters={
 		}
 	}
 
+
+# --- added from vanilla 1.20 ---
+USA_native_american_council = {
+		name = USA_native_american_council
+		portraits = {
+			civilian = {
+				large = GFX_portrait_native_american_usa_council
+				#small = GFX_portrait_AFA_mohamed_yayyo_small
+			}
+
+		}
+
+	}
+
+USA_carnot_wheeler={
+		name=USA_carnot_wheeler
+		portraits={
+			civilian={
+				large=GFX_portrait_USA_carnot_wheeler
+			}
+		}
+		country_leader={
+			ideology=oligarchism
+			traits={ financial_expert }
+			expire="1953.1.1.12"
+			id=-1
+		}
+	}
 }

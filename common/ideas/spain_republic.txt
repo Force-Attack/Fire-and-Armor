@@ -1804,7 +1804,53 @@ ideas = {
 				defense_bonus_against = 0.05
 			}
 		}
-	}
+	
+# --- added from vanilla 1.20 ---
+SPR_the_threats_abound_4 = {
+
+			name = SPR_the_threats_abound
+
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				original_tag = SPR
+				NOT = { has_government = fascism }
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				army_core_defence_factor = 0.25
+				training_time_factor = -0.1
+				army_morale_factor = 0.1
+				conscription = 0.02
+				conscription_factor = 0.1
+				army_core_attack_factor = 0.15
+			}
+		}
+
+SPR_torchbearers_of_tomorrow_2 = {
+
+			picture = generic_research_bonus
+
+			allowed = {
+				original_tag = SPR
+				NOT = { has_government = fascism }
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+}
 
 	political_advisor = {
 

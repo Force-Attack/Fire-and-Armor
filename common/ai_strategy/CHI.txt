@@ -155,7 +155,7 @@ CHI_dont_waste_on_large_air_early = {
 
 	ai_strategy = {
 		type = equipment_variant_production_factor
-		id = tac_bomber_equipment
+		id = medium_plane_airframe
 		value = -100
 	}
 

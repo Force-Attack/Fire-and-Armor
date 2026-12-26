@@ -172,47 +172,7 @@ Commonwealth_add_to_Commonwealth_alliance = {
 	}
 }
 
-Commonwealth_airforce_member_to_originator = { # Effect for upgrading the Airforce Member Dynamic Modifier to the Originator one (only after thye production ideas are added) 
-	if = {
-		limit = {
-			has_dynamic_modifier = { modifier = Commonwealth_airforces_member_dmod }
-		}
-		custom_effect_tooltip = Commonwealth_becomes_airforce_leader_tooltip
-		hidden_effect = {
-			remove_dynamic_modifier = { modifier = Commonwealth_airforces_member_dmod }
-			add_dynamic_modifier = { modifier = Commonwealth_airforces_originator_dmod }
-			swap_ideas = {
-				remove_idea = Commonwealth_hidden_airforces_member_dmod
-				add_idea = Commonwealth_hidden_airforces_originator_dmod
-			}
-			swap_ideas = {
-				remove_idea = Commonwealth_hidden_airforces_naval_member_dmod
-				add_idea = Commonwealth_hidden_airforces_naval_originator_dmod
-			}	
-		}
-	}
-}
 
-Commonwealth_airforce_originator_to_member = { # Effect for downgrading the Airforce Originator Dynamic Modifier to the Member one (only after thye production ideas are added)
-		if = {
-			limit = {
-				has_dynamic_modifier = { modifier = Commonwealth_airforces_originator_dmod }
-			}
-			custom_effect_tooltip = Commonwealth_becomes_airforce_member_tooltip
-			hidden_effect = {
-				remove_dynamic_modifier = { modifier = Commonwealth_airforces_originator_dmod }
-				add_dynamic_modifier = { modifier = Commonwealth_airforces_member_dmod }
-				swap_ideas = {
-					remove_idea = Commonwealth_hidden_airforces_originator_dmod
-					add_idea = Commonwealth_hidden_airforces_member_dmod
-				}
-				swap_ideas = {
-					remove_idea = Commonwealth_hidden_airforces_naval_originator_dmod
-					add_idea = Commonwealth_hidden_airforces_naval_member_dmod
-				}
-			}
-		}
-}
 
 Commonwealth_navy_member_to_originator = { # Effect for upgrading the Naval Member Dynamic Modifier to the Originator one  
 	if = {

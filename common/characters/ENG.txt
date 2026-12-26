@@ -3084,7 +3084,6 @@ characters={
 			visible = {
 				OR = { 
 					has_completed_focus = ENG_promote_new_officers
-					has_completed_focus = ENG_promote_new_officers2
 				}
 				has_government = communism
 			}
@@ -3117,7 +3116,6 @@ characters={
 			visible = {
 				OR = { 
 					has_completed_focus = ENG_promote_new_officers
-					has_completed_focus = ENG_promote_new_officers2
 				}
 				has_government = communism
 			}
@@ -3126,4 +3124,33 @@ characters={
 	}	
 
 
+
+# --- added from vanilla 1.20 ---
+ENG_robert_menzies={ #Through AST focus tree, Australian PM Menzies can become leader in ENG
+		name=AST_robert_menzies
+		portraits={
+			civilian={
+				large = GFX_portrait_AST_robert_menzies
+			}
+		}
+	}
+
+ENG_jack_churchill={
+		name = ENG_jack_churchill
+		portraits = {
+			army = {
+				large = GFX_portrait_RAJ_jack_churchill
+				small = GFX_portrait_ENG_jack_churchill_small
+			}
+		}
+		
+		corps_commander={
+			traits={ inspirational_bagpiper }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+		}
+	}
 }

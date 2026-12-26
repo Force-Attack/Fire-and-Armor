@@ -63,6 +63,7 @@ recruit_character = ETH_feodor_konovalov				#r56 character, added additional DLC
 #VANILLA CHARACTERS#
 recruit_character = ETH_haile_selassie_gugsa
 recruit_character = ETH_alemework_beyene
+if = { limit = { NOT = { has_dlc = "By Blood Alone" } } recruit_character = ETH_amare_makonnen }
 
 IF = {
 	limit = { has_dlc = "By Blood Alone" }
@@ -112,11 +113,6 @@ IF = {
 	recruit_character = ETH_carl_gustav_von_rosen
 	recruit_character = ETH_domenico_mondelli
 	recruit_character = ETH_wehib_pasha
-	else = {
-		recruit_character = ETH_kassa_haile_darge
-		recruit_character = ETH_mulugeta_yeggazu
-		recruit_character = ETH_afawarq_walda_samayat
-	}
 }
 set_country_flag = started_out_as_landlocked
 
@@ -142,12 +138,11 @@ set_technology = {
 	interwar_antitank = 1
 	#basic_heavy_tank = 1  # PLACEHOLDER
 	#basic_medium_tank = 1 # PLACEHOLDER
-	trench_warfare = 1
-	fleet_in_being = 1
 	fuel_silos = 1
 	fuel_refining = 1
 	tech_mountaineers = 1
 	basic_train = 1	
+	tech_trucks = 1
 }
 if = {
 	limit = {
@@ -185,7 +180,6 @@ if = {
 		basic_battery = 1
 		basic_cruiser_armor_scheme = 1
 		basic_heavy_battery = 1
-		basic_medium_battery = 1
 		basic_light_battery = 1
 		basic_heavy_armor_scheme = 1
 		early_ship_hull_submarine = 1
@@ -198,7 +192,6 @@ if = {
 		basic_ship_hull_heavy = 1
 		mtg_transport = 1
 		coastal_defense_ships = 1
-		improved_airplane_launcher = 1
 	}
 }
 if = {

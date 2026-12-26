@@ -1259,4 +1259,1144 @@ characters={
 	}
 	##########
 
+
+# --- added from vanilla 1.20 ---
+SIA_phraya_songsuradet = {
+		advisor={
+			slot = army_chief
+			idea_token = SIA_phraya_songsuradet
+			ledger = army
+			allowed = {
+				original_tag = SIA
+			}
+
+			visible = {
+			}
+
+			available = {
+			}
+			traits = {
+				SIA_leader_of_the_senior_officers
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1.000
+
+				modifier = {
+					OR = {
+						is_historical_focus_on = yes
+						has_game_rule = {
+							rule = SIA_ai_behavior
+							option = HISTORICAL
+						}
+					}
+					factor = 0
+				}
+			}
+		}
+		portraits={
+			army={
+				small = GFX_portrait_SIA_phraya_songsuradet_small
+				large = GFX_portrait_SIA_phraya_songsuradet
+			}
+		}
+		corps_commander={
+			traits={ brilliant_strategist }
+			skill=3
+			attack_skill=3
+			defense_skill=3
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=0
+			visible = {
+				if = {
+					limit = {
+						has_civil_war = yes
+					}
+
+					has_completed_focus = SIA_support_songsuradets_military_clique
+				}
+			}
+		}
+	}
+
+SIA_ananda_mahidol = {
+		name=SIA_ananda_mahidol
+		portraits={
+			civilian={
+				small = GFX_portrait_SIA_ananda_mahidol_small
+				large = GFX_portrait_SIA_ananda_mahidol
+			}
+		}
+	}
+
+SIA_prajadhipok = {
+		#advisor={
+		#	slot = political_advisor
+		#	idea_token = SIA_prajadhipok
+#
+		#		allowed = {
+		#			original_tag = SIA
+		#		}
+		#		traits = {
+		#			SIA_ailing
+		#		}
+		#		cost = 150
+		#		ai_will_do = {
+		#			factor = 1.000
+		#		}
+#
+		#}
+		name=SIA_prajadhipok
+		portraits={
+			civilian={
+				small = GFX_portrait_SIA_prajadhipok_small
+				large = GFX_portrait_SIA_prajadhipok
+			}
+		}
+	}
+
+SIA_rambai_barni = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_rambai_barni
+
+				allowed = {
+					original_tag = SIA
+				}
+				available = {
+					OR = {
+						has_completed_focus = SIA_the_provincial_council_of_state
+					}
+				}
+				traits = {
+					SIA_queen_consort
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+
+		}
+
+		name=SIA_rambai_barni
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_rambhai_barni_small
+				large = GFX_portrait_SIA_rambhai_barni
+			}
+		}
+	}
+
+SIA_bowardej = {
+		name=SIA_bowardej
+		portraits={
+			civilian={
+				small = GFX_portrait_SIA_prince_boworadet_small
+				large = GFX_portrait_SIA_prince_boworadet
+			}
+		}
+
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_bowardej
+
+			allowed = {
+				original_tag = SIA
+
+			}
+
+			available = {
+				has_completed_focus = SIA_the_provincial_council_of_state
+			}
+			traits = {
+				royalist_bulldog
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+
+
+		corps_commander={
+			traits={ trait_reckless politically_connected harsh_leader }
+			skill=3
+			attack_skill=4
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=1
+			legacy_id=0
+			visible = { has_completed_focus = SIA_the_provincial_council_of_state }
+		}
+	}
+
+SIA_rangsit_prayurasakdi = { 
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_rangsit_prayurasakdi
+
+				allowed = {
+					original_tag = SIA
+				}
+				traits = {
+					SIA_prince_of_chai_nat
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+
+		name=SIA_rangsit_prayurasakdi
+		portraits={
+			army={
+				small=GFX_portrait_SIA_rangsit_prayurasakdi_small
+				large = GFX_portrait_SIA_rangsit_prayurasakdi
+			}
+		}
+
+		corps_commander={
+			traits={ }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=0
+			visible = {  }
+		}
+	}
+
+SIA_nangklao_chichalerm={
+		name="Nangklao Chichalerm"
+		portraits={
+			civilian={
+				large=GFX_portrait_Nangklao_Chichalerm
+			}
+		}
+		country_leader={
+			ideology=socialism
+			traits={ retired_officer financial_expert }
+			expire="1948.1.1.12"
+			id=-1
+		}
+	}
+
+SIA_chao_phonphayuhasena={
+		name="Chao Phonphayuhasena"
+		portraits={
+			civilian={
+				large=GFX_portrait_Chao_Phonphayuhasena
+			}
+		}
+		country_leader={
+			ideology=anarchist_communism
+			traits={ retired_officer }
+			expire="1942.1.1.12"
+			id=-1
+		}
+	}
+
+SIA_nangklao_suriyawongse={
+		name="Nangklao Suriyawongse"
+		portraits={
+			civilian={
+				large=GFX_portrait_Nangklao_Suriyawongse
+			}
+		}
+		country_leader={
+			ideology=gen_nazism
+			expire="1953.1.1.12"
+			id=-1
+		}
+	}
+
+
+
+SIA_josiah_crosby = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_josiah_crosby
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				available = {
+					NOT = { has_war_with = ENG }
+				}
+
+				traits = {
+					SIA_ambassador_to_the_uk
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+
+			on_add = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_increase_civilian_approval = yes
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_decrease_civilian_approval = yes
+				}
+			}
+		}
+		name=SIA_josiah_crosby
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_josiah_crosby_small
+			}
+		}
+	}
+
+SIA_puey_ungpakorn = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_puey_ungpakorn
+
+			allowed = {
+				original_tag = SIA
+			}
+
+			traits = {
+				captain_of_industry
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1.000
+			}
+
+			on_add = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_increase_civilian_approval = yes
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_decrease_civilian_approval = yes
+				}
+			}
+		}
+		name=SIA_puey_ungpakorn
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_puey_ungpakorn_small
+			}
+		}
+	}
+
+SIA_prayoon_pamornmontri = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_prayoon_pamornmontri
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				traits = {
+					war_industrialist
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_prayoon_pamornmontri
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_prayoon_pamornmontri_small
+			}
+		}
+	}
+
+SIA_phra_sitthi_ruang_dejpol = {
+		advisor={
+			ledger = army
+			slot = high_command
+			idea_token = SIA_phra_sitthi_ruang_dejpol
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				traits = {
+					army_regrouping_2
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+
+			on_add = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_increase_military_approval = yes
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_decrease_military_approval = yes
+				}
+			}
+		}
+		name=SIA_phra_sitthi_ruang_dejpol
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_phra_sitthi_ruang_dejpol_small
+			}
+		}
+	}
+
+
+SIA_sanguan_tularaksa = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_sanguan_tularaksa
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				available = {
+					has_completed_focus = SIA_a_fledgling_tobacco_industry
+				}
+
+				traits = {
+					SIA_chairman_of_the_tobacco_monopoly_bureau
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_sanguan_tularaksa
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_sanguan_tularaksa_small
+			}
+		}
+	}
+
+SIA_chao_phraya_sri_dharmathibhet = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_chao_phraya_sri_dharmathibhet
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				available = {
+					has_completed_focus = SIA_meet_with_king_prajadhipok
+				}
+
+				traits = {
+					SIA_privy_council_president
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_chao_phraya_sri_dharmathibhet
+		portraits={
+			civilian={
+				small="GFX_portrait_SIA_chao_phraya_sri dharmathibhet_small"
+			}
+		}
+	}
+
+SIA_vanich_pananont = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_vanich_pananont
+
+				allowed = {
+					original_tag = SIA
+				}
+				available = {
+					has_completed_focus = SIA_fuel_oil_act
+				}
+				traits = {
+					SIA_head_of_the_fuel_oil_department
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_vanich_pananont
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_vanich_pananont_small
+			}
+		}
+	}
+
+SIA_manopakorn_nitithada = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_manopakorn_nitithada
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				traits = {
+					SIA_restored_politician
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_manopakorn_nitithada
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_manopakorn_nitithada_small
+			}
+		}
+	}
+
+SIA_damrong_rajanubhab = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_damrong_rajanubhab
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				traits = {
+					SIA_royalist_reformer
+				}
+
+				available = {
+					has_completed_focus = SIA_the_provincial_council_of_state
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_damrong_rajanubhab
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_damrong_rajanubhab_small
+			}
+		}
+	}
+
+SIA_paribatra_sukhumbandhu = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_paribatra_sukhumbandhu
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				available = {
+					has_completed_focus = SIA_the_provincial_council_of_state
+				}
+				traits = {
+					SIA_prince_of_nakhon_sawan
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_paribatra_sukhumbandhu
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_paribatra_sukhumbandhu_small
+			}
+		}
+	}
+
+SIA_wan_waithayakon = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_wan_waithayakon
+
+				allowed = {
+					original_tag = SIA
+				}
+				available = {
+					has_completed_focus = SIA_the_provincial_council_of_state
+				}
+				traits = {
+					SIA_renowned_ambassador
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+
+			on_add = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_increase_civilian_approval = yes
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_decrease_civilian_approval = yes
+				}
+			}
+		}
+		name=SIA_wan_waithayakon
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_wan_waithayakon_small
+			}
+		}
+	}
+
+SIA_vilas_osathanondh = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_vilas_osathanondh
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				traits = {
+					popular_figurehead3
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_vilas_osathanondh
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_vilas_osathanondh_small
+			}
+		}
+	}
+
+SIA_dhani_nivat = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_dhani_nivat
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				available = { has_completed_focus = SIA_the_provincial_council_of_state }
+
+				traits = {
+					SIA_noble_courtier
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_dhani_nivat
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_dhani_nivat_small
+			}
+		}
+	}
+
+SIA_chamkat_phalangkun = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_chamkat_phalangkun
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				available = {
+					OR ={
+						has_completed_focus = SIA_seri_thai
+					}
+				}
+				traits = {
+					SIA_resistance_fighter
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+
+			on_add = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_increase_civilian_approval = yes
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_decrease_civilian_approval = yes
+				}
+			}
+		}
+		name=SIA_chamkat_phalangkun
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_chamkat_phalangkun_small
+			}
+		}
+	}
+
+SIA_phra_bisal_sukhumvit = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_phra_bisal_sukhumvit
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				traits = {
+					SIA_chief_of_department_of_highways
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_phra_bisal_sukhumvit
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_phra_bisal_sukhumvit_small
+			}
+		}
+	}
+
+SIA_kukrit_pramoj = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_kukrit_pramoj
+
+				allowed = {
+					original_tag = SIA
+				}
+
+				traits = {
+					technocrat
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+
+			on_add = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_increase_civilian_approval = yes
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_decrease_civilian_approval = yes
+				}
+			}
+		}
+		name=SIA_kukrit_pramoj
+		portraits={
+			civilian={
+				small=GFX_portrait_SIA_kukrit_pramoj_small
+				large = GFX_Portrait_PLACEHOLDER_large
+			}
+		}
+	}
+
+SIA_aditya_dibabha = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_aditya_dibabha
+			ledger = army
+				allowed = {
+					original_tag = SIA
+				}
+				available = {
+					has_completed_focus = SIA_the_provincial_council_of_state	
+				}
+				traits = {
+					SIA_chairman_of_the_regency_council	
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+
+			on_add = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_increase_military_approval = yes
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_decrease_military_approval = yes
+				}
+			}
+		}
+		name=SIA_aditya_dibabha
+		portraits={
+			army={
+				small=GFX_portrait_SIA_prince_aditya_dibabha_small
+				large = GFX_portrait_SIA_prince_aditya_dibabha
+			}
+		}
+
+		corps_commander={
+			traits={ politically_connected organizer }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			visible = { ROOT = { has_completed_focus = SIA_the_provincial_council_of_state } }
+		}
+	
+	}
+
+SIA_luang_haansongkhram = {
+		advisor={
+			slot = high_command
+			idea_token = SIA_luang_haansongkhram
+			ledger = army
+				allowed = {
+					original_tag = SIA
+				}
+				traits = {
+					army_infantry_2	
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		name=SIA_luang_haansongkhram
+		portraits={
+			army={
+				large=GFX_portrait_SIA_luang_haansongkhram
+				small=GFX_portrait_SIA_luang_haansongkhram_small
+			}
+		}
+
+		corps_commander={
+			traits={ skilled_staffer trickster }
+			skill=2
+			attack_skill=1
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=3
+			legacy_id=0
+			visible = {  }
+		}
+	}
+
+SIA_adul_aduldejajaras = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_adul_aduldejajaras
+			ledger = army
+				allowed = {
+					original_tag = SIA
+				}
+				traits = {
+					SIA_police_general	
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+
+				available = {
+					has_completed_focus = SIA_the_royal_police_counterweight
+				}
+
+			on_add = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_increase_civilian_approval = yes
+				}
+			}
+
+			on_remove = {
+				if = {
+					limit = { has_dlc = "Thunder at Our Gates" }
+					SIA_decrease_civilian_approval = yes
+				}
+			}
+		}
+		name=SIA_adul_aduldejajaras
+		portraits={
+			army={
+				small=GFX_portrait_SIA_adul_aduldejajaras_small
+				large = GFX_portrait_SIA_adul_aduldejajaras
+			}
+		}
+
+		corps_commander={
+			traits={ }
+			skill=2
+			attack_skill=1
+			defense_skill=4
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=0
+			visible = { has_completed_focus = SIA_the_royal_police_counterweight }
+		}
+	}
+
+
+SIA_prince_subhasvasti = {
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_prince_subhasvasti
+			ledger = army
+				allowed = {
+					original_tag = SIA
+				}
+				available = {
+					OR = {
+						has_completed_focus = SIA_the_provincial_council_of_state
+					}
+				}
+				traits = {
+					SIA_seri_thai_organizer
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+
+		name=SIA_prince_subhasvasti
+		portraits={
+			army={
+				large=GFX_portrait_SIA_prince_subhasvasti
+				small=GFX_portrait_SIA_prince_subhasvasti_small
+			}
+		}
+
+		corps_commander={
+			traits={ inflexible_strategist trait_cautious organizer }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=1
+			legacy_id=0
+			visible = {
+				OR = {
+					has_completed_focus = SIA_the_provincial_council_of_state
+				}
+			}
+		}
+	}
+
+SIA_phraya_chitnasongkhla={
+		advisor={
+			
+			
+			slot = army_chief
+			idea_token = SIA_phraya_chitnasongkhla
+			allowed = {
+					original_tag = SIA
+				}
+				traits = {
+					army_chief_offensive_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name="Phraya Chitnasongkhla"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_asia_4"
+			}
+		}
+	}
+
+
+SIA_phraya_wichcitcholathai={
+		advisor={
+			
+			
+			slot = navy_chief
+			idea_token = SIA_phraya_wichcitcholathai
+			allowed = {
+					original_tag = SIA
+				}
+				traits = {
+					navy_chief_decisive_battle_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name="Phraya Wichcitcholathai"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_asia_1"
+			}
+		}
+	}
+
+SIA_phraya_chalermarkiart={
+		advisor={
+			
+			
+			slot = air_chief
+			idea_token = SIA_phraya_chalermarkiart
+			allowed = {
+					original_tag = SIA
+				}
+				traits = {
+					air_chief_night_operations_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name="Phraya Chalermarkiart"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_3"
+			}
+		}
+	}
+
+SIA_kuang_abhayavongsa={
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_kuang_abhayavongsa
+			allowed  = {
+					original_tag  = SIA
+				}
+				traits  = {
+					silent_workhorse 
+				}
+		}
+			name=SIA_kuang_abhayavongsa
+		portraits={
+			army={
+				large=GFX_portrait_SIA_khuang_aphaiwong
+				small=GFX_portrait_SIA_khuang_aphaiwong_small
+			}
+		}
+	}
+
+
+SIA_phot_bhahalyodin={
+		advisor={
+			slot = political_advisor
+			idea_token = SIA_phot_bhahalyodin
+			allowed  = {
+					original_tag  = SIA
+				}
+				traits  = {
+					prince_of_terror 
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name="Phot Bhahalyodin"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_asia_2"
+			}
+		}
+	}
+
+
+SIA_luang_subhachalasai = {
+		name=SIA_luang_subhachalasai
+		portraits={
+			navy={
+				small=GFX_portrait_SIA_luang_subhachalasai_small
+				large=GFX_portrait_SIA_luang_subhachalasai
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = SIA_luang_subhachalasai
+			ledger = navy
+			allowed = { original_tag = SIA }
+			traits = { navy_submarine_1 }
+			cost = 100
+			ai_will_do = { factor = 1.000 }
+		}
+		navy_leader={
+			traits={ spotter }
+			skill=1
+			attack_skill=1
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+	}
+
+SIA_tiang_sirikhan = {
+		name=SIA_tiang_sirikhan
+		portraits={
+			army={
+				small=GFX_portrait_SIA_tiang_sirikhan_small
+				large=GFX_portrait_SIA_tiang_sirikhan
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = SIA_tiang_sirikhan
+			ledger = army
+			allowed = { original_tag = SIA }
+			available = { has_completed_focus = SIA_seri_thai }
+			traits = { army_commando_1 }
+			cost = 100
+			ai_will_do = { factor = 1.000 }
+		}
+		corps_commander={
+			traits={ trickster commando }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=2
+			legacy_id=-1
+			visible = { has_completed_focus = SIA_seri_thai }
+		}
+	}
 }

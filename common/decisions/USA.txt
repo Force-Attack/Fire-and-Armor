@@ -709,16 +709,12 @@ war_measures = {
 				tooltip = USB_available_factories_tt
 				check_variable = { USB.USB_factories_available > 5 }
 			}
-			any_neighbor_country = {
-				tag = USB
+			USB = {
+				is_neighbor_of = ROOT
 			}
 		}
 		visible = {
 			country_exists = USB
-			OR = {
-				original_tag = CSA
-				original_tag = USA
-			}
 			not = { has_war_with = USB }
 			USB = { is_in_faction = no }
 		}
@@ -728,7 +724,7 @@ war_measures = {
 			factor = 1
 			modifier = {
 				has_equipment = {
-					fighter_equipment < 1
+					small_plane_airframe < 1
 				}
 				factor = 5
 			}
@@ -744,12 +740,45 @@ war_measures = {
 			add_to_variable = { USB.USB_factories_available = -6 }
 			USB = {
 				add_offsite_building = { type = industrial_complex level = 5 }
+				if = {
+					limit = {
+						has_dlc = "By Blood Alone"
+						NOT = { has_country_flag = USB_fighter_template_active }
+					}
+					create_equipment_variant = {
+						name = "P-44 Bald Eagle" #
+						type = small_plane_airframe_1
+						allow_without_tech = yes
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = bomb_locks
+							engine_type_slot = engine_2_1x
+						}
+					}
+					set_country_flag = USB_fighter_template_active
+				}
 			}
 		}
 		remove_effect = {
-			add_equipment_to_stockpile = {
-				type = fighter_equipment
-				amount = 50
+			if = {
+				limit = {
+					NOT = {
+						has_dlc = "By Blood Alone"
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = fighter_equipment_1
+					amount = 50
+					producer = USB
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_1
+					amount = 50
+					producer = "USB"
+					variant_name = "P-44 Bald Eagle"
+				}
 			}
 			USB = {
 				add_offsite_building = { type = industrial_complex level = -5 }
@@ -770,16 +799,12 @@ war_measures = {
 				tooltip = USB_available_factories_tt
 				check_variable = { USB.USB_factories_available > 5 }
 			}
-			any_neighbor_country = {
-				tag = USB
+			USB = {
+				is_neighbor_of = ROOT
 			}
 		}
 		visible = {
 			country_exists = USB
-			OR = {
-				original_tag = CSA
-				original_tag = USA
-			}
 			not = { has_war_with = USB }
 			USB = { is_in_faction = no }
 		}
@@ -789,7 +814,7 @@ war_measures = {
 			factor = 1
 			modifier = {
 				has_equipment = {
-					tac_bomber_equipment < 1
+					medium_plane_airframe < 1
 				}
 				factor = 5
 			}
@@ -805,12 +830,44 @@ war_measures = {
 			add_to_variable = { USB.USB_factories_available = -6 }
 			USB = {
 				add_offsite_building = { type = industrial_complex level = 5 }
+				if = {
+					limit = {
+						has_dlc = "By Blood Alone"
+						NOT = { has_country_flag = USB_bomber_template_active }
+					}
+					create_equipment_variant = {
+						name = "B-13 Raven" #
+						type = medium_plane_airframe_1
+						allow_without_tech = yes
+						modules = {
+							fixed_main_weapon_slot = medium_bomb_bay
+							fixed_auxiliary_weapon_slot_1 = bomb_locks
+							engine_type_slot = engine_2_2x
+							special_type_slot_1 = lmg_defense_turret
+						}
+					}
+					set_country_flag = USB_bomber_template_active
+				}
 			}
 		}
 		remove_effect = {
-			add_equipment_to_stockpile = {
-				type = tac_bomber_equipment
-				amount = 25
+			if = {
+				limit = {
+					NOT = { has_dlc = "By Blood Alone" }
+				}
+				add_equipment_to_stockpile = {
+					type = tac_bomber_equipment_1
+					amount = 25
+					producer = USB
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = medium_plane_airframe_1
+					amount = 25
+					producer = "USB"
+					variant_name = "B-13 Raven"
+				}
 			}
 			USB = {
 				add_offsite_building = { type = industrial_complex level = -5 }
@@ -1859,7 +1916,8 @@ USA_cult_of_washington = {
 			}
 		}
 	}
-	USA_modify_the_pledge = {
+	USA_modify_the_pledge_washington = {
+		name = USA_modify_the_pledge
 		icon = generic_brainwash
 		available = {
 			 
