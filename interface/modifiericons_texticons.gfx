@@ -525,26 +525,8 @@ spriteTypes = {
 		noOfFrames = 2		
 	}	
 	
-	spriteType = {
-		name = "GFX_unit_anti_tank_icon_small"
-		texturefile = "gfx/texticons/support_AT_small.dds"
-		legacy_lazy_load = no
-		noOfFrames = 2		
-	}	
 	
-	spriteType = {
-		name = "GFX_unit_rocket_artillery_icon_small"
-		texturefile = "gfx/texticons/support_rocket_art_small.dds"
-		legacy_lazy_load = no
-		noOfFrames = 2		
-	}	
 	
-	spriteType = {
-		name = "GFX_unit_artillery_icon_small"
-		texturefile = "gfx/texticons/support_art_small.dds"
-		legacy_lazy_load = no
-		noOfFrames = 2		
-	}	
 	
 	spriteType = {
 		name = "GFX_unit_infantry_icon_small"
@@ -560,12 +542,6 @@ spriteTypes = {
 		noOfFrames = 2		
 	}		
 	
-	spriteType = {
-		name = "GFX_unit_anti_air_icon_small"
-		texturefile = "gfx/texticons/support_AA_small.dds"
-		legacy_lazy_load = no
-		noOfFrames = 2		
-	}	
 
 	spriteType = {
 		name = "GFX_unit_mechanized_icon_small"
@@ -1025,8 +1001,6 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 
-
-
 	spriteType = {
 		name = "GFX_production_cost"
 		texturefile = "gfx/texticons/production_cost.dds"
@@ -1233,8 +1207,6 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 
-
-
 	#### faction texticons
 
 	spriteType = {
@@ -1309,11 +1281,6 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 
-	spriteType = {
-		name = "GFX_supply_texticon"
-		texturefile = "gfx/texticons/supply_texticon.dds"
-		legacy_lazy_load = no
-	}
 
 	SpriteType = {
 		name = "GFX_anti_tank_texticon"
@@ -1554,8 +1521,6 @@ spriteTypes = {
 		texturefile = "gfx/texticons/naval_supply_hub_texticon.dds"
 		legacy_lazy_load = no
 	}
-
-
 
 	spriteType = {
 		name = "GFX_train_texticon"

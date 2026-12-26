@@ -329,20 +329,14 @@ technologies = {
 				factor = 2
 				NOT = { tag = GER }
 			}
-			
+
 			modifier = {
 				factor = 2
-				tag = USA
-			}
-			
-			modifier = {
-				factor = 2
-				tag = ENG
-			}
-			
-			modifier = {
-				factor = 2
-				tag = JAP
+				OR = {
+					tag = USA
+					tag = ENG
+					tag = JAP
+				}
 			}
 
 			modifier = {
@@ -554,9 +548,13 @@ technologies = {
 
 			modifier = {
 				factor = 2
-				tag = GER
+				NOT = {
+					tag = USA
+					tag = ENG
+					tag = JAP
+				}
 			}
-			
+
 			modifier = {
 				factor = 0.25
 				tag = USA
@@ -2075,6 +2073,7 @@ aluminum_production_4 = {
 	excavation1 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2105,6 +2104,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2117,6 +2117,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}
@@ -2162,6 +2163,7 @@ aluminum_production_4 = {
 	excavation2 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2194,6 +2196,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2206,6 +2209,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}
@@ -2262,6 +2266,7 @@ aluminum_production_4 = {
 	excavation3 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2293,6 +2298,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2305,6 +2311,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}
@@ -2357,6 +2364,7 @@ aluminum_production_4 = {
 	excavation4 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2388,6 +2396,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2400,6 +2409,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}
@@ -2443,6 +2453,7 @@ aluminum_production_4 = {
 	excavation5 = {
 		
 		local_resources_factor = 0.10
+		local_resources_coal_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -2474,6 +2485,7 @@ aluminum_production_4 = {
 					tungsten > 0
 					steel > 0
 					chromium > 0
+					coal > 0
 				}
 			}
 			
@@ -2486,6 +2498,7 @@ aluminum_production_4 = {
 					tungsten > 8
 					steel > 8
 					chromium > 8
+					coal > 8
 				}
 			}
 		}

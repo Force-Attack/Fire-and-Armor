@@ -74,7 +74,7 @@ JAP_maizuru_naval_arsenal_organization = {
 			limit = {
 				FROM = { original_tag = ETH }
 			}
-			FROM = { has_completed_focus = ETH_invite_foreign_industrialists }
+			FROM = { always = no }
 		}
 	}
 	
@@ -140,7 +140,7 @@ JAP_mitsubishi_organization = {
 			limit = {
 				FROM = { original_tag = ETH }
 			}
-			FROM = { has_completed_focus = ETH_invite_foreign_industrialists }
+			FROM = { always = no }
 		}
 	}
 	
@@ -248,7 +248,7 @@ JAP_nissan_organization = {
 			limit = {
 				FROM = { original_tag = ETH }
 			}
-			FROM = { has_completed_focus = ETH_invite_foreign_industrialists }
+			FROM = { always = no }
 		}
 	}
 	
@@ -273,4 +273,852 @@ JAP_nissan_organization = {
 			}
 		}
 	}
+}
+
+# --- added from vanilla 1.20 ---
+JAP_sagami_army_arsenal_organization = {
+	include = generic_medium_tank_organization
+	icon = GFX_idea_JAP_sagami_arsenal
+	allowed = {	
+		original_tag = JAP
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	add_trait = {
+		token = JAP_mio_trait_military_arsenal_trait
+		name = JAP_mio_trait_military_arsenal_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+
+		relative_position_id = generic_mio_trait_armor_steel_working
+
+		position = { x = -5 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			FROM = {
+				JAP_army_faction_is_not_subdued = yes
+			}
+		}
+
+		on_complete = {
+			
+		}
+
+		organization_modifier = {
+		    
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+}
+
+JAP_mitsubishi_heavy_industries_organization = {
+	include = generic_infantry_tank_organization
+	icon = GFX_idea_JAP_mitsubishi_tanks
+	allowed = {	
+		OR ={
+			AND = {
+					original_tag = JAP
+					has_dlc = "Arms Against Tyranny"
+			}
+			PHI_SEA = yes
+		}
+	}
+
+	available = {
+		IF = {
+			limit = {
+				FROM = { NOT = { original_tag = JAP } }
+			}
+			FROM = { NOT = { has_war_with = JAP } }
+		}
+		
+		IF = {
+			limit = {
+				FROM = {
+					original_tag = PHI
+				}
+			}
+			FROM = {
+				has_completed_focus = PHI_align_with_japan
+				if = {
+					limit = {
+						has_completed_focus = PHI_declare_military_emergency
+					}
+					NOT = {
+						has_completed_focus = PHI_declare_military_emergency
+					}
+				}
+			}
+		}
+	}
+
+	add_trait = {
+		token = JAP_mio_trait_special_government_contracts_mitsubishi_trait
+		name = JAP_mio_trait_special_government_contracts_mitsubishi_trait
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		special_trait_background = yes
+
+		relative_position_id = generic_mio_trait_battle_tank_specifications
+
+		position = { x = 1 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			has_mio_size > 5
+			FROM = {
+				NOT = { has_country_flag = JAP_mio_trait_special_government_contracts_taken_flag }
+			}
+		}
+
+		on_complete = {
+			custom_effect_tooltip = generic_trait_will_not_be_available_in_other_organizations
+			FROM = {
+				set_country_flag = JAP_mio_trait_special_government_contracts_taken_flag 
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			FROM = {
+				remove_trait = {
+				    character = JAP_koyata_iwasaki
+				    slot = political_advisor
+				    trait = JAP_mitsubishi_president
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_trait = {
+				    character = JAP_koyata_iwasaki
+				    slot = political_advisor
+				    trait = JAP_mitsubishi_president_2
+				}
+			}
+		}
+
+		organization_modifier = {
+		    military_industrial_organization_research_bonus = 0.02
+		}
+
+		production_bonus = {
+			
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = JAP_mio_trait_zaibatsu_production_capabilities_trait
+		name = JAP_mio_trait_zaibatsu_production_capabilities_trait
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		special_trait_background = yes
+
+		relative_position_id = generic_mio_trait_battle_tank_specifications
+
+		position = { x = 2 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			FROM = {
+				JAP_zaibatsu_faction_is_at_least_influential = yes
+			}
+		}
+
+		on_complete = {
+			
+		}
+
+		production_bonus = {
+			production_cost_factor = -0.05
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_ethanol_fuel_adaptations
+		name = PHI_mio_trait_ethanol_fuel_adaptations
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		special_trait_background = yes
+
+		position = { x = 1 y = 3 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+		}
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			fuel_consumption = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_coconut_fuel_adaptations
+		name = PHI_mio_trait_coconut_fuel_adaptations
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		special_trait_background = yes
+
+		position = { x = 0 y = 1 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+			FROM = {
+				PHI_vicente_lava = {
+					is_hired_as_advisor = yes
+				}
+			}
+		}
+
+		relative_position_id = PHI_mio_trait_ethanol_fuel_adaptations
+		any_parent = { PHI_mio_trait_ethanol_fuel_adaptations }
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			fuel_consumption = -0.10
+			reliability = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_ad_hoc_armor_reinforcement
+		name = PHI_mio_trait_ad_hoc_armor_reinforcement
+		icon = GFX_generic_mio_department_icon_tank_general_armor
+		special_trait_background = yes
+
+		position = { x = 8 y = 2 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+		}
+
+		any_parent = { generic_mio_trait_thick_armor }
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			hardness = 0.05
+			armor_value = 0.03
+			maximum_speed = -0.03
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+}
+
+JAP_mitsubishi_kobe_shipyard_organization = {
+	include = generic_submarine_organization
+	icon = GFX_idea_JAP_kobe_shipyard
+
+	allowed = {	
+		OR = {
+			AND = {
+				original_tag = JAP 
+				has_dlc = "Arms Against Tyranny"
+			}
+			PHI_SEA = yes
+		}
+	}
+
+	available = {
+		IF = {
+			limit = {
+				FROM = { NOT = { original_tag = JAP } }
+			}
+			FROM = { NOT = { has_war_with = JAP } }
+		}
+		
+		IF = {
+			limit = {
+				FROM = {
+					original_tag = PHI
+				}
+			}
+			FROM = {
+				has_completed_focus = PHI_align_with_japan
+				if = {
+					limit = {
+						has_completed_focus = PHI_declare_military_emergency
+					}
+					NOT = {
+						has_completed_focus = PHI_declare_military_emergency
+					}
+				}
+			}
+		}
+	}
+
+	add_trait = {
+		token = JAP_mio_trait_special_government_contracts_mitsubishi_trait
+		name = JAP_mio_trait_special_government_contracts_mitsubishi_trait
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		special_trait_background = yes
+
+		relative_position_id = generic_mio_trait_decalin_fueled_torpedo
+
+		position = { x = 2 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			has_mio_size > 5
+			FROM = {
+				NOT = { has_country_flag = JAP_mio_trait_special_government_contracts_taken_flag }
+			}
+		}
+
+		on_complete = {
+			custom_effect_tooltip = mitsubishi_trait_will_not_be_available_in_other_organizations
+			FROM = {
+				set_country_flag = JAP_mio_trait_special_government_contracts_taken_flag 
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			FROM = {
+				remove_trait = {
+				    character = JAP_koyata_iwasaki
+				    slot = political_advisor
+				    trait = JAP_mitsubishi_president
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_trait = {
+				    character = JAP_koyata_iwasaki
+				    slot = political_advisor
+				    trait = JAP_mitsubishi_president_2
+				}
+			}
+		}
+
+		organization_modifier = {
+		    military_industrial_organization_research_bonus = 0.02
+		}
+
+		production_bonus = {
+			
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = JAP_mio_trait_zaibatsu_production_capabilities_trait
+		name = JAP_mio_trait_zaibatsu_production_capabilities_trait
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		special_trait_background = yes
+
+		relative_position_id = generic_mio_trait_decalin_fueled_torpedo
+
+		position = { x = 3 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			FROM = {
+				JAP_zaibatsu_faction_is_at_least_influential = yes
+			}
+		}
+
+		on_complete = {
+			
+		}
+
+		production_bonus = {
+			production_cost_factor = -0.05
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_ethanol_fuel_adaptations
+		name = PHI_mio_trait_ethanol_fuel_adaptations
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+		}
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			fuel_consumption = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_coconut_fuel_adaptations
+		name = PHI_mio_trait_coconut_fuel_adaptations
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		special_trait_background = yes
+
+		position = { x = 0 y = 1 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+			FROM = {
+				PHI_vicente_lava = {
+					is_hired_as_advisor = yes
+				}
+			}
+		}
+
+		relative_position_id = PHI_mio_trait_ethanol_fuel_adaptations
+		any_parent = { PHI_mio_trait_ethanol_fuel_adaptations }
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			fuel_consumption = -0.10
+			reliability = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+}
+
+JAP_kawanishi_aircraft_company_organization = {
+	include = generic_multi_role_aircraft_organization
+	icon = GFX_idea_JAP_kawanishi
+	allowed = {	
+		original_tag = JAP
+		has_dlc = "Arms Against Tyranny"
+	}
+
+}
+
+JAP_kokura_arsenal_organization = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_tokyo_arsenal
+	allowed = {	
+		OR = {
+			AND = {
+				original_tag = JAP
+				has_dlc = "Arms Against Tyranny"
+			}
+			PHI_SEA = yes
+		}
+
+	}
+
+	available = {
+		IF = {
+			limit = {
+				FROM = { NOT = { original_tag = JAP } }
+			}
+			FROM = { NOT = { has_war_with = JAP } }
+		}
+		
+		IF = {
+			limit = {
+				FROM = {
+					original_tag = PHI
+				}
+			}
+			FROM = {
+				has_completed_focus = PHI_align_with_japan
+				if = {
+					limit = {
+						has_completed_focus = PHI_declare_military_emergency
+					}
+					NOT = {
+						has_completed_focus = PHI_declare_military_emergency
+					}
+				}
+			}
+		}
+	}
+
+	add_trait = {
+		token = JAP_mio_trait_military_arsenal_trait
+		name = JAP_mio_trait_military_arsenal_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+
+		relative_position_id = generic_mio_trait_heavy_anti_armor_ammunition
+
+		position = { x = 1 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			FROM = {
+				JAP_army_faction_is_not_subdued = yes
+			}
+		}
+
+		on_complete = {
+			
+		}
+
+		organization_modifier = {
+		    
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = { 
+		token = PHI_mio_trait_rugged_construction
+		name = PHI_mio_trait_rugged_construction
+		icon = GFX_generic_mio_trait_icon_reliability
+		special_trait_background = yes
+
+		position = { x=0 y=0 }  
+
+		visible = {
+			FROM = {
+				original_tag = PHI
+			}
+		}
+
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	add_trait = { 
+		token = PHI_mio_trait_use_local_materials
+		name = PHI_mio_trait_use_local_materials
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x=0 y=1 }  
+
+		visible = {
+			FROM = {
+				original_tag = PHI
+			}
+		}
+
+		any_parent = { PHI_mio_trait_rugged_construction }
+
+		production_bonus = { 
+			production_cost_factor = -0.05 
+		}
+	}
+
+}
+
+JAP_tokyo_automobile_industries_organization = {
+	include = generic_armored_car_organization
+	icon = GFX_idea_JAP_isuzu_mot_1 # Can become GFX_idea_JAP_isuzu_mot_2
+	
+	allowed = {	
+		OR = {
+			original_tag = JAP
+			PHI_SEA = yes
+		}
+		has_dlc = "La Resistance"
+		has_dlc = "Arms Against Tyranny"
+	}
+	
+	available = {
+		IF = {
+			limit = {
+				FROM = { NOT = { original_tag = JAP } }
+			}
+			FROM = { NOT = { has_war_with = JAP } }
+		}
+		
+		IF = {
+			limit = {
+				FROM = {
+					original_tag = PHI
+				}
+			}
+			FROM = {
+				has_completed_focus = PHI_align_with_japan
+				if = {
+					limit = {
+						has_completed_focus = PHI_declare_military_emergency
+					}
+					NOT = {
+						has_completed_focus = PHI_declare_military_emergency
+					}
+				}
+			}
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_ethanol_fuel_adaptations
+		name = PHI_mio_trait_ethanol_fuel_adaptations
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		special_trait_background = yes
+
+		position = { x = 9 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+		}
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			fuel_consumption = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_coconut_fuel_adaptations
+		name = PHI_mio_trait_coconut_fuel_adaptations
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		special_trait_background = yes
+
+		position = { x = 0 y = 1 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+			FROM = {
+				PHI_vicente_lava = {
+					is_hired_as_advisor = yes
+				}
+			}
+		}
+
+		relative_position_id = PHI_mio_trait_ethanol_fuel_adaptations
+		any_parent = { PHI_mio_trait_ethanol_fuel_adaptations }
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			fuel_consumption = -0.10
+			reliability = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_ad_hoc_armor_reinforcement
+		name = PHI_mio_trait_ad_hoc_armor_reinforcement
+		icon = GFX_generic_mio_department_icon_tank_general_armor
+		special_trait_background = yes
+
+		position = { x = 0 y = 1 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+		}
+
+		relative_position_id = generic_mio_trait_command_upgrades
+		any_parent = { generic_mio_trait_command_upgrades }
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			hardness = 0.05
+			armor_value = 0.03
+			maximum_speed = -0.03
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = PHI_mio_trait_widened_tires
+		name = PHI_mio_trait_widened_tires
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		special_trait_background = yes
+
+		position = { x = 0 y = 1 }  
+		
+		visible = {
+			FROM = { original_tag = PHI }
+		}
+
+		available = {
+		}
+
+		relative_position_id = generic_mio_trait_reinforced_wheels
+		any_parent = { generic_mio_trait_reinforced_wheels }
+
+		on_complete = {
+		}
+
+		equipment_bonus = {
+			reliability = 0.07
+			maximum_speed = 0.03
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+}
+
+JAP_nagoya_arsenal_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_JAP_nagoya_arsenal
+	
+	allowed = {	
+		OR = {
+			original_tag = JAP 
+			original_tag = MAN
+		}
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	available = {
+		# When in a Foreign MIO, countries need to be at peace with original country
+		IF = {
+			limit = {
+				FROM = { NOT = { original_tag = JAP } }
+			}
+			FROM = { NOT = { has_war_with = JAP } }
+		}
+
+		IF = {
+			limit = {
+				FROM = { original_tag = MAN }
+			}
+			FROM = {
+				OR = {
+					is_subject_of = JAP
+					is_in_faction_with = JAP
+				}
+			}
+		}
+	}
+
+	add_trait = {
+		token = JAP_mio_trait_military_arsenal_trait
+		name = JAP_mio_trait_military_arsenal_trait
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+
+		relative_position_id = generic_mio_trait_anti_tank_rifle
+
+		position = { x = 1 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			FROM = {
+				JAP_army_faction_is_not_subdued = yes
+			}
+		}
+
+		on_complete = {
+			
+		}
+
+		organization_modifier = {
+		    
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
 }

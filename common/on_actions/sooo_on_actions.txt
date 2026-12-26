@@ -13,7 +13,7 @@ on_actions = {
 				country_event = sooo.start.event.1 
 
 				if={
-					LIMIT = {
+					limit = {
 						NOT = { is_ai = yes }
 					}
 					add_ideas = sooo_player_was_here 

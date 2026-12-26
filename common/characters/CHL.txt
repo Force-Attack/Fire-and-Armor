@@ -485,22 +485,6 @@ characters = {
 			ai_will_do = {
 				factor = 0
 
-				modifier = {
-					has_idea = CHL_revolution
-					NOT = {
-						OR = {
-							AND = {
-								is_puppet = yes
-								NOT = {
-									has_government = communism
-								}
-							}
-							communism > 0.7
-							communism < 0.15
-						}						
-					}
-					add = 20
-				}
 
 				modifier = {
 					factor = 0
@@ -5127,4 +5111,21 @@ characters = {
 				}
 			}
 		}
+
+# --- added from vanilla 1.20 ---
+
+CHL_domingo_blanco = {
+		name = CHL_domingo_blanco
+		portraits = {
+			civilian = {
+				large = GFX_portrait_Domingo_Blanco
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { captain_of_industry }
+			expire = "1947.1.1.12"
+			id = -1
+		}
+	}
 }

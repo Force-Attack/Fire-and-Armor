@@ -168,3 +168,6 @@
   markworld.1.a:0 "Accept"
   markworld.1.b:0 "Decline"
   markworld.3.a:0 "Understood"
+ autonomy_free_city:0 "Free City"
+ autonomy_mandate_city:0 "Mandate City"
+ autonomy_protectorate:0 "Protectorate"

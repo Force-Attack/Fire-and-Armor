@@ -3131,7 +3131,6 @@ focus_tree = {
 				free_building_slots = {
 					building = fuel_silo
 					size > 1
-					include_locked = yes
 				}
 			}
 		}
@@ -3216,7 +3215,6 @@ focus_tree = {
 				bonus = 0.5
 				ahead_reduction = 2
 				uses = 2
-				category = cl_tech
 				category = ca_tech
 			}
 		}
@@ -4999,8 +4997,6 @@ focus_tree = {
 			FRA = {
 				OR = {
 					has_completed_focus = FRA_humanite_unie
-					has_completed_focus = FRA_loyalty_to_the_cause
-					has_completed_focus = FRA_anti_fascist_coalition
 				}
 				has_government = ROOT
 				is_faction_leader = yes

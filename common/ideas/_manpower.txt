@@ -127,14 +127,6 @@ ideas = {
 				if = {
 					limit = {
 						original_tag = AST
-						has_dlc = "Together for Victory"
-						has_global_flag = ast_tfv_focus_tree
-					}
-					has_completed_focus = AST_citizen_military_forces
-				}
-				if = {
-					limit = {
-						original_tag = AST
 						NOT = { has_global_flag = ast_tfv_focus_tree }
 					}
 					OR = {
@@ -214,7 +206,6 @@ ideas = {
 					limit = {
 						original_tag = MON
 					}
-					NOT = { has_completed_focus = MON_changes_within }
 				}
 			}
 
@@ -295,15 +286,6 @@ ideas = {
 				}
 				has_war_support > 0.2
 				#Special rules AST in TFV
-				if = {
-					limit = {
-						original_tag = AST
-						has_dlc = "Together for Victory"
-						has_global_flag = ast_tfv_focus_tree
-					}
-					has_completed_focus = AST_citizen_military_forces
-					has_completed_focus = AST_fight_work_or_perish
-				}
 				if = {
 					limit = {
 						original_tag = HON
@@ -407,7 +389,6 @@ ideas = {
 					limit = {
 						original_tag = MON
 					}
-					NOT = { has_completed_focus = MON_changes_within }
 				}
 			}
 
@@ -473,15 +454,6 @@ ideas = {
 						has_completed_focus = HON_free_our_markets
 					}
 					NOT = { has_idea = r56_idea_capitalism_anarchist_society  }
-				}
-				if = {
-					limit = {
-						original_tag = AST
-						has_dlc = "Together for Victory"
-						has_global_flag = ast_tfv_focus_tree
-					}
-					has_completed_focus = AST_citizen_military_forces
-					has_completed_focus = AST_fight_work_or_perish
 				}
 				if = {
 					limit = {
@@ -585,7 +557,6 @@ ideas = {
 					limit = {
 						original_tag = MON
 					}
-					NOT = { has_completed_focus = MON_changes_within }
 				}
 			}
 
@@ -663,15 +634,6 @@ ideas = {
 				#	}
 				#}
 
-				if = {
-					limit = {
-						original_tag = AST
-						has_dlc = "Together for Victory"
-						has_global_flag = ast_tfv_focus_tree
-					}
-					has_completed_focus = AST_citizen_military_forces
-					has_completed_focus = AST_fight_work_or_perish
-				}
 				if = {
 					limit = {
 						original_tag = HON
@@ -784,7 +746,6 @@ ideas = {
 					limit = {
 						original_tag = MON
 					}
-					NOT = { has_completed_focus = MON_changes_within }
 				}
 			}
 
@@ -856,15 +817,6 @@ ideas = {
 				#		ratio > 1
 				#	}
 				#}
-				if = {
-					limit = {
-						original_tag = AST
-						has_dlc = "Together for Victory"
-						has_global_flag = ast_tfv_focus_tree
-					}
-					has_completed_focus = AST_citizen_military_forces
-					has_completed_focus = AST_fight_work_or_perish
-				}
 				if = {
 					limit = {
 						original_tag = HON
@@ -965,7 +917,6 @@ ideas = {
 					limit = {
 						original_tag = MON
 					}
-					NOT = { has_completed_focus = MON_changes_within }
 				}
 			}
 

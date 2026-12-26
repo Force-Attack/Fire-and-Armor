@@ -322,40 +322,6 @@ focus_tree = {
 				add_ideas = SWI_mountain_men
 			}
 		}
-		focus = {
-			id = SWI_go_global
-			icon = GFX_focus_generic_spread_fascism
-			cost = 7.00
-	
-			relative_position_id = SWI_air_inno
-			prerequisite = {
-				focus = SWI_air_inno
-				focus = SWI_faction_research
-				focus = SWI_army_advancements
-			}	
-			x = 0
-			y = 1
-			completion_reward = {
-				remove_ideas = SWI_swiss_neutral
-			}
-			search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		}
-		focus = {
-			id = SWI_end_the_status_quo_sigma
-			icon = GFX_focus_SWI_abandon_neutrality
-			cost = 7.00
-	
-			relative_position_id = SWI_royal_guards
-			prerequisite = {
-				focus = SWI_royal_guards
-			}	
-			x = 0
-			y = 1
-			completion_reward = {
-				remove_ideas = SWI_swiss_neutral
-			}
-			search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		}
 	focus = {
 		id = SWI_Invite_royals_from_europe
 		icon = GFX_focus_generic_monarchy_2
@@ -735,6 +701,23 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
+
+		focus = {
+			id = SWI_end_the_status_quo_sigma
+			icon = GFX_focus_SWI_abandon_neutrality
+			cost = 7.00
+	
+			relative_position_id = SWI_royal_guards
+			prerequisite = {
+				focus = SWI_royal_guards
+			}	
+			x = 0
+			y = 1
+			completion_reward = {
+				remove_ideas = SWI_swiss_neutral
+			}
+			search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		}
 	
 	focus = {
 		id = SWI_work_whith_the_workers
@@ -752,26 +735,6 @@ focus_tree = {
 			add_ideas = SWI_socialization
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
-	}
-	focus = {
-		id = SWI_end_netrality
-		icon = GFX_focus_SOV_stalins_cult_of_personality
-		cost = 7.00
-
-		relative_position_id = SWI_sov_weapons
-		prerequisite = {
-			focus = SWI_sov_weapons
-			focus = SWI_sov_tech
-			focus = SWI_swiss_universitys
-			focus = SWI_swiss_wepons
-		}	
-		x = -3
-		y = 1
-	
-		completion_reward = {
-			remove_ideas = SWI_swiss_neutral
-		}
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 	}
 	focus = {
 		id = SWI_communist_in_power
@@ -836,25 +799,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SWI_meat_shields
-		icon = GFX_focus_SOV_mobilization_plan
-		cost = 9
-
-		prerequisite = {
-			focus = SWI_increase_war_readyness
-		}
-		prerequisite = {
-			focus = SWI_keep_berne_stabile
-		}
-		x = -1
-		y = 1
-		relative_position_id = SWI_increase_war_readyness
-		completion_reward = {
-			add_ideas = SWI_meat_men
-		}
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-	}
-	focus = {
 		id = SWI_strenthen_the_central_goverment
 		icon = GFX_focus_NORDIC_com_capstone_research
 		cost = 7
@@ -917,6 +861,44 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 	}
+
+	focus = {
+		id = SWI_meat_shields
+		icon = GFX_focus_SOV_mobilization_plan
+		cost = 9
+
+		prerequisite = {
+			focus = SWI_increase_war_readyness
+		}
+		prerequisite = {
+			focus = SWI_keep_berne_stabile
+		}
+		x = -1
+		y = 1
+		relative_position_id = SWI_increase_war_readyness
+		completion_reward = {
+			add_ideas = SWI_meat_men
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	}
+	focus = {
+		id = SWI_unite_the_cantons
+		icon = GFX_goal_generic_national_unity
+		cost = 7
+
+		prerequisite = {
+			focus = SWI_follow_troksties_ideas
+		}	
+		x = 0
+		y = 1
+		relative_position_id = SWI_follow_troksties_ideas
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.1
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	}
+
 	focus = {
 		id = SWI_factories_as_wepons
 		icon = GFX_focus_SWE_let_fly_all_guns
@@ -942,6 +924,7 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 	}
+
 	focus = {
 		id = SWI_gun_go_boom
 		icon = GFX_focus_generic_railway_gun
@@ -963,23 +946,6 @@ focus_tree = {
 				uses = 2
 				category = artillery
 			}
-		}
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-	}
-	focus = {
-		id = SWI_unite_the_cantons
-		icon = GFX_goal_generic_national_unity
-		cost = 7
-
-		prerequisite = {
-			focus = SWI_follow_troksties_ideas
-		}	
-		x = 0
-		y = 1
-		relative_position_id = SWI_follow_troksties_ideas
-		completion_reward = {
-			add_political_power = 150
-			add_stability = 0.1
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 	}
@@ -1063,37 +1029,6 @@ focus_tree = {
 			add_ideas = SWI_business_incentives
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-	}
-	focus = {
-		id = SWI_end_the_status_quo
-		icon = GFX_goal_generic_neutrality_focus
-		cost = 7.00
-		
-		prerequisite = {
-			focus = SWI_extend_maginot
-			focus = SWI_french_tech
-			focus = SWI_keep_our_system
-			focus = SWI_forts_on_them
-		}
-		relative_position_id = SWI_extend_maginot
-		x = 1
-		y = 1
-		
-		completion_reward = {
-			remove_ideas = SWI_swiss_neutral
-			every_other_country = {
-				limit = {
-					NOT = { has_war_with = ROOT }
-					has_government = democratic
-				}
-				add_opinion_modifier = {
-					target = ROOT
-					modifier = SWI_containment
-				}
-			}
-			add_war_support = 0.15
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 	focus = {
 		id = SWI_foreign_trade
@@ -1264,10 +1199,6 @@ focus_tree = {
 			modifier = {
 				factor = 100
 				has_government = communism
-			}
-			modifier = {
-				factor = 50
-				has_completed_focus = SWI_go_left
 			}
 		}
 		mutually_exclusive = {
@@ -1836,6 +1767,38 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
+
+	focus = {
+		id = SWI_end_the_status_quo
+		icon = GFX_goal_generic_neutrality_focus
+		cost = 7.00
+		
+		prerequisite = {
+			focus = SWI_extend_maginot
+			focus = SWI_french_tech
+			focus = SWI_keep_our_system
+			focus = SWI_forts_on_them
+		}
+		relative_position_id = SWI_extend_maginot
+		x = 1
+		y = 1
+		
+		completion_reward = {
+			remove_ideas = SWI_swiss_neutral
+			every_other_country = {
+				limit = {
+					NOT = { has_war_with = ROOT }
+					has_government = democratic
+				}
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = SWI_containment
+				}
+			}
+			add_war_support = 0.15
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
 	
 	focus = {
 		id = SWI_expand_civilian_industries
@@ -2004,6 +1967,41 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
 	focus = {
+		id = SWI_modern_at_weapons
+		icon = GFX_focus_generic_army_tanks2
+		cost = 7.00
+		
+		prerequisite = {
+			focus = SWI_modern_mil_facs
+		}
+		
+		relative_position_id = SWI_modern_mil_facs
+		x = 1
+		y = 1
+
+		available = {
+	
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = POL_Wz_35_Anti_Tank_Rifle
+				bonus = 0.50
+				uses = 1
+				category = cat_anti_tank
+			}
+			add_tech_bonus = {
+				name = POL_Wz_35_Anti_Tank_Rifle
+				bonus = 1
+				uses = 1
+				technology = infantry_at
+				technology = infantry_at2
+			}					
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}	
+
+	focus = {
 		id = SWI_light_naval_guns
 		prerequisite = { focus = SWI_modern_mil_facs }
 		icon = GFX_goal_generic_admirality
@@ -2041,9 +2039,9 @@ focus_tree = {
 				name = artillery_bonus
 				bonus = 0.5
 				uses = 1
-				technology = basic_medium_battery
-                technology = improved_medium_battery
-				technology = advanced_medium_battery
+				technology = basic_heavy_battery
+                technology = improved_heavy_battery
+				technology = advanced_heavy_battery
 			}			
 			add_tech_bonus = {
 				name = artillery_bonus
@@ -2056,42 +2054,9 @@ focus_tree = {
 				name = artillery_bonus
 				bonus = 0.5
 				uses = 1
-                technology = basic_medium_shell
-				technology = improved_medium_shell
+                technology = basic_heavy_shell
+				technology = improved_heavy_shell
 			}												
-		}
-		search_filters = { FOCUS_FILTER_RESEARCH }
-	}	
-	focus = {
-		id = SWI_modern_at_weapons
-		icon = GFX_focus_generic_army_tanks2
-		cost = 7.00
-		
-		prerequisite = {
-			focus = SWI_modern_mil_facs
-		}
-		
-		relative_position_id = SWI_modern_mil_facs
-		x = 1
-		y = 1
-
-		available = {
-	
-		}
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = POL_Wz_35_Anti_Tank_Rifle
-				bonus = 0.50
-				uses = 1
-				category = cat_anti_tank
-			}
-			add_tech_bonus = {
-				name = POL_Wz_35_Anti_Tank_Rifle
-				bonus = 1
-				uses = 1
-				category = anti_tank_infantry_weapons
-			}					
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}	
@@ -2101,9 +2066,6 @@ focus_tree = {
 		cost = 7.00
 		ai_will_do = {
 			factor = 15
-		}
-		prerequisite = {
-			focus = SWI_shadow
 		}
 		prerequisite = {
 			focus = SWI_modern_mil_facs
@@ -2455,6 +2417,25 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
+
+		focus = {
+			id = SWI_go_global
+			icon = GFX_focus_generic_spread_fascism
+			cost = 7.00
+	
+			relative_position_id = SWI_air_inno
+			prerequisite = {
+				focus = SWI_air_inno
+				focus = SWI_faction_research
+				focus = SWI_army_advancements
+			}	
+			x = 0
+			y = 1
+			completion_reward = {
+				remove_ideas = SWI_swiss_neutral
+			}
+			search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		}
 	focus = {
 		id = SWI_sov_weapons
 		icon = GFX_goal_generic_army_artillery
@@ -2494,6 +2475,27 @@ focus_tree = {
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = SWI_end_netrality
+		icon = GFX_focus_SOV_stalins_cult_of_personality
+		cost = 7.00
+
+		relative_position_id = SWI_sov_weapons
+		prerequisite = {
+			focus = SWI_sov_weapons
+			focus = SWI_sov_tech
+			focus = SWI_swiss_universitys
+			focus = SWI_swiss_wepons
+		}	
+		x = -3
+		y = 1
+	
+		completion_reward = {
+			remove_ideas = SWI_swiss_neutral
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 	}
 	focus = {
 		id = SWI_swiss_wepons
@@ -4415,6 +4417,7 @@ focus = {
 	}
 	mutually_exclusive = {
 		focus = SWI_join_allies
+		focus = SWI_alied_milatary_training
 	}
 	relative_position_id = SWI_preparing_the_economy
 		
@@ -4808,7 +4811,13 @@ focus = {
 				name = guns
 				bonus = 1
 				uses = 2
-				category = standard_artillery_tech
+				technology = gw_artillery
+				technology = interwar_artillery
+				technology = artillery1
+				technology = artillery2
+				technology = artillery3
+				technology = artillery4
+				technology = artillery5
 			}
 		}
 

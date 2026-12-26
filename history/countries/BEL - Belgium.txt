@@ -59,7 +59,6 @@ set_technology = {
 	tech_engineers = 1
 	tech_trucks = 1
 	motorised_infantry = 1
-	trench_warfare = 1
 	fuel_silos = 1
 	fuel_refining = 1
 	basic_train = 1
@@ -68,6 +67,8 @@ set_technology = {
 	BEL_chasseurs_ardennais = 1 
 	tech_mountaineers = 1
 }
+
+set_grand_doctrine = grand_battleplan
 
 IF = {
 	limit = {
@@ -546,12 +547,6 @@ IF = {
 		support_weapons = 1
 
 		#doctrines
-		air_superiority = 1
-		grand_battle_plan = 1
-		trench_warfare = 1
-		fleet_in_being = 1
-		battlefleet_concentration = 1
-		convoy_sailing = 1
 
 		#electronics
 		electronic_mechanical_engineering = 1
@@ -570,6 +565,10 @@ IF = {
 		synth_oil_experiments = 1
 		fuel_refining2 = 1
 	}
+
+	set_grand_doctrine = grand_battleplan
+	set_grand_doctrine = new_fleet_in_being
+	set_grand_doctrine = new_strategic_destruction
 	complete_special_project = {
 		project = sp:sp_air_radar
 	}

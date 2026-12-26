@@ -51,7 +51,25 @@ political_actions = {
 				compliance > 70
 				resistance < 25
 			}
+			1079 = {
+				is_owned_by = ROOT
+				is_fully_controlled_by = ROOT
+				compliance > 70
+				resistance < 25
+			}
 			723 = {
+				is_owned_by = ROOT
+				is_fully_controlled_by = ROOT
+				compliance > 70
+				resistance < 25
+			}
+			1080 = {
+				is_owned_by = ROOT
+				is_fully_controlled_by = ROOT
+				compliance > 70
+				resistance < 25
+			}
+			1081 = {
 				is_owned_by = ROOT
 				is_fully_controlled_by = ROOT
 				compliance > 70
@@ -72,12 +90,1214 @@ political_actions = {
 			284 = {
 				add_core_of = ROOT
 			}			
+			1079 = {
+				add_core_of = ROOT
+			}
 			723 = {
+				add_core_of = ROOT
+			}
+			1080 = {
+				add_core_of = ROOT
+			}
+			1081 = {
 				add_core_of = ROOT
 			}
 		}
 		ai_will_do = {
 			factor = 5
 		}		
+	}
+}
+# --- added from vanilla 1.20 ---
+AST_special_forces_cat = {
+AST_specialize_on_jungle_combat = {
+		desc = AST_aid_australian_military_construction_desc
+		icon = GFX_generic_industry 
+
+		visible = {
+			has_completed_focus = AST_establish_training_camps
+			NOT = {
+				has_country_flag = AST_special_forces_active
+			}
+		}
+
+		available = {
+		}
+
+		fire_only_once = yes
+
+		cost = 30
+	
+		complete_effect = {
+			custom_effect_tooltip = {
+				localization_key = generic_enables_tech_tt
+				TECH_EFFECT = tech_effect|jungle_training_tech
+				TECH_NAME = jungle_training_tech
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = AST_you_can_switch_sf
+
+			hidden_effect = { 
+				set_technology = {
+					jungle_training_tech = 1
+				}
+			}
+			set_country_flag = AST_special_forces_active
+		}
+
+		ai_will_do = { 
+			base = 1
+		}
+	}
+
+AST_specialize_on_desert_combat = {
+		desc = AST_aid_australian_military_construction_desc
+		icon = GFX_generic_industry 
+
+		visible = {
+			has_completed_focus = AST_establish_training_camps
+			NOT = {
+				has_country_flag = AST_special_forces_active
+			}
+		}
+
+		available = {
+		}
+
+		fire_only_once = yes
+
+		cost = 30
+	
+		complete_effect = {
+			custom_effect_tooltip = {
+				localization_key = generic_enables_tech_tt
+				TECH_EFFECT = tech_effect|desert_training_tech
+				TECH_NAME = desert_training_tech
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = AST_you_can_switch_sf
+
+			hidden_effect = { 
+				set_technology = {
+					desert_training_tech = 1
+				}
+			}
+			set_country_flag = AST_special_forces_active
+		}
+
+		ai_will_do = { 
+			base = 1
+		}
+	}
+
+AST_switch_combat_specialization = {
+		desc = AST_aid_australian_military_construction_desc
+		icon = GFX_generic_industry 
+
+		visible = {
+			has_country_flag = AST_special_forces_active
+		}
+
+		available = {
+		}
+
+		fire_only_once = no
+
+		days_remove = 180
+
+		cost = 30
+	
+		complete_effect = {
+			if = {
+				limit = {
+					has_tech = jungle_training_tech
+				}
+				custom_effect_tooltip = {
+					localization_key = generic_enables_tech_tt
+					TECH_EFFECT = tech_effect|desert_training_tech
+					TECH_NAME = desert_training_tech
+				}
+				hidden_effect = {
+					set_technology = {
+						jungle_training_tech = 0
+						desert_training_tech = 1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_tech = desert_training_tech
+				}
+				custom_effect_tooltip = {
+					localization_key = generic_enables_tech_tt
+					TECH_EFFECT = tech_effect|jungle_training_tech
+					TECH_NAME = jungle_training_tech
+				}
+				hidden_effect = {
+					set_technology = {
+						jungle_training_tech = 1
+						desert_training_tech = 0
+					}
+				}
+			}
+		}
+
+		ai_will_do = { 
+			base = 1
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_ireland_weapon_smuggling_cat = {
+AST_northern_ireland_rises_up = {
+
+		icon = eng_blackshirt_march
+
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = 120
+
+		is_good = yes
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		cancel_trigger = {
+			has_war_with = IRE
+		}
+		
+		cancel_effect = {		
+		}
+
+		timeout_effect = {
+			ENG = {
+				release = NIR
+				hidden_effect = {
+					add_state_core = 119
+				}
+			}
+			if = {
+				limit = {
+					IRE = {
+						check_variable = {
+							var = AST_IRE_northern_ireland_support_var
+							value = 4
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				IRE = {
+					annex_country = {
+						target = NIR
+    					transfer_troops = yes
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					IRE = {
+						for_loop_effect = {
+							value = AST_IRE_northern_ireland_support_var
+							119 = {
+								create_unit = {
+									count = 2
+									division = "name = \"Infantry Division\" division_template = \"Infantry Division\" start_experience_factor = 0.3 start_equipment_factor = 0.75"
+									owner = NIR
+								}
+							}
+						}
+					}
+				}
+				ENG = {
+					declare_war_on = {
+						target = NIR
+						type = annex_everything
+					}
+				}
+			}
+			set_global_flag = AST_IRE_northern_ireland_rose_up
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_big_business_pact_cat = {
+AST_naval_expansion = { 
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			has_completed_focus = AST_resist_western_intruders
+		}
+
+		cost = 50
+
+		available = {
+			NOT = {
+				has_country_flag = AST_big_business_request_ongoing_flag
+			}
+		}
+
+		fire_only_once = yes
+
+		days_remove = 180
+
+		modifier = {
+			industrial_capacity_dockyard = 0.5
+		}
+
+		complete_effect = {
+			set_country_flag = AST_big_business_request_ongoing_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = AST_big_business_request_ongoing_flag
+		}
+
+		ai_will_do = {
+			factor = 5
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_kingdom_expansions_cat = {
+AST_new_zealand_and_clause_6 = {
+
+		icon = GFX_decision_eng_trade_unions_support
+
+		visible = {
+			NZL = {
+				is_ai = yes
+				exists = yes
+			}
+		}
+
+		highlight_states = {
+			highlight_states_trigger = {
+				is_owned_by = NZL
+			}
+		}
+
+		cost = 100
+
+		available = {
+			NZL = {
+				NOT = { has_war_with = ROOT }
+				OR = {
+					threat > 0.75
+					has_war = yes
+					has_capitulated = yes
+				}
+			}
+			NZL = {
+				naval_strength_ratio = {
+					tag = AST
+					ratio < 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+
+		days_remove = 60
+
+		fire_only_once = yes
+
+		remove_effect = {
+			IF = {
+				limit = {
+					NZL = {
+						is_subject = yes
+					}
+				}
+				hidden_effect = {
+					NZL = {
+						OVERLORD = { country_event = { id = AST_diplomatic_events.83 hours = 1 } }
+					}
+				}
+			}
+
+			custom_override_tooltip = {
+				tooltip = AST_new_zealand_and_clause_6_tt
+				annex_country = { target = NZL transfer_troops = yes }
+			}
+		}
+	
+	}
+
+AST_protector_of_the_indies = {
+
+		icon = GFX_decision_INS_core_state
+
+		visible = {
+			INS = {
+				is_ai = yes
+				exists = yes
+			}
+		}
+
+		highlight_states = {
+			highlight_states_trigger = {
+				is_owned_by = INS
+			}
+		}
+
+		cost = 100
+
+		available = {
+			INS = {
+				is_puppet_of = HOL
+			}
+			HOL = {
+				NOT = { has_war_with = ROOT}
+				OR = {
+					has_war = yes
+					has_capitulated = yes
+				}
+			}
+			HOL = {
+				naval_strength_ratio = {
+					tag = AST
+					ratio < 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+
+		days_remove = 60
+
+		fire_only_once = yes
+
+		remove_effect = {
+			IF = {
+				limit = {
+					HOL = {
+						is_ai = yes
+					}
+				}
+				custom_override_tooltip = {
+					tooltip = AST_protector_of_the_indies_tt
+					annex_country = { target = INS transfer_troops = yes }
+				}
+			}
+
+			ELSE = {
+				HOL = {
+					country_event = { id = AST_diplomatic_events.84 hours = 3 } 
+					set_country_flag = AST_indonesia_to_ast
+				}
+				custom_effect_tooltip = if_they_accept_tt
+				custom_effect_tooltip = AST_protector_of_the_indies_tt
+			}
+		}
+
+	}
+
+AST_the_solomon_islands_protectorate = {
+
+		icon = GFX_decision_eng_install_government
+
+		visible = {
+			NOT = {
+				owns_state = 634
+				controls_state = 634
+				owns_state = 734
+				controls_state = 734
+				owns_state = 636
+				controls_state = 636
+			}
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 634
+				state = 734
+				state = 636
+			}
+		}
+
+		cost = 100
+
+		available = {
+			any_allied_country = {
+				owns_state = 634
+				controls_state = 634
+				owns_state = 734
+				controls_state = 734
+				owns_state = 636
+				controls_state = 636
+				has_war = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+
+		days_remove = 60
+
+		fire_only_once = yes
+
+		remove_effect = {
+			IF = {
+				limit = {
+					any_allied_country = {
+						is_ai = no
+						owns_state = 634
+						controls_state = 634
+						owns_state = 734
+						controls_state = 734
+						owns_state = 636
+						controls_state = 636
+					}
+				}
+
+				634 = {
+					owner = { 
+						country_event = { id = AST_diplomatic_events.84 hours = 3 } 
+						set_country_flag = AST_solomons_to_ast
+					}
+				}
+
+				custom_effect_tooltip = if_they_accept_tt
+				effect_tooltip = {
+					634 = {
+						transfer_state_to = AST
+					}
+
+					734 = {
+						transfer_state_to = AST
+					}
+
+					636 = {
+						transfer_state_to = AST
+					}
+				}
+			}
+
+			ELSE = {
+				634 = {
+					transfer_state_to = AST
+				}
+
+				734 = {
+					transfer_state_to = AST
+				}
+
+				636 = {
+					transfer_state_to = AST
+				}
+			}
+		}
+	}
+
+AST_new_hebrides_and_caledonia_under_our_wing = {
+
+		icon = GFX_decision_generic_protection
+
+		visible = {
+			NOT = {
+				owns_state = 1071
+				controls_state = 1071
+				owns_state = 635
+				controls_state = 635
+			}
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 1071
+				state = 635
+			}
+		}
+
+		cost = 100
+
+		available = {
+			any_allied_country = {
+				owns_state = 1071
+				controls_state = 1071
+				owns_state = 635
+				controls_state = 635
+				has_war = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+
+		days_remove = 60
+
+		fire_only_once = yes
+
+		remove_effect = {
+			IF = {
+				limit = {
+					any_allied_country = {
+						is_ai = no
+						owns_state = 1071
+						controls_state = 1071
+						owns_state = 635
+						controls_state = 635
+					}
+				}
+				1071 = { 
+					owner = {
+						country_event = { id = AST_diplomatic_events.84 hours = 3 } 
+						set_country_flag = AST_hebrides_caledonia_to_ast
+					}
+				}
+
+				custom_effect_tooltip = if_they_accept_tt
+				effect_tooltip = {
+					1071 = {
+						transfer_state_to = AST
+					}
+
+					635 = {
+						transfer_state_to = AST
+					}
+				}
+			}
+
+			ELSE = {
+				1071 = {
+					transfer_state_to = AST
+				}
+
+				635 = {
+					transfer_state_to = AST
+				}
+			}
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_australian_demands_cat = {
+AST_japanese_war_mission = {  
+		name = AST_japanese_war_mission
+		desc = AST_japanese_war_mission_desc
+		icon = GFX_decision_ignite_civil_war  
+
+		available = {  
+		}
+
+		is_good = no
+
+		selectable_mission = yes
+
+		activation = {
+			always = no
+		}
+	                      
+		days_mission_timeout = 180
+
+		cancel_trigger = {
+			has_war_with = JAP
+		}
+
+		timeout_effect = {
+			declare_war_on = {
+				target = JAP
+				type = puppet_wargoal_focus
+			}
+		}
+
+		complete_effect = {
+			declare_war_on = {
+				target = JAP
+				type = puppet_wargoal_focus
+			}
+		}
+
+		ai_will_do = { 
+			factor = 5
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_war_angst_cat = {
+AST_deteriorating_prime_minister_nerves_mission = {  
+		name = AST_deteriorating_prime_minister_nerves_mission
+		desc = AST_deteriorating_prime_minister_nerves_mission_desc
+		icon = GFX_decision_SWI_elect_confederation_president  
+
+		available = {  
+			hidden_trigger = {
+				always = no
+			}
+			OR = {
+				has_completed_focus = AST_seven_million_britishers
+				has_completed_focus = AST_we_endured
+			}
+		}
+
+		is_good = no
+
+		activation = {
+			always = no
+		}
+	                      
+		days_mission_timeout = 270
+
+		timeout_effect = {
+			country_event = { id = AST_political_events.4 hours = 1 }
+			retire_country_leader = yes
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			hidden_effect = {
+				add_country_leader_role = {
+					character = AST_ben_chifley
+					promote_leader = yes
+					country_leader = {
+						ideology = socialism
+						expire = "1952.1.1.1"
+					}
+				}
+			}
+		}
+
+		complete_effect = {
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_cabinet_trust_cat = {
+AST_castle_crumbling_mission = {  
+		name = AST_castle_crumbling_mission
+		desc = AST_castle_crumbling_mission_desc
+		icon = GFX_decision_generic_colonial_administration 
+
+		visible = {
+			has_country_flag = AST_canberra_air_disaster_flag
+		}
+
+		available = {  
+			IF = {
+				limit = {
+					NOT = {
+						has_completed_focus = AST_australia_first
+					}
+				}
+				OR = {
+					has_country_flag = AST_cabinet_trust_complete_1_flag
+					has_country_flag = AST_cabinet_trust_complete_2_flag	
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					NOT = { has_idea = AST_new_guard_spirit }
+				}
+				has_country_flag = AST_cabinet_trust_complete_not_tt
+			}
+			ELSE = {
+				#limit = {
+				#	has_idea = AST_new_guard_spirit
+				#}
+				has_country_flag = AST_cabinet_trust_complete_crown_flag
+				has_completed_focus = AST_for_crown_and_empire		
+			}	
+		}
+
+		activation = { #Triggers by event
+			always = no
+		}
+                      
+		days_mission_timeout = 417
+		is_good = no
+		fire_only_once = yes
+
+		timeout_effect = {
+			IF = { #Makes sure mission doesn't run out while completing a focus that completes it
+				limit = {
+					focus_progress = { 
+						focus = AST_for_crown_and_empire 
+						progress > 0 
+					}
+                	NOT = { 
+                		has_completed_focus = AST_for_crown_and_empire 
+                	}
+				}
+				custom_effect_tooltip = AST_castle_crumbling_reactivate_tt
+				activate_mission = AST_castle_crumbling_mission
+				add_days_mission_timeout = { 
+				  	mission = AST_castle_crumbling_mission
+				   	days = -382
+				}
+			}
+
+			ELSE = {
+				custom_effect_tooltip = AST_cabinet_trust_remove_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				IF = {
+					limit = {
+						has_government = communism
+					}
+					country_event = { id = AST_canberra_air_disaster_events.4 hours = 1 }
+					custom_effect_tooltip = AST_castle_crumbling_mission_event_tt
+					effect_tooltip = {
+						AST_jack_miles = {
+							promote_character = yes
+						}
+					}
+				}
+
+				ELSE_IF = {
+					limit = {
+						has_completed_focus = AST_australia_first
+					}
+
+					IF = {
+						limit = {
+							has_idea = AST_monarchist_intervention_spirit
+						}
+						remove_ideas = AST_monarchist_intervention_spirit
+							custom_effect_tooltip = generic_skip_one_line_tt
+							custom_effect_tooltip = AST_remove_the_crown_intervenes_tt
+							custom_effect_tooltip = generic_skip_one_line_tt
+					}
+
+					country_event = { id = AST_canberra_air_disaster_events.3 hours = 1 }
+					custom_effect_tooltip = AST_castle_crumbling_mission_event_tt
+					effect_tooltip = {
+						IF = {
+							limit = {
+								OR = {
+									AND = {
+										AST_percy_stephensen = { 
+											is_hired_as_advisor = yes
+											has_character_flag = AST_fascist_leader
+										}	
+									}
+									AND = {
+										AST_adela_walsh = { 
+											is_hired_as_advisor = yes
+											has_character_flag = AST_fascist_leader
+										}
+									}
+								}
+							}
+							add_political_power = 135
+						}
+						set_politics = {
+							ruling_party = fascism
+						}
+					}
+				}
+				
+				ELSE_IF = {
+					limit = { 
+						NOT = {
+							has_completed_focus = AST_australia_first
+							has_government = communism
+						}
+					}
+					country_event = { id = AST_canberra_air_disaster_events.3 hours = 1 }
+					custom_effect_tooltip = AST_castle_crumbling_mission_event_tt
+					event_option_tooltip = AST_canberra_air_disaster_events.3.a
+				}
+
+				set_country_flag = AST_cabinet_trust_complete_3_flag
+				hidden_effect = {
+					clr_country_flag = AST_canberra_air_disaster_flag
+					AST_cabinet_trust_swap_idea = yes #Removes Cabinet Trust Ideas 
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = AST_cabinet_trust_remove_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			IF = {
+				limit = {
+					has_idea = AST_monarchist_intervention_spirit
+				}
+				remove_ideas = AST_monarchist_intervention_spirit
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			IF = {
+				limit = {
+					NOT = { 
+						has_completed_focus = AST_australia_first 
+					}
+				}
+				country_event = { id = AST_canberra_air_disaster_events.2 hours = 1 }
+				custom_effect_tooltip = AST_castle_crumbling_mission_event_tt
+				event_option_tooltip = AST_canberra_air_disaster_events.2.a
+				hidden_effect = {
+					clr_country_flag = AST_canberra_air_disaster_flag
+					AST_cabinet_trust_swap_idea = yes #Removes Cabinet Trust Ideas 
+				}
+			}
+			ELSE = { #has_completed_focus = AST_australia_first
+				country_event = { id = AST_canberra_air_disaster_events.7 hours = 1 }
+				set_country_flag = AST_cabinet_trust_complete_4_flag
+				hidden_effect = {
+					clr_country_flag = AST_canberra_air_disaster_flag
+					AST_cabinet_trust_swap_idea = yes #Removes Cabinet Trust Ideas
+				}
+			}	
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_war_is_coming_cat = {
+AST_scorch_the_north = {
+		desc = AST_scorch_the_north_desc
+		icon = generic_scorched_earth 
+
+		visible = {
+		}
+
+		available = {
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		complete_effect = {
+			add_days_mission_timeout = { 
+	  			mission = AST_summon_the_cabinet_mission
+	   			days = 60
+	   		}
+
+	   		custom_effect_tooltip = generic_skip_one_line_tt
+	   		custom_effect_tooltip = AST_scorch_the_north_tt
+			effect_tooltip = {
+		   		every_owned_state = {
+					limit = {
+						is_owned_by = ROOT
+						infrastructure > 0
+						OR = {
+							state = 870
+							state = 520
+							state = 872
+						}
+					}
+					damage_building = {
+						type = infrastructure
+						damage = 3
+					}
+				}
+			}
+			set_country_flag = AST_scorch_the_north
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0 
+			}
+		}
+	}
+
+AST_summon_the_cabinet_mission = {  
+		name = AST_summon_the_cabinet_mission
+		desc = AST_summon_the_cabinet_mission_desc
+		icon = GFX_decision_generic_air  
+
+		available = {  
+		}
+
+		is_good = no
+
+		selectable_mission = yes
+
+		activation = { #Triggers by event
+			always = no
+		}
+	                      
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			country_event = { id = AST_canberra_air_disaster_events.1 days = 1 }
+			set_country_flag = AST_summon_the_cabinet_flag
+		}
+
+		complete_effect = {
+			country_event = { id = AST_canberra_air_disaster_events.1 days = 1 }
+			custom_effect_tooltip = AST_summon_the_cabinet_tt1 
+			set_country_flag = AST_summon_the_cabinet_flag
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_election_season_cat = {
+AST_election_countdown = {
+		icon = GFX_decision_eng_trade_unions_support
+
+		is_good = yes
+
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		activation = { 
+			always = no 
+		}
+	                      
+		days_mission_timeout = 90
+
+		timeout_effect = {
+			activate_mission = AST_government_formation_period
+		}
+
+	}
+
+# --- added from vanilla 1.20 ---
+AST_government_formation_period = {
+		icon = GFX_decision_SWI_elect_confederation_president
+
+		is_good = yes
+
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		activation = { 
+			always = no 
+		}
+	                      
+		days_mission_timeout = 15
+
+		timeout_effect = {
+
+		}
+
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_election_approaching_cat = {
+AST_final_reforms_mission = {
+		name = AST_final_reforms_mission
+		desc = AST_final_reforms_mission_desc
+		icon = GFX_decision_generic_political_address  
+
+		is_good = yes
+
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		activation = { #Triggers by event
+			always = no 
+		}
+	                      
+		days_mission_timeout = 180 #Edit AST_final_reforms_effect_tt if changed
+		timeout_effect = {
+			reduce_focus_completion_cost = {
+				focus = { AST_the_pacific_pact AST_advance_pacific_initiatives AST_domestic_industry AST_a_collapsing_league_of_nations AST_department_of_munitions AST_a_democratic_bulwark AST_call_for_a_referendum AST_rural_concessions }
+				cost = -7
+			}
+		}
+	}
+
+AST_labor_campaign_tour_mission = {
+		name = AST_labor_campaign_tour_mission
+		desc = AST_labor_campaign_tour_mission_desc
+		icon = GFX_decision_generic_speech  
+
+		is_good = yes
+
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		activation = { #Triggers by event
+			always = no
+		}
+	                      
+		days_mission_timeout = 180 #Edit AST_labor_campaign_tour_effect_tt if changed
+
+		timeout_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					impassable = no
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				prioritize = { 285 } 
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			clr_country_flag = AST_labor_campaign_tour_flag
+			add_to_variable = {
+	            var = AST_alp_votes_daily_var
+	            value = -0.05 
+	        }
+	        AST_votes_change_effect = yes
+		}
+	}
+}
+
+# --- added from vanilla 1.20 ---
+AST_union_control_1_cat = {
+AST_union_strike = {
+
+		icon = eng_blackshirt_march
+
+		available = {
+			NOT = {
+				has_idea = AST_strike_ongoing
+			}
+		}
+
+		cost = 50
+		
+		days_remove = 25
+
+		days_re_enable = 70
+
+		fire_only_once = no
+
+		visible = {
+			has_completed_focus = AST_take_it_to_the_streets
+			NOT = {
+				has_completed_focus = AST_all_for_one_one_for_all
+			}
+		}
+
+		cancel_trigger = {
+			has_completed_focus = AST_all_for_one_one_for_all
+		}
+
+		modifier = {
+			civilian_factory_use = 1
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		remove_effect = {
+			add_ideas = AST_strike_ongoing
+		}
+	}
+
+AST_veterans_revolt = {
+
+		icon = eng_blackshirt_march
+
+		available = {
+		    has_government = communism
+		}
+
+		days_mission_timeout = 720
+
+		is_good = no
+
+		fire_only_once = yes
+
+		activation = {
+			always = no
+		}
+
+		cancel_trigger = {
+		    hidden_trigger = {
+			    OR = {
+			        has_government = communism
+			        has_country_flag = AST_veterans_revolt_fired
+			    }
+		    }
+		}
+
+		cancel_effect = {
+			clr_country_flag = AST_veterans_revolt_active
+		}
+
+		timeout_effect = {
+			custom_override_tooltip = {
+				tooltip = AST_peace_out_all_wars_tt
+				every_enemy_country = {
+					white_peace = PREV
+				}
+			}
+			start_civil_war = {
+				ruling_party = communism
+				ideology = ROOT
+				states = all
+				states_filter = {
+					NOT = {
+						is_in_array = { AST.AST_seize_leadership_states = THIS }
+					}
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = idea_AST_civil_war_on_their_own
+			every_enemy_country = {
+				limit = { civilwar_target = ROOT }
+				hidden_effect = {
+					save_event_target_as = AST_revolter_country
+					every_enemy_country = {
+						limit = { 
+							NOT = { original_tag = ROOT }
+						}
+						white_peace = event_target:AST_revolter_country
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
 	}
 }

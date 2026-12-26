@@ -73,7 +73,6 @@ focus_tree = {
 					}
 				}
 				else = { add_extra_state_shared_building_slots = 1 }
-				add_dynamic_modifier = { modifier = r56_logistical_buildup }
 			}
 			custom_effect_tooltip = CHL_skip_one_line_tt
 			697 = {
@@ -91,7 +90,6 @@ focus_tree = {
 					}
 				}
 				else = { add_extra_state_shared_building_slots = 1 }
-				add_dynamic_modifier = { modifier = r56_logistical_buildup }
 			}
 			custom_effect_tooltip = CHL_skip_one_line_tt
 			if = {
@@ -112,7 +110,6 @@ focus_tree = {
 							state = 721
 						}
 					}
-					add_dynamic_modifier = { modifier = r56_logistical_buildup }
 				}
 			}
 		}
@@ -190,15 +187,10 @@ focus_tree = {
 			custom_trigger_tooltip = {
 				tooltip = has_researched_at_least_3_naval_doctrine_tt
 				OR = {
-					has_tech = subsidiary_carrier_role
-					has_tech = convoy_escorts
-					has_tech = undersea_blockade
-					has_tech = capital_ship_raiders
-					has_tech = convoy_sailing_ti
-					has_tech = unrestricted_submarine_warfare
-					has_tech = escort_patrols
-					has_tech = undersea_blockade_bs
-					has_tech = carrier_task_forces
+					has_mastery = { amount = 300 track = capital_ships }
+					has_mastery = { amount = 300 track = carriers }
+					has_mastery = { amount = 300 track = screens }
+					has_mastery = { amount = 300 track = submarines }
 				}
 			}
 		}
@@ -297,7 +289,7 @@ focus_tree = {
 				bonus = 1
 				uses = 1
 				category = dd_tech
-				category = cl_tech
+				category = ca_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -397,7 +389,11 @@ focus_tree = {
 					name = POR_study_amphibious_operations
 					bonus = 0.5
 					uses = 1
-					category = r56_special_forces_training_tech 
+					technology = tech_special_forces
+					technology = advanced_special_forces
+					technology = improved_special_forces
+					technology = extreme_environment_training
+					technology = survival_training 
 				}
 			}
 			custom_effect_tooltip = CHL_skip_one_line_tt
@@ -438,7 +434,11 @@ focus_tree = {
 					name = POR_restore_the_naval_guard
 					bonus = 1
 					uses = 1
-					category = r56_special_forces_training_tech 
+					technology = tech_special_forces
+					technology = advanced_special_forces
+					technology = improved_special_forces
+					technology = extreme_environment_training
+					technology = survival_training 
 				}
 			}
 			custom_effect_tooltip = CHL_skip_one_line_tt
@@ -469,7 +469,7 @@ focus_tree = {
 				bonus = 1
 				uses = 2
 				category = naval_mines
-				category = torpedo_equipment
+				category = cat_torpedoes
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -502,8 +502,6 @@ focus_tree = {
 					name = POR_restore_our_high_seas_presence
 					bonus = 0.75
 					uses = 1
-					technology = basic_medium_battery
-					technology = improved_medium_battery
 					technology = basic_heavy_battery
 					technology = improved_heavy_battery
 				}
@@ -803,7 +801,6 @@ focus_tree = {
 				uses = 1
 				category = cat_grand_battle_plan
 				category = cat_mass_assault
-				category = cat_r56_guerilla_warfare
 			}
 			custom_effect_tooltip = CHL_skip_one_line_tt
 			add_tech_bonus = {
@@ -872,7 +869,11 @@ focus_tree = {
 					name = POR_utilize_the_inland_terrain
 					bonus = 1.0
 					uses = 2
-					category = r56_special_forces_training_tech
+					technology = tech_special_forces
+					technology = advanced_special_forces
+					technology = improved_special_forces
+					technology = extreme_environment_training
+					technology = survival_training
 				}
 			}
 			custom_effect_tooltip = CHL_skip_one_line_tt
@@ -1185,7 +1186,6 @@ focus_tree = {
 					technology = engine_tech_2
 					technology = engine_tech_3
 					technology = engine_tech_4
-					technology = engine_tech_5
 				}
 			}
 			else = {
@@ -1561,7 +1561,11 @@ focus_tree = {
 					ahead_reduction = 1
 					bonus = 1
 					uses = 1
-					category = r56_special_forces_training_tech 
+					technology = tech_special_forces
+					technology = advanced_special_forces
+					technology = improved_special_forces
+					technology = extreme_environment_training
+					technology = survival_training 
 				}
 			}
 			custom_effect_tooltip = CHL_skip_one_line_tt
@@ -5526,10 +5530,6 @@ focus_tree = {
 						is_core_of = MZB
 					}
 				}
-				add_dynamic_modifier = { 	
-					modifier = r56_logistical_buildup 
-					days = 365
-				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
@@ -5920,12 +5920,6 @@ focus_tree = {
 			add_political_power = 75
 			unlock_decision_tooltip = POR_utilize_the_propaganda_ministry
 			custom_effect_tooltip = CHL_skip_one_line_tt
-			POR_rolao_preto = {
-				swap_country_leader_traits = {
-					remove = fascist_militia_leader
-					add = charismatic_dictator
-				}
-			}
 			custom_effect_tooltip = CHL_skip_one_line_tt
 			if = {
 				limit = { has_idea = POR_growing_rural_support }

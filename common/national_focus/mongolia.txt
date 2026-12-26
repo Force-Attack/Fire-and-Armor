@@ -66,7 +66,7 @@ focus_tree = {
 						}
 				}
 			available = {
-				is_ai = NO
+				is_ai = no
 
 }
 
@@ -85,7 +85,7 @@ focus_tree = {
 					add_stability = 0.05
 				}
 			available = {
-				is_ai = NO
+				is_ai = no
 
 }
 
@@ -1371,12 +1371,12 @@ focus_tree = {
 				}
 
 				add_resource = {
-					type = aluminum
+					type = aluminium
 					amount = 2
 					state = 819
 				}
 				add_resource = {
-					type = aluminum
+					type = aluminium
 					amount = 2
 					state = 817
 				}
@@ -1544,65 +1544,7 @@ focus_tree = {
 }
 	}
 
-	focus = {
-		id = MON_heavy_mil_industry
-		icon = GFX_goal_generic_expanded_production_shine
-		cost = 10.00
-		ai_will_do = {
-			factor = 20
-		}
-		prerequisite = {
-			focus = MON_mil_industry
-		}
-		relative_position_id = MON_mil_industry
-		x = 0
-		y = 1
-			completion_reward = {
-				820 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = arms_factory
-						level = 2
-						instant_build = yes
-					}					
-				}
-				817 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = arms_factory
-						level = 2
-						instant_build = yes
-					}					
-				}
-				}
-			available = {
-}
-	}
 
-	focus = {
-		id = MON_centralize_production
-		icon = GFX_goal_NZL_bt_shine
-		cost = 5
-		ai_will_do = {
-			factor = 99
-		}
-		prerequisite = {
-			focus = MON_heavy_mil_industry
-		}
-		prerequisite = {
-			focus = MON_western_dev
-			focus = MON_eastern_dev
-		}
-		relative_position_id = MON_heavy_mil_industry
-		x = -1
-		y = 1
-			completion_reward = {
-				add_ideas = SIA_centralised_production
-				remove_ideas = MON_nomadic
-				}
-			available = {
-}
-	}
 
 
 
@@ -1780,6 +1722,66 @@ focus_tree = {
 
 }
 
+	}
+
+	focus = {
+		id = MON_heavy_mil_industry
+		icon = GFX_goal_generic_expanded_production_shine
+		cost = 10.00
+		ai_will_do = {
+			factor = 20
+		}
+		prerequisite = {
+			focus = MON_mil_industry
+		}
+		relative_position_id = MON_mil_industry
+		x = 0
+		y = 1
+			completion_reward = {
+				820 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}					
+				}
+				817 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}					
+				}
+				}
+			available = {
+}
+	}
+
+	focus = {
+		id = MON_centralize_production
+		icon = GFX_goal_NZL_bt_shine
+		cost = 5
+		ai_will_do = {
+			factor = 99
+		}
+		prerequisite = {
+			focus = MON_heavy_mil_industry
+		}
+		prerequisite = {
+			focus = MON_western_dev
+			focus = MON_eastern_dev
+		}
+		relative_position_id = MON_heavy_mil_industry
+		x = -1
+		y = 1
+			completion_reward = {
+				add_ideas = SIA_centralised_production
+				remove_ideas = MON_nomadic
+				}
+			available = {
+}
 	}
 	focus = {
 		id = MON_cavalry_modernization
@@ -2680,7 +2682,7 @@ focus_tree = {
 						}
 				}
 			available = {
-				is_ai = NO
+				is_ai = no
 
 }
 

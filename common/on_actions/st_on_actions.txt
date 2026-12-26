@@ -6,7 +6,7 @@ on_actions = {
 				limit = {
 					is_ai = no
 				}
-				set_variable = { ROOT.marked_states = 0 }
+				set_variable = { marked_states = 0 }
 			}
 		}
 	}

@@ -5,12 +5,8 @@
 spriteTypes = {
 	#Sub-Ideology
 	spriteType = {
-		name = "GFX_ideology_anarcho_capitalism"
-		texturefile = "gfx/interface/ideologies/ancap_group.dds"
-	}
-	spriteType = {
 		name = "GFX_ideology_anarcho_capitalism_n"
-		texturefile = "gfx/interface/ideologies/ancap_n_group.dds"
+		texturefile = "gfx/interface/ideologies/neutrality_group.dds"
 	}
 
 ###------> Generic ideas <><> <><> <><> <><> <><>
@@ -57,18 +53,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/idea_generic_army_female_asia.dds"
 	}
 
-	spriteType = {
-		name = "GFX_idea_generic_political_advisor_female_arab"
-		texturefile = "gfx/interface/ideas/idea_generic_political_advisor_female_arab.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_generic_political_advisor_female_south_america"
-		texturefile = "gfx/interface/ideas/idea_generic_political_advisor_female_south_america.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_generic_army_female_asia"
-		texturefile = "gfx/interface/ideas/idea_generic_army_female_asia.dds"
-	}
 
 	spriteType = {
 		name = "GFX_idea_generic_army_female_europe"
@@ -273,10 +257,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_idea_r56_idea_AFG_bank"
 		texturefile = "gfx/interface/ideas/afg/r56_idea_AFG_bank.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_AFG_turkestan_legion"
-		texturefile = "gfx/interface/ideas/afg/r56_idea_AFG_turkestan_legion.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_AFG_turkestan_legion"
@@ -694,8 +674,6 @@ spriteType = {
 	texturefile = "gfx/interface/ideas/pru/r56_idea_PRU_esso_republic.dds" 
 }
 
-
-
 spriteType = {
 	name = "GFX_idea_commie_inca"
 	texturefile = "gfx/interface/ideas/pru/r56_idea_PRU_commie_inca.dds" 
@@ -744,10 +722,6 @@ spriteType = {
 	name = "GFX_idea_peru_good_economy_2"
 	texturefile = "gfx/interface/ideas/pru/r56_idea_PRU_good_economy_2.dds" 
 }
-
-
-
-
 
 ###------> YUG <><> <><> <><> <><> <><>
 	spriteType = {
@@ -1411,11 +1385,7 @@ spriteType = {
 
 	spriteType = {
 		name = "GFX_idea_JAP_hirohito_idea"
-		texturefile = "gfx/interface/ideas/jap/r56_idea_JAP_hirohito.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_JAP_supply_disruption"
-		texturefile = "gfx/interface/ideas/jap/r56_idea_JAP_supply_disruption.dds"
+		texturefile = "gfx/interface/ideas/idea_JAP_showa_statism.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_JAP_generic_land_1"
@@ -1449,40 +1419,8 @@ spriteType = {
 		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_indonesia_flag.dds"
 	}
 	spriteType = {
-		name = "GFX_idea_INS_aniem"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_aniem.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_INS_gouvernmentsmarine"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_gouvernmentsmarine.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_INS_knilm"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_knilm.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_INS_pal_soerabaja"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_pal.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_INS_pelni"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_pelni.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_INS_pln"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_pln.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_INS_ptdi"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_ptdi.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_shell"
 		texturefile = "gfx/interface/ideas/ins/companies/r56_idea_INS_shell.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_INS_soerabaja_dm"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_soerabaja_dm.dds"
 	}
 
 
@@ -1678,10 +1616,6 @@ spriteType = {
 	SpriteType = {
 		name = "GFX_idea_MAN_subservient_empire"
 		texturefile = "gfx/interface/ideas/man/KR_idea_MAN_subservient_empire.dds"
-	}
-	SpriteType = {
-		name = "GFX_idea_fist_with_skulls"
-		texturefile = "gfx/interface/ideas/man/guantlet.dds"
 	}
 	SpriteType = {
 		name = "GFX_idea_MAN_kwantung_army"
@@ -1924,10 +1858,6 @@ spriteType = {
 		name = "GFX_idea_Cult_Marshal_Portrait"
 		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Cult_Marshal_Portrait.dds"
 	}
-	spriteType = {
-		name = "GFX_idea_POL_Prometheism"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Prometheism.dds"
-	}
 
 
 ###------> QBC <><> <><> <><> <><> <><>
@@ -1937,18 +1867,6 @@ spriteType = {
 	}
 
 ###------> SAU <><> <><> <><> <><> <><>
-	spriteType = {
-		name = "GFX_idea_SAU_creative_general"
-		texturefile = "gfx/interface/ideas/sau/r56_idea_SAU_creative_generals.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_SAU_incorporate_nomad_tactics"
-		texturefile = "gfx/interface/ideas/sau/r56_idea_SAU_incorporate_nomad_tactics.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_SAU_abdulaziz"
-		texturefile = "gfx/interface/ideas/sau/r56_idea_SAU_abdulaziz.dds"
-	}
 
 ###------> SIA <><> <><> <><> <><> <><>
 	spriteType = {
@@ -1965,20 +1883,8 @@ spriteType = {
 	}
 
 ###------> INS <><> <><> <><> <><> <><>
-	spriteType = {
-		name = "GFX_idea_INS_economy_idea"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_economy.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_indonesia_flag"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_indonesia_flag.dds"
-	}
 
 	######################   BRA        ##########################
-	spriteType = {
-		name = "GFX_idea_estadonovo"
-		texturefile = "gfx/interface/ideas/bra/r56_idea_BRA_estadonovo.dds"
-	}
 	#spriteType = {	#non-existent - Fantom
 	#	name = "GFX_idea_BRA_UDN_pic"
 	#	texturefile = "gfx/interface/ideas/bra/r56_idea_BRA_UDN_pic.dds"
@@ -2004,14 +1910,6 @@ spriteType = {
 	#	texturefile = "gfx/interface/ideas/idea_generic_good_investment.dds"
 	#}
 	spriteType = {
-		name = "GFX_idea_BRA_30"
-		texturefile = "gfx/interface/ideas/bra/r56_idea_BRA_30.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_BRA_campinas"
-		texturefile = "gfx/interface/ideas/bra/r56_idea_BRA_campinas.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_generic_socialist_industry"
 		texturefile = "gfx/interface/ideas/generic/r56_idea_generic_socialist_industry.dds"
 	}
@@ -2021,10 +1919,6 @@ spriteType = {
 	}
 
 ###------> BUL <><> <><> <><> <><> <><>
-	spriteType = { #Auto-Generated
-		name = "GFX_idea_BUL_shattered_militarism"
-		texturefile = "gfx/interface/ideas/bul/r56_idea_BUL_shattered_militarism.dds"
-	}
 
 
 ###------> CAT(alonia) <><> <><> <><> <><> <><>
@@ -2083,21 +1977,9 @@ spriteType = {
 		texturefile = "gfx/interface/ideas/tur/r56_idea_TUR_caliph_abdulmejid_ii.dds"
 	}
 ###------> DEN <><> <><> <><> <><> <><>
-	spriteType = {
-		name = "GFX_idea_christian_x"
-		texturefile = "gfx/interface/ideas/den/r56_idea_DEN_christian_x.dds"
-	}
 
 
 ###------> DNZ <><> <><> <><> <><> <><>
-spriteType = {
-		name = "GFX_idea_sean_lester"
-		texturefile = "gfx/interface/ideas/dnz/r56_idea_DNZ_sean_lester.dds"
-	}
-spriteType = {
-		name = "GFX_idea_carl_jacob_burckhardt"
-		texturefile = "gfx/interface/ideas/dnz/r56_idea_DNZ_carl_jacob_burckhardt.dds"
-	}
 
 
 ###------> ENG <><> <><> <><> <><> <><>
@@ -2125,27 +2007,9 @@ spriteType = {
 
 ###------> EST <><> <><> <><> <><> <><>
 
-	spriteType = {
-		name = "GFX_idea_kaitseliit"
-		texturefile = "gfx/interface/ideas/est/r56_idea_EST_kaitseliit.dds"
-	}
-
-
 ###------> FIN <><> <><> <><> <><> <><>
-	spriteType = {
-		name = "GFX_idea_fin_milpropaganda"
-		texturefile = "gfx/interface/ideas/fin/r56_idea_FIN_milpropaganda.dds"
-	}
 
 #---> EFR Etat français/Vichy France and Free France<><> <><>
-	spriteType = {
-		name = "GFX_idea_EFR_STO_idea"
-		texturefile = "gfx/interface/ideas/fra/r56_idea_EFR_STO.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_FRA_FREE_army"
-		texturefile = "gfx/interface/ideas/fra/r56_idea_FRA_FREE_army.dds"
-	}
 	spriteType = {#?
 		name = "GFX_idea_EFR_maxime_weygand"
 		texturefile = "gfx/interface/ideas/idea_maxime_weygand.dds"
@@ -2160,62 +2024,11 @@ spriteType = {
 	}
 
 #---> FRI French Indochina <><> <><> <><>
-	spriteType = {#?
-		name = "GFX_idea_voong_van_dao"
-		texturefile = "gfx/interface/ideas/idea_generic_army_asia_1.dds"
-	}
-	spriteType = {#?
-		name = "GFX_idea_tuan_ngoc_minh"
-		texturefile = "gfx/interface/ideas/idea_generic_army_asia_2.dds"
-	}
-	spriteType = {#?
-		name = "GFX_idea_lai_thao"
-		texturefile = "gfx/interface/ideas/idea_generic_army_asia_3.dds"
-	}
-	spriteType = {#?
-		name = "GFX_idea_voong_huu_trieu"
-		texturefile = "gfx/interface/ideas/idea_generic_army_asia_2.dds"
-	}
-	spriteType = {#?
-		name = "GFX_idea_hang_dinh_xuan"
-		texturefile = "gfx/interface/ideas/idea_generic_navy_asia_3.dds"
-	}
-	spriteType = {#?
-		name = "GFX_idea_lai_de"
-		texturefile = "gfx/interface/ideas/idea_generic_air_asia_1.dds"
-	}
 
 
 ###------> GER <><> <><> <><> <><> <><>
-	spriteType = {
-		name = "GFX_idea_fourth_reich"
-		texturefile = "gfx/interface/ideas/ger/r56_idea_GER_4th_reich.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_GER_Enigma_Machine0"
-		texturefile = "gfx/interface/ideas/ger/r56_idea_GER_Enigma_Machine0.dds"
-	}
-
-	spriteType = {
-		name = "GFX_idea_GER_Enigma_Machine1"
-		texturefile = "gfx/interface/ideas/ger/r56_idea_GER_Enigma_Machine1.dds"
-	}
-
-	spriteType = {
-		name = "GFX_idea_GER_Enigma_Machine2"
-		texturefile = "gfx/interface/ideas/ger/r56_idea_GER_Enigma_Machine2.dds"
-	}
-
-	spriteType = {
-		name = "GFX_idea_GER_Enigma_Machine3"
-		texturefile = "gfx/interface/ideas/ger/r56_idea_GER_Enigma_Machine3.dds"
-	}
 
 ###------> CAT(alonia) <><> <><> <><> <><> <><>
-	spriteType = { #Auto-Generated
-		name = "GFX_idea_CAT_federica_montseny_mane"
-		texturefile = "gfx/interface/ideas/cat/r56_idea_CAT_federica_montseny_mane.dds"
-	}
 
 
 ###------> COL <><> <><> <><> <><> <><>
@@ -2265,8 +2078,6 @@ spriteType = {
 
 ###------> ITA <><> <><> <><> <><> <><>
 
-
-
 ###------> ICE <><> <><> <><> <><> <><>
 
 
@@ -2275,16 +2086,8 @@ spriteType = {
 
 ###------> INS <><> <><> <><> <><> <><>
 	spriteType = {
-		name = "GFX_idea_INS_economy_idea"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_economy.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_INS_army"
 		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_army.dds"
-	}
-	spriteType = { #generic
-		name = "GFX_idea_indonesia_flag"
-		texturefile = "gfx/interface/ideas/ins/r56_idea_INS_indonesia_flag.dds"
 	}
 
 ###------> NOR <><> <><> <><> <><> <><>
@@ -2302,47 +2105,11 @@ spriteType = {
 ###------> POL <><> <><> <><> <><> <><>
 #-> Danzig ideas <><>
 	spriteType = {
-		name = "GFX_idea_danzigerwerft"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_DAN_danzigerwerft.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_ernst_stieberitz"
 		texturefile = "gfx/interface/ideas/pol/advisors/r56_idea_DAN_advisor_ernst_stieberitz.dds"
 	}
-	spriteType = {
-		name = "GFX_idea_Danzig_ist_Deutsch"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_DAN_Danzig_ist_Deutsch.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_danzig_rebels"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_DAN_danzig_rebels.dds"
-	}
 
 #-> Ideas, national spirits <><>
-	spriteType = {
-		name = "GFX_idea_DOU_Directorate_Drift"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_DOU_Directorate_Drift.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_POL_Intelligence_Service0"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Intelligence_Service0.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_POL_Intelligence_Service1"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Intelligence_Service1.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_POL_Intelligence_Service2"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Intelligence_Service2.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_POL_Intelligence_Service3"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Intelligence_Service3.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_POL_Sanacja_Government"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Sanacja_Government.dds"
-	}
 	spriteType = {
 		name = "GFX_idea_POL_The_Great_Depression"
 		texturefile = "gfx/interface/ideas/great_depression.dds"
@@ -2350,22 +2117,6 @@ spriteType = {
 	spriteType = {
 		name = "GFX_idea_generic_Rural_Unemployment"
 		texturefile = "gfx/interface/ideas/generic/r56_idea_Rural_Unemployment.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_Synthetic_Rubber"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_Synthetic_Rubber.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_POL_Plan_W"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Plan_W.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_POL_Colonels_Regime"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Colonels_Regime.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_POL_divided_nation"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_divided_nation.dds"
 	}
 
 ###------> RAJ <><> <><> <><> <><> <><>
@@ -2443,10 +2194,6 @@ spriteType = {
 		texturefile = "gfx/interface/ideas/rom/r56_idea_ROM_michael_i.dds"
 	}
 #-> Ruler <><>
-	spriteType = {
-		name = "GFX_idea_Cult_Marshal_Portrait"
-		texturefile = "gfx/interface/ideas/pol/r56_idea_POL_Cult_Marshal_Portrait.dds"
-	}
 
 
 ###------> SIA <><> <><> <><> <><> <><>
@@ -2491,10 +2238,6 @@ spriteType = {
 	spriteType = {
 		name = "GFX_idea_SOV_form_the_white_emigres"
 		texturefile = "gfx/interface/ideas/sov/r56_idea_SOV_form_the_white_emigres.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_SOV_commit_to_the_orthodox_church"
-		texturefile = "gfx/interface/ideas/sov/r56_idea_SOV_commit_to_the_orthodox_church.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_SOV_commit_to_the_orthodox_church"
@@ -3033,8 +2776,61 @@ spriteType = {
 	}
 	spriteType = {
 		name = "GFX_idea_samurai"
-		textureFile = "gfx/interface/ideas/JAP/JAP_samurai.dds"
+		textureFile = "gfx/interface/goals/jap/JAP_samurai.dds"
 	}
 
+	spriteType = {
+		name = "GFX_idea_slot_press_laws"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_womens_rights"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_citizenship_laws"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_minority_rights"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_labour_laws"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_slot_economic_system"
+		textureFile = "gfx/interface/idea_slot_political_advisor.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_limited_engagement_spirit"
+		texturefile = "gfx/interface/officer_corp/spirits/spirit_idea_doctrinal_orthodoxy.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_air_glider_insertion_spirit"
+		texturefile = "gfx/interface/officer_corp/spirits/spirit_idea_long_range_patrol.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_air_sky_soldiers_spirit"
+		texturefile = "gfx/interface/officer_corp/spirits/spirit_idea_long_range_navigation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_unit_elitism_army_spirit"
+		texturefile = "gfx/interface/officer_corp/spirits/spirit_idea_disregard_for_the_common_soldier.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_Juggle1_medium"
+		texturefile = "gfx/interface/technologies/industry/juggle.dds"
+	}
 }
-#####---------------------------------------------------------------------> End

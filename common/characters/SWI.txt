@@ -2538,11 +2538,6 @@ characters={
 			idea_token = SWI_franz_joseph_ii
 			visible = {
 				has_country_flag = LIE_prince_in_exile
-				LIE = {
-					NOT = {
-						has_government = neutrality
-					}
-				}
 				NOT = {
 					has_government = communism
 				}
@@ -2668,6 +2663,524 @@ characters={
 
 			visible = {
 				hidden_trigger = { has_country_flag = SWI_von_trapp_hired }
+			}
+		}
+	}
+
+# --- added from vanilla 1.20 ---
+SWI_ernest_beuin={
+		name=SWI_ernest_beuin
+		portraits={
+			civilian={
+				large=GFX_portrait_SWI_ernest_beuin
+			}
+		}
+		country_leader={
+			ideology=centrism
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+
+SWI_j_d_de_montenach={
+		#BBA
+		instance = {
+			allowed = {has_dlc = "By Blood Alone"}
+			advisor={
+				slot = air_chief
+				idea_token = SWI_j_d_de_montenach
+				
+				allowed = {
+					tag = SWI
+				}
+				visible = {
+
+				}
+				available = {
+
+				}
+				
+				traits = {
+					air_chief_safety_2
+				}
+				
+				cost = 100
+				
+				ai_will_do = {
+					base = 200
+				}
+			}
+
+			name=SWI_j_d_de_montenach
+			portraits={
+				army={
+					small="GFX_idea_generic_air_europe_2"
+				}
+			}
+		}
+
+		#NO BBA
+		instance = {
+			allowed = {NOT = {has_dlc = "By Blood Alone"}}
+			advisor={
+				slot = air_chief
+				idea_token = SWI_j_d_de_montenach_2
+				allowed = {
+					tag = SWI
+				}
+				traits = {
+					air_chief_safety_2
+				}
+				cost = 100
+				ai_will_do = {
+					base = 200
+				}
+			}
+
+			name=SWI_j_d_de_montenach
+			portraits={
+				army={
+					small="GFX_idea_generic_air_europe_2"
+				}
+			}
+		}
+	}
+
+SWI_ernst_laur={
+		#BBA
+		instance = {
+			allowed = {has_dlc = "By Blood Alone"}
+			advisor={
+				slot = army_chief
+				idea_token = SWI_ernst_laur
+				allowed = {
+					original_tag = SWI
+				}
+				visible = {
+		
+				}
+				available = {
+
+				}
+				traits = {
+					army_chief_organizational_2
+				}
+				cost = 100
+				ai_will_do = {
+					base = 200
+				}
+			}
+			name=SWI_ernst_laur
+			portraits={
+				army={
+					small="GFX_idea_generic_army_europe_1"
+				}
+			}
+		}
+		#NO BBA
+		instance = {
+			allowed = {NOT = {has_dlc = "By Blood Alone"}}
+			advisor={
+				slot = army_chief
+				idea_token = SWI_ernst_laur
+				allowed = {
+						original_tag = SWI
+					}
+					traits = {
+						army_chief_organizational_2
+					}
+					cost = 100
+					ai_will_do = {
+						base = 200
+					}
+			}
+			name=SWI_ernst_laur
+			portraits={
+				army={
+					small="GFX_idea_generic_army_europe_1"
+				}
+			}
+		}
+	}
+
+SWI_hans_peter_bichsel_sohn={
+		instance = {
+			allowed = {has_dlc = "By Blood Alone"}
+			advisor={
+				slot = navy_chief
+				idea_token = SWI_hans_peter_bichsel_sohn
+				allowed = {
+					original_tag = SWI
+				}
+				visible = {
+					
+				}
+				available = {
+					
+				}
+				traits = {
+					navy_chief_decisive_battle_2
+				}
+				cost = 100
+				ai_will_do = {
+					base = 200
+				}
+			}
+			name=SWI_hans_peter_bichsel_sohn
+			portraits={
+				army={
+					small="GFX_idea_generic_navy_europe_1"
+				}
+			}
+		}
+
+		instance = {
+			allowed = {NOT = {has_dlc = "By Blood Alone"}}
+			advisor={
+				slot = navy_chief
+				idea_token = SWI_hans_peter_bichsel_sohn
+				allowed = {
+						original_tag = SWI
+					}
+					traits = {
+						navy_chief_decisive_battle_2
+					}
+					cost = 100
+					ai_will_do = {
+						base = 200
+					}
+			}
+			name=SWI_hans_peter_bichsel_sohn
+			portraits={
+				army={
+					small="GFX_idea_generic_navy_europe_1"
+				}
+			}
+		}
+	}
+
+SWI_werner_jenni={
+		
+		advisor={
+			cost = 100
+			slot = theorist
+			idea_token = SWI_werner_jenni
+			ledger = army
+				allowed = {
+					original_tag = SWI
+				}
+				
+				traits = {
+					military_theorist
+				}
+		}
+		name=SWI_werner_jenni
+		portraits={
+			army={
+				small="GFX_idea_generic_army_europe_4"
+			}
+		}
+		
+	}
+
+SWI_rene_von_graffenried={
+		instance = {
+			allowed = {has_dlc = "By Blood Alone"}
+			advisor={
+				slot = navy_chief
+				idea_token = SWI_rene_von_graffenried
+				allowed = {
+					original_tag = SWI
+				}
+				visible = {
+					
+				}
+				available = {
+					
+				}		
+				traits = {
+					navy_chief_decisive_battle_1
+				}
+				cost = 50
+				ai_will_do = {
+					base = 200
+				}
+			}
+			name=SWI_rene_von_graffenried
+			portraits={
+				army={
+					small="GFX_idea_generic_navy_europe_2"
+				}
+			}
+		}
+
+		#NO BBA
+		instance = {
+			allowed = {NOT = {has_dlc = "By Blood Alone"}}
+			advisor={
+				slot = navy_chief
+				idea_token = SWI_rene_von_graffenried
+				allowed = {
+						original_tag = SWI
+					}
+					traits = {
+						navy_chief_decisive_battle_1
+					}
+					cost = 50
+					ai_will_do = {
+						base = 200
+					}
+			}
+			name=SWI_rene_von_graffenried
+			portraits={
+				army={
+					small="GFX_idea_generic_navy_europe_2"
+				}
+			}
+		}
+
+	}
+
+SWI_oskar_bider={
+		#BBA
+		instance = {
+			allowed = {has_dlc = "By Blood Alone"}
+
+			advisor={
+				cost = 100
+				
+				slot = theorist
+				idea_token = SWI_oskar_bider
+				visible = {
+					
+				}
+				available = {
+					
+				}
+				ledger = air
+				allowed = {
+					original_tag = SWI
+				}
+				
+				traits = {
+					air_warfare_theorist
+				}
+			}
+			name=SWI_oskar_bider
+			portraits={
+				army={
+					small="GFX_idea_generic_air_europe_1"
+				}
+			}
+		}
+
+		instance = {
+			allowed = {NOT = {has_dlc = "By Blood Alone"}}
+
+			advisor={
+				cost = 100
+				
+				slot = theorist
+				idea_token = SWI_oskar_bider
+				ledger = air
+					allowed = {
+						original_tag = SWI
+					}
+					
+					traits = {
+						air_warfare_theorist
+					}
+			}
+			name=SWI_oskar_bider
+			portraits={
+				army={
+					small="GFX_idea_generic_air_europe_1"
+				}
+			}
+		}
+	}
+
+SWI_hermann_hessel_lorenz={
+		#BBA
+		instance = {
+			allowed = {has_dlc = "By Blood Alone"}
+			advisor={
+				slot = high_command
+				idea_token = SWI_hermann_hessel_lorenz
+				ledger = army
+				allowed = {
+					original_tag = SWI
+				}
+				visible = {
+					
+				}
+				available = {
+					
+				}
+				traits = {
+					navy_amphibious_assault_2
+				}
+				cost = 100
+				ai_will_do = {
+					base = 0
+					modifier = {
+						add = 200
+						has_navy_size = {
+							size > 0
+						}
+					}
+				}
+			}
+			name=SWI_hermann_hessel_lorenz
+			portraits={
+				army={
+					small="GFX_idea_generic_navy_europe_1"
+				}
+			}
+		}
+		instance = {
+			allowed = {NOT = {has_dlc = "By Blood Alone"}}
+
+			advisor={
+				slot = high_command
+				idea_token = SWI_hermann_hessel_lorenz
+				ledger = army
+					allowed = {
+						original_tag = SWI
+					}
+					traits = {
+						navy_amphibious_assault_2
+					}
+					cost = 100
+					ai_will_do = {
+						base = 0
+						modifier = {
+							add = 200
+							has_navy_size = {
+								size > 0
+							}
+						}
+					}
+			}
+			name=SWI_hermann_hessel_lorenz
+			portraits={
+				army={
+					small="GFX_idea_generic_navy_europe_1"
+				}
+			}
+		}
+	}
+
+SWI_johann_august_sutter={
+		#BBA
+		instance = {
+			allowed = {has_dlc = "By Blood Alone"}
+			advisor={
+				slot = army_chief
+				idea_token = SWI_johann_august_sutter
+				allowed = {
+					original_tag = SWI
+				}
+				visible = {
+					
+				}
+				available = {
+					
+				}
+				traits = {
+					army_chief_defensive_2
+				}
+				cost = 100
+				ai_will_do = {
+					base = 200
+				}
+			}
+			name=SWI_johann_august_sutter
+			portraits={
+				army={
+					small="GFX_idea_generic_army_europe_5"
+				}
+			}
+		}
+
+		instance = {
+			allowed = {NOT = {has_dlc = "By Blood Alone"}}
+			advisor={
+				slot = army_chief
+				idea_token = SWI_johann_august_sutter
+				allowed = {
+						original_tag = SWI
+					}
+					traits = {
+						army_chief_defensive_2
+					}
+					cost = 100
+					ai_will_do = {
+						base = 200
+					}
+			}
+			name=SWI_johann_august_sutter
+			portraits={
+				army={
+					small="GFX_idea_generic_army_europe_5"
+				}
+			}
+		}
+	}
+
+SWI_carl_jacob_burckhardt={
+		instance = {
+			allowed = {has_dlc = "By Blood Alone"}
+			advisor={
+				slot = air_chief
+				idea_token = SWI_carl_jacob_burckhardt
+				allowed = {
+					original_tag = SWI
+				}
+				visible = {
+					
+				}
+				available = {
+					
+				}
+				traits = {
+					air_chief_ground_support_2
+				}
+				cost = 100
+				ai_will_do = {
+					base = 1
+				}
+			}
+			name=SWI_carl_jacob_burckhardt
+			portraits={
+				army={
+					small="GFX_idea_generic_air_europe_3"
+				}
+			}
+		}
+
+		instance = {
+			allowed = {NOT = {has_dlc = "By Blood Alone"}}
+
+			advisor={
+				slot = air_chief
+				idea_token = SWI_carl_jacob_burckhardt
+				allowed = {
+						original_tag = SWI
+					}
+					traits = {
+						air_chief_ground_support_2
+					}
+					cost = 100
+					ai_will_do = {
+						base = 200
+					}
+			}
+			name=SWI_carl_jacob_burckhardt
+			portraits={
+				army={
+					small="GFX_idea_generic_air_europe_3"
+				}
 			}
 		}
 	}

@@ -5843,7 +5843,7 @@ BUL_rearmament = {
 
 		remove_effect = {
 			clr_country_flag = BUL_rearmament_negotiations_ongoing_flag
-			remove_idea = BUL_army_restrictions_aat
+			remove_ideas = BUL_army_restrictions_aat
 		}
 	}
 

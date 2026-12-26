@@ -5,7 +5,7 @@ focus_tree = {
 		factor = 0
 		
 		modifier = {
-			add = 20
+			add = 2000 # must outrank the new DLC tree
 			tag = AST
 			NOT = {
 				has_global_flag = ast_tfv_focus_tree
@@ -355,11 +355,11 @@ focus_tree = {
 			if = {
 				limit = {
 					NOT = {
-						has_tech = jungletroops
+						has_tech = rangers_tech
 					}
 				}
 				set_technology = {
-					jungletroops = 1
+					rangers_tech = 1
 				}
 			}
 			hidden_effect = {
@@ -372,17 +372,17 @@ focus_tree = {
 						division_names_group = AST_INF_01
 						is_locked = no
 						regiments = {
-							jungletroop = { x = 0 y = 0 }
-							jungletroop = { x = 0 y = 1 }
-							jungletroop = { x = 0 y = 2 }
-							jungletroop = { x = 1 y = 0 }
-							jungletroop = { x = 1 y = 1 }
-							jungletroop = { x = 1 y = 2 }
-							jungletroop = { x = 2 y = 0 }
-							jungletroop = { x = 2 y = 1 }
-							jungletroop = { x = 2 y = 2 }
-							jungletroop = { x = 3 y = 0 }
-							jungletroop = { x = 3 y = 1 }
+							ranger_battalion = { x = 0 y = 0 }
+							ranger_battalion = { x = 0 y = 1 }
+							ranger_battalion = { x = 0 y = 2 }
+							ranger_battalion = { x = 1 y = 0 }
+							ranger_battalion = { x = 1 y = 1 }
+							ranger_battalion = { x = 1 y = 2 }
+							ranger_battalion = { x = 2 y = 0 }
+							ranger_battalion = { x = 2 y = 1 }
+							ranger_battalion = { x = 2 y = 2 }
+							ranger_battalion = { x = 3 y = 0 }
+							ranger_battalion = { x = 3 y = 1 }
 						}
 						support = {
 					        recon = { x = 0 y = 0 }
@@ -397,17 +397,17 @@ focus_tree = {
 							division_names_group = AST_INF_01
 							is_locked = no
 							regiments = {
-								jungletroop = { x = 0 y = 0 }
-								jungletroop = { x = 0 y = 1 }
-								jungletroop = { x = 0 y = 2 }
-								jungletroop = { x = 1 y = 0 }
-								jungletroop = { x = 1 y = 1 }
-								jungletroop = { x = 1 y = 2 }
-								jungletroop = { x = 2 y = 0 }
-								jungletroop = { x = 2 y = 1 }
-								jungletroop = { x = 2 y = 2 }
-								jungletroop = { x = 3 y = 0 }
-								jungletroop = { x = 3 y = 1 }
+								ranger_battalion = { x = 0 y = 0 }
+								ranger_battalion = { x = 0 y = 1 }
+								ranger_battalion = { x = 0 y = 2 }
+								ranger_battalion = { x = 1 y = 0 }
+								ranger_battalion = { x = 1 y = 1 }
+								ranger_battalion = { x = 1 y = 2 }
+								ranger_battalion = { x = 2 y = 0 }
+								ranger_battalion = { x = 2 y = 1 }
+								ranger_battalion = { x = 2 y = 2 }
+								ranger_battalion = { x = 3 y = 0 }
+								ranger_battalion = { x = 3 y = 1 }
 							}
 							support = {
 						        recon = { x = 0 y = 0 }
@@ -585,7 +585,7 @@ focus_tree = {
 				uses = 2
 				category = motorized_equipment
 				category = cat_mechanized_equipment
-				category = armored_cars_tech
+				category = cat_armored_cars
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -998,8 +998,7 @@ focus_tree = {
 				bonus = 1.0
 				uses = 2
 				category = bc_tech
-				category = cl_tech
-				category = Ca_tech
+				category = ca_tech
 			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -7260,10 +7259,16 @@ focus_tree = {
 				AND = {
 					owns_state = 284
 					owns_state = 723
+					owns_state = 1079
+					owns_state = 1080
+					owns_state = 1081
 				}
 				AND = {
 					controls_state = 284
 					controls_state = 723
+					controls_state = 1079
+					controls_state = 1080
+					controls_state = 1081
 				}				
 			}
 		}
@@ -7568,6 +7573,9 @@ focus_tree = {
 		bypass = {
 			owns_state = 284
 			owns_state = 723
+			owns_state = 1079
+			owns_state = 1080
+			owns_state = 1081
 			owns_state = 726
 		}
 
@@ -7578,6 +7586,9 @@ focus_tree = {
 		completion_reward = {
 			add_state_core = 284
 			add_state_core = 723
+			add_state_core = 1079
+			add_state_core = 1080
+			add_state_core = 1081
 			add_state_core = 726
 			if = {
 				limit = {

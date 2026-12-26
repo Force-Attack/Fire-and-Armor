@@ -113,7 +113,6 @@ unify_the_peninsula_category = {
         allowed = {
             OR = {
                 original_tag = KOR
-                original_tag = NKR
             }
         }
         fire_only_once = yes
@@ -145,7 +144,6 @@ unify_the_peninsula_category = {
                     limit = {
                         OR = {
                             is_core_of = KOR
-                            is_core_of = NKR
                         }
                     }
                     add_core_of = ROOT #ROOT
@@ -162,7 +160,6 @@ unify_the_peninsula_category = {
                             limit = {
                                 OR = {
                                     has_nationality = KOR
-                                    has_nationality = NKR
                                 }
                                 NOT = {
                                     has_nationality = ROOT
@@ -405,22 +402,9 @@ recreate_belgium_category = {
                         }
                     }
                 }
-                if = { #Check. If exclusive, then use else_if.
-                    limit  = {
-                        BEL = { has_idea = BEL_leopold3 }
-                    }
-                    BEL = {
-                        swap_ideas = {
-                            remove_idea = BEL_leopold3
-                            add_idea = BEL_leopold3_exile
-                        }
-                    }
-                }
-                else = {
-                    BEL = {
+                BEL = {
                         unlock_national_focus = BEL_go_left
                     }
-                }
             }
 
             else = { #Fascist branch
@@ -436,23 +420,10 @@ recreate_belgium_category = {
                         }
                     }
                 }
-                if = { #Check. If exclusive, then use else_if.
-                    limit  = {
-                        BEL = { has_idea = BEL_leopold3 }
-                    }
-                    BEL = {
-                        swap_ideas = {
-                            remove_idea = BEL_leopold3
-                            add_idea = BEL_leopold3_exile
-                        }
-                    }
-                }
-                else = {
-                    BEL = {
+                BEL = {
                         unlock_national_focus = BEL_go_right
                         unlock_national_focus = BEL_choose_Rex
                     }
-                }
             }
 
             BEL = {
@@ -464,17 +435,6 @@ recreate_belgium_category = {
                     transfer_troops = yes
                 }
                 change_tag_from = ROOT
-            }
-            FLA = {
-                every_unit_leader = {
-                    set_nationality = BEL
-                }
-                # exclude regional nationalists
-            }
-            WLL = {
-                every_unit_leader = {
-                    set_nationality = BEL
-                }
             }
         }
 
@@ -2206,69 +2166,6 @@ form_nation_mod_category = {
     }
 
     #### FINALIZE UNIFICATION ####
-    political_unification = {
-        visible = {
-            has_idea = generic_recent_political_unification
-        }
-        #fire_only_once = yes
-        available = { has_idea = generic_recent_political_unification }
-
-        icon = generic_form_nation
-        cost = 75
-        days_remove = 90
-
-        remove_effect = {
-            remove_ideas = generic_recent_political_unification
-        }
-
-        ai_will_do = {
-            factor = 50
-        }
-    }
-
-    army_unification = {
-        visible = {
-            has_idea = generic_recent_army_unification
-        }
-       # fire_only_once = yes
-        available = {
-            has_idea = generic_recent_army_unification
-        }
-
-        icon = attache
-        cost = 75
-        days_remove = 90
-
-        remove_effect = {
-            remove_ideas = generic_recent_army_unification
-        }
-
-        ai_will_do = {
-            factor = 50
-        }
-    }
-
-    economic_unification = {
-        visible = {
-            has_idea = generic_recent_economic_unification
-        }
-        #fire_only_once = yes
-        available = {
-            has_idea = generic_recent_economic_unification
-        }
-
-        icon = generic_construction
-        cost = 75
-        days_remove = 90
-
-        remove_effect = {
-            remove_ideas = generic_recent_economic_unification
-        }
-
-        ai_will_do = {
-            factor = 50
-        }
-    }
 }
 
 form_arabia_category = {

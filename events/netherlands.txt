@@ -2109,7 +2109,6 @@ country_event = { # join benelux customs union
 		ai_chance = {
 			base = 100
 		}
-		add_ideas = tblra_HOL_benelux_customs_union
 		add_political_power = 50
 	}	
 }

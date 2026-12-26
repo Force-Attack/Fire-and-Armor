@@ -2712,37 +2712,6 @@ characters = {
 		}
 	}
 
-	SOV_boris_shteifon = {
-		name = SOV_boris_shteifon
-		portraits = {
-			army = {
-				large = "gfx/leaders/SOV/r56_portrait_SOV_Boris_A._Shteifon.dds"
-			}
-		}
-		corps_commander = {
-			traits = { harsh_leader trait_reckless }
-			skill = 2
-			attack_skill = 2
-			defense_skill = 1
-			planning_skill = 2
-			logistics_skill = 2
-			visible = {
-				if = {
-					limit = { has_dlc = "No Step Back" }
-					AND = {
-						NOT = { has_character_flag = SOV_exiled_flag }
-						ROOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-					}
-				}
-				else_if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
-		}
-	}
 
 	SOV_yevgeny_miller = {
 		name = SOV_yevgeny_miller
@@ -2919,76 +2888,6 @@ characters = {
 		}
 	}
 
-	SOV_vasily_flug = {
-		name = SOV_vasily_flug
-		portraits = {
-			army = {
-				large = "gfx/leaders/SOV/r56_potrait_SOV_Vasily_Egorovich_Flug.dds"
-				small = "GFX_idea_SOV_Vasily_Flug"
-			}
-		}
-		advisor = {
-			slot = army_chief
-			idea_token = vasily_flug
-			ledger = army
-			allowed = {
-				original_tag = SOV
-			}
-			visible = {
-				if = {
-					limit = { has_dlc = "No Step Back" }
-					AND = {
-						NOT = { has_character_flag = SOV_exiled_flag }
-						ROOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-					}
-				}
-				else_if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
-			available = {
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}				
-			traits = {
-				army_chief_defensive_2
-			}
-			cost = 100
-			ai_will_do = {
-				factor = 1.000
-			}
-		}
-		corps_commander = {
-			traits = { infantry_officer caring_leader inflexible_strategist }
-			skill = 3
-			attack_skill = 2
-			defense_skill = 2
-			planning_skill = 2
-			logistics_skill = 2
-			visible = {
-				if = {
-					limit = { has_dlc = "No Step Back" }
-					AND = {
-						NOT = { has_character_flag = SOV_exiled_flag }
-						ROOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-					}
-				}
-				else_if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
-		}
-	}
 
 	SOV_grigory_semenov = {
 		name = SOV_grigory_semenov
@@ -3122,38 +3021,6 @@ characters = {
 		}
 	}
 
-	SOV_bronislav_kaminsky = {
-		name = SOV_bronislav_kaminsky
-		portraits = {
-			army = {
-				large = "gfx/leaders/SOV/r56_portrait_SOV_Bronislav_Kaminsky.dds"
-				small = "GFX_idea_SOV_Bronislav_Kaminsky"
-			}
-		}
-		corps_commander = {
-			traits = { urban_assault_specialist artillerist }
-			skill = 1
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 1
-			visible = {
-				if = {
-					limit = { has_dlc = "No Step Back" }
-					AND = {
-						NOT = { has_character_flag = SOV_exiled_flag }
-						ROOT = { has_completed_focus = SOV_beaten_but_not_defeated }
-					}
-				}
-				else_if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
-		}
-	}
 
 	SOV_pavel_shatilov = {
 		name = SOV_pavel_shatilov
@@ -5851,6 +5718,101 @@ characters = {
 			skills = {
 				specialization_air = 2
 			}
+		}
+	}
+
+# --- added from vanilla 1.20 ---
+SOV_bronislav_kaminski = {
+		name = SOV_bronislav_kaminski
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_bronislav_kaminski
+				small = GFX_portrait_SOV_bronislav_kaminski_small
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected militias_officer organizer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+			visible = {
+				OR = {
+					AND = {
+						has_global_flag = lokot_autonomy_has_been_established_flag
+						NOT = {
+							has_government = communism
+						}
+						NOT = {
+							has_global_flag = lokot_autonomy_has_been_crushed_flag
+						}
+					}
+					AND = {
+						has_completed_focus = SOV_the_hands_do
+						NOT = {
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+	}
+
+SOV_konstantin_voskoboinik = {
+		name = SOV_konstantin_voskoboinik
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_konstantin_voskoboinik
+				small = GFX_portrait_SOV_konstantin_voskoboinik_small
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected militias_officer urban_assault_specialist }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			visible = {
+				OR = {
+					AND = {
+						has_global_flag = lokot_autonomy_has_been_established_flag
+						NOT = {
+							has_government = communism
+						}
+						NOT = {
+							has_global_flag = lokot_autonomy_has_been_crushed_flag
+						}
+					}
+					AND = {
+						has_completed_focus = SOV_the_hands_do
+						NOT = {
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+	}
+
+SOV_aleksandr_cherepanov = {
+		name = SOV_aleksandr_cherepanov
+		portraits = {
+			army = {
+				large = GFX_portrait_sov_aleksandr_cherepanov
+				small = GFX_idea_SOV_aleksandr_cherepanov
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer career_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+			visible = { NOT = { has_character_flag = SOV_exiled_flag } }
 		}
 	}
 }

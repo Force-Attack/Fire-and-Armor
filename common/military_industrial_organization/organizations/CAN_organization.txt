@@ -99,7 +99,7 @@ CAN_davie_shipbuilding_organization = {
 	include = generic_escort_ship_organization
 	icon = GFX_idea_generic_naval_manufacturer_2
 	allowed = {
-		original_TAG = QBC
+		original_TAG = QUE
 	}
 	initial_trait = {
 		name = generic_mio_initial_trait_escort_fleet
@@ -121,7 +121,7 @@ CAN_canadian_power_boat_company_organization = {
 		owner = {
 			OR = {
 				original_TAG = CAN
-				original_TAG = QBC
+				original_TAG = QUE
 			}
 		}
 	}
@@ -242,7 +242,7 @@ QBC_boeing_of_quebec_organization = {
 	include = generic_heavy_aircraft_organization
 	icon = GFX_idea_generic_air_manufacturer_3
 	allowed = {
-		original_TAG = QBC
+		original_TAG = QUE
 	}
 	available = {
 		FROM = { NOT = { has_war_with = USA } }
@@ -328,7 +328,7 @@ CAN_sorel_industries_organization = {
 	allowed = {
 		OR = {
 			original_TAG = CAN
-			original_tag = QBC
+			original_tag = QUE
 		}
 	}
 	available = {
@@ -369,8 +369,8 @@ CAN_ford_organization = {
 
 	available = {
 		owner = {
-			has_completed_focus = CAN_cmp_truck
-			has_completed_focus = CAN_shadow_factories
+			always = no # focus CAN_cmp_truck is not in the mod
+			always = no # focus CAN_shadow_factories is not in the mod
 		}
 	}	
 	initial_trait = {

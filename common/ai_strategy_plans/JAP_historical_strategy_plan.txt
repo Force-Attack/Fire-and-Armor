@@ -89,12 +89,11 @@ JAP_historical_plan = {
 		JAP_strengthen_the_divine_wind
 		JAP_fortify_the_border
 		JAP_japanese_settlement
-		JAP_resource_manchu
+		JAP_resource_whore_manchu
 		JAP_expand_the_showa_steel_works
 		JAP_expanded_aluminium_in_manchu
 		JAP_manchu_oil
 		JAP_manchu_buff
-		JAP_nishina_okochi_directive #How the heck you're still alive
 	}
 
 	# Keep small, as it is used as a factor for some things (such as research needs)

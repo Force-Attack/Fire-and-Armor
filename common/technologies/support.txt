@@ -82,6 +82,15 @@ technologies = {
 				factor = 4
 				date > "1939.1.1"
 			}
+
+			modifier = {
+				factor = 6
+				original_tag = CHI
+				NOT = {
+					has_dlc = "No Compromise, No Surrender"
+				}
+			}
+
 		}
 	}
 
@@ -90,6 +99,10 @@ technologies = {
 
 		enable_subunits = {
 			engineer
+		}
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_engineer
 		}
 
 		path = {
@@ -140,6 +153,15 @@ technologies = {
 				factor = 10
 				date > "1940.1.1"
 			}
+
+			modifier = {
+				factor = 6
+				original_tag = CHI
+				NOT = {
+					has_dlc = "No Compromise, No Surrender"
+				}
+			}
+			
 		}
 
 		on_research_complete = {
@@ -296,26 +318,26 @@ technologies = {
 
 		light_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
-				attack = 0.10
+				attack = 0.1
 			}
 		}
 		medium_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
-				attack = 0.10
+				attack = 0.1
 			}
 		}
 		heavy_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
-				attack = 0.10
+				attack = 0.1
 			}
 		}
 		path = {
@@ -373,7 +395,7 @@ technologies = {
 		assault_engineer = {
 			breakthrough = 0.1
 			urban = {
-				attack = 0.15
+				attack = 0.1
 			}
 		}
 
@@ -387,26 +409,26 @@ technologies = {
 
 		light_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
-				attack = 0.10
+				attack = 0.1
 			}
 		}
 		medium_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
-				attack = 0.10
+				attack = 0.1
 			}
 		}
 		heavy_flame_tank = {
 			urban = {
-				attack = 0.1
+				attack = 0.05
 			}
 			fort = {
-				attack = 0.10
+				attack = 0.1
 			}
 		}
 		research_cost = 2.0
@@ -453,6 +475,11 @@ technologies = {
 			mot_recon
 			armored_car_recon
 			light_tank_recon
+
+		}
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_recon
 		}
 
 		path = {
@@ -486,7 +513,7 @@ technologies = {
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1937.1.1"
 			}
 
@@ -537,7 +564,7 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1940.1.1"
 			}
 
@@ -588,7 +615,7 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1943.1.1"
 			}
 
@@ -629,7 +656,7 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1946.1.1"
 			}
 
@@ -649,6 +676,24 @@ technologies = {
 
 		enable_subunits = {
 			military_police
+		}
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_military_police
+		}
+
+		on_research_complete = {
+			if = {
+				limit = {
+					has_dlc = "Thunder at Our Gates"
+					tag = ENG
+					is_ai = yes
+				}
+				add_units_to_division_template = {
+					template_name = "Army Headquarters"
+					support = { hq_military_police = 0 }
+				}
+			}
 		}
 
 		path = {
@@ -868,6 +913,24 @@ technologies = {
 		enable_subunits = {
 			maintenance_company
 		}
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_maintenance
+		}
+
+		on_research_complete = {
+			if = {
+				limit = {
+					has_dlc = "Thunder at Our Gates"
+					tag = FRA
+					is_ai = yes
+				}
+				add_units_to_division_template = {
+					template_name = "Quartier General d'Armee"
+					support = { hq_maintenance = 0 }
+				}
+			}
+		}
 
 		path = {
 			leads_to_tech = tech_maintenance_company2
@@ -900,13 +963,19 @@ technologies = {
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1938.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 3
 				date > "1939.1.1"
+			}
+
+			modifier = {
+				factor = 10
+				tag = GER
+				date > "1942.1.1"
 			}
 		}
 	}
@@ -950,17 +1019,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1940.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1941.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1942.1.1"
 			}
 		}
@@ -1079,6 +1148,10 @@ technologies = {
 		enable_subunits = {
 			field_hospital
 		}
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_field_hospital
+		}
 
 		path = {
 			leads_to_tech = tech_field_hospital2
@@ -1117,12 +1190,12 @@ technologies = {
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1938.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 3
 				date > "1939.1.1"
 			}
 		}
@@ -1330,7 +1403,7 @@ technologies = {
 		category_support_battalions = {
 			max_organisation = 10
 			soft_attack = 0.25
-			experience_loss_factor = 0.05
+			experience_loss_factor = -0.05
 		}
 	}
 
@@ -1338,6 +1411,35 @@ technologies = {
 
 		enable_subunits = {
 			logistics_company
+		}
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_logistics
+		}
+
+		on_research_complete = {
+			if = {
+				limit = {
+					has_dlc = "Thunder at Our Gates"
+					tag = USA
+					is_ai = yes
+				}
+				add_units_to_division_template = {
+					template_name = "Field Army Headquarters"
+					support = { hq_logistics = 0 }
+				}
+			}
+			if = {
+				limit = {
+					has_dlc = "Thunder at Our Gates"
+					tag = SOV
+					is_ai = yes
+				}
+				add_units_to_division_template = {
+					template_name = "Shtab Armii"
+					support = { hq_logistics = 0 }
+				}
+			}
 		}
 
 		path = {
@@ -1389,6 +1491,18 @@ technologies = {
 				factor = 5
 				date > "1940.1.1"
 			}
+									
+			modifier = {
+				factor = 5
+				tag = GER
+				date > "1939.6.1"
+			}
+			
+			modifier = {
+				factor = 10
+				tag = ENG
+				date > "1937.6.1"
+			}
 		}
 	}
 
@@ -1400,7 +1514,7 @@ technologies = {
 		}
 
 		helicopter_transport = {
-			supply_consumption_factor = -0.12
+			supply_consumption_factor = -0.15
 		}
 
 		path = {
@@ -1455,7 +1569,7 @@ technologies = {
 		}
 
 		helicopter_transport = {
-			supply_consumption_factor = -0.12
+			supply_consumption_factor = -0.15
 		}
 
 		helicopter_brigade = {
@@ -1551,6 +1665,10 @@ technologies = {
 		enable_subunits = {
 			signal_company
 		}
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_signal
+		}
 
 		path = {
 			leads_to_tech = tech_signal_company2
@@ -1627,17 +1745,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1937.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1938.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1939.1.1"
 			}
 		}
@@ -1679,17 +1797,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1943.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1944.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1945.1.1"
 			}
 		}
@@ -1726,17 +1844,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1946.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1947.1.1"
 			}
 
 			modifier = {
-				factor = 1.2
+				factor = 2
 				date > "1948.1.1"
 			}
 		}
@@ -2198,17 +2316,17 @@ technologies = {
 			base = 1
 
 			modifier = {
-				factor = 2
+				factor = 1.2
 				is_major = yes
 			}
 
 			modifier = {
-				factor = 2
+				factor = 1.2
 				date > "1939.1.1"
 			}
 
 			modifier = {
-				factor = 4
+				factor = 1.2
 				date > "1940.1.1"
 			}
 		}
@@ -2312,6 +2430,30 @@ technologies = {
 				factor = 2
 				is_major = yes
 			}
+		}
+	}
+
+	AST_war_carriers_tech = { #hidden tech to boost logistics companies
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		logistics_company = {
+			supply_consumption_factor = -0.15
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		categories = {
+			support_tech
+			logistics_tech
+			motorized_equipment
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
 

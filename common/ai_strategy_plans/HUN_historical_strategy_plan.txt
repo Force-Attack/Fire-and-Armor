@@ -118,7 +118,7 @@ HUN_historical_war_time = {
 		HUN_is_on_historical_plan_trigger = yes
 		has_completed_focus = HUN_reaffirm_territorial_claims
 		GER = {
-			has_completed_focus = GER_second_vienna_award
+			has_completed_focus = GER_first_vienna_award
 		}
 	}
 	abort = {

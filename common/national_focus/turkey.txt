@@ -2099,7 +2099,7 @@ focus_tree = {
 					OR = {
 						has_completed_focus = TUR_readdress_the_montreux_convention
 						SOV = {				#safety check for the event
-							is_in_Faction_with = ROOT
+							is_in_faction_with = ROOT
 							has_government = communism
 						}
 					}
@@ -2371,16 +2371,6 @@ focus_tree = {
 				original_tag_to_check = FRA
 				limit = {
 					has_completed_focus = FRA_repeal_the_law_of_exile
-				}
-				add_opinion_modifier = {
-					target = TUR
-					modifier = TUR_righteous_traditionalists
-				}
-			}
-			every_country_with_original_tag = {
-				original_tag_to_check = POR
-				limit = {
-					has_completed_focus = POR_restoration_of_the_monarchy
 				}
 				add_opinion_modifier = {
 					target = TUR
@@ -3645,7 +3635,10 @@ focus_tree = {
 					name = TUR_realize_the_nightmare_of_meiji
 					bonus = 1
 					uses = 1
-					category = amphibious_armor_tech
+					technology = amphibious_tank_chassis
+					technology = amphibious_drive
+					technology = amphibious_tank
+					technology = amphibious_tank_2
 				}				
 			}			
 			create_wargoal = {
@@ -3657,6 +3650,7 @@ focus_tree = {
 
 	focus = {
 		id = TUR_reconfigure_our_foreign_policy
+		mutually_exclusive = { focus = TUR_pivot_to_the_past }
 		icon = GFX_focus_TUR_reconfigure_turkish_foreign_policy
 		available = {
 			has_civil_war = no
@@ -3981,7 +3975,7 @@ focus_tree = {
 		id = TUR_join_the_allies
 		icon = GFX_goal_generic_internal_democracy
 		mutually_exclusive = { focus = TUR_the_mediterranean_entente focus = TUR_join_the_axis focus = TUR_readdress_the_montreux_convention }
-		prerequisite = { focus = TUR_the_anglo_turkish_agreement focus = TUR_reapproachment_with_the_west }
+		prerequisite = { focus = TUR_the_anglo_turkish_agreement }
 		cost = 7.2
 		ai_will_do = {
 			base = 10
@@ -4035,7 +4029,7 @@ focus_tree = {
 				AND = {
 					is_in_faction = yes
 					any_other_country = {
-						is_in_Faction_with = ROOT
+						is_in_faction_with = ROOT
 						is_faction_leader = yes
 					}
 				}
@@ -4208,7 +4202,7 @@ focus_tree = {
 				name = TUR_expanding_our_navy
 				bonus = 1.5
 				uses = 1
-				category = cl_tech
+				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = TUR_expanding_our_navy
@@ -5572,12 +5566,6 @@ focus_tree = {
                 add_logistics = 1
             }			
 			add_ideas = TUR_sub_zero_survival_training
-			add_tech_bonus = {
-				name = land_doc_bonus
-				bonus = 1
-				uses = 1
-				category = winter_clothing_tech
-			}			
 		}
 	}
 	focus = {
@@ -7863,42 +7851,6 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					ROM = {
-						is_in_faction_with = TUR
-						has_completed_focus = ROM_danubian_transport_network
-						controls_state = 82
-						controls_state = 81
-						controls_state = 46
-					}
-				}
-				custom_effect_tooltip = TUR_connect_capitals_romania_tt
-				hidden_effect = { 
-					82 = {
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}	
-					}
-					81 = {
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-					46 = {
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-					add_to_variable = { var = TUR_balkan_pact_connectivity value = 1 }
-				}
-			}
-			if = {
-				limit = {
 					YUG = {
 						is_in_faction_with = TUR
 						OR = {
@@ -9603,15 +9555,6 @@ focus_tree = {
 			}
 			if = { 
 				limit = {
-					TNG = { exists = yes }
-				}
-				create_wargoal = {
-					type = annex_everything
-					target = TNG
-				}
-			}
-			if = { 
-				limit = {
 					SHX = { controls_state = 621 }
 				}
 				create_wargoal = {
@@ -10336,7 +10279,7 @@ focus_tree = {
 				name = TUR_the_legacy_of_osmanli_donanmasi
 				bonus = 1.75
 				uses = 4
-				category = naval_gunnery_tech
+				category = naval_artillery
 			}
 		}
 	}
@@ -10359,7 +10302,7 @@ focus_tree = {
 				name = TUR_the_legacy_of_osmanli_donanmasi
 				bonus = 1.50
 				uses = 4
-				category = cl_tech
+				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = TUR_the_legacy_of_osmanli_donanmasi

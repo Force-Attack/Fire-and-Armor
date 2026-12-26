@@ -231,6 +231,9 @@ set_country_flag = monroe_doctrine
 
 	}
 
+	set_grand_doctrine = grand_battleplan
+	set_grand_doctrine = new_strategic_destruction
+
 set_grand_doctrine = grand_battleplan
 set_grand_doctrine = new_strategic_destruction
 

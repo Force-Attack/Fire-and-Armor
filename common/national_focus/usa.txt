@@ -269,727 +269,8 @@ focus_tree = {
 			USA_congress_small_opposition = yes #Making rushing alt USA a little harder in Rt56
 		}
 	}
-	focus = {
-		id = USA_desegregate_the_armed_forces
-		icon = GFX_Goal_USA_Desegregated_military
-		x = 0
-		y = 1
-		prerequisite = { focus = USA_militia_organization_act }
-		relative_position_id = USA_militia_organization_act
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-		}
-
-		
-		
-		
-		search_filters = {FOCUS_FILTER_MANPOWER}
-		completion_reward = {
-			add_ideas = USA_armed_forces_desegregation
-		}
-	}
 	
-	focus = {
-		id = USA_democratic_socialism
-		icon = GFX_goal_generic_red_freedom
-		x = 2
-		y = 1
-		prerequisite = { focus = USA_instill_party_propaganda }
-		relative_position_id = USA_instill_party_propaganda
-		mutually_exclusive = {
-			focus = USA_a_new_direction
-		}
-		cost = 10
 
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-			has_civil_war = no
-		}
-		
-		search_filters = {FOCUS_FILTER_POLITICAL}
-		completion_reward = {
-			#add_stability = 0.10
-			set_politics = { ruling_party = communism elections_allowed = yes } #good and nice communism has elections
-			add_popularity = { ideology = communism popularity = 0.25 }
-			set_cosmetic_tag = USA_Non_civil_war_communist_tag
-			hidden_effect = {
-				if = {
-					limit = {
-						has_war = no
-						has_country_flag = mtg_usa_civil_war_fascists_2
-						not = {
-							has_country_flag = mucwf4
-						}
-						NOT = {
-							country_exists = CSA
-						}
-					}
-					country_event = mtg_usa_civil_war_fascists.4
-				}
-			}
-		}
-	}
-	focus = {
-		id = USA_a_new_direction
-		icon = GFX_focus_SWE_refuge_for_revolutionaries
-		x = -2
-		y = 1
-		prerequisite = { focus = USA_instill_party_propaganda }
-		prerequisite = {
-			focus = USA_us_ussr_economic_cooperation
-		}
-		relative_position_id = USA_instill_party_propaganda
-		mutually_exclusive = {
-			focus = USA_democratic_socialism
-		}
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-			has_civil_war = no
-		}
-		
-		
-		
-		search_filters = {FOCUS_FILTER_POLITICAL}
-		completion_reward = {
-			add_country_leader_role = {
-				character = USA_gus_hall
-				promote_leader = yes
-				country_leader = {
-					ideology = marxism
-					expire = "1965.1.1.1"
-					traits = {
-						labor_leader
-					}
-				}
-			}
-			add_ideas = closed_economy
-			set_politics = { ruling_party = communism elections_allowed = yes } #good and nice communism has elections
-			add_popularity = { ideology = communism popularity = 0.25 }
-			set_cosmetic_tag = USA_Non_civil_war_communist_tag
-			hidden_effect = {
-				if = {
-					limit = {
-						has_war = no
-						has_country_flag = mtg_usa_civil_war_fascists_2
-						not = {
-							has_country_flag = mucwf4
-						}
-						NOT = {
-							country_exists = CSA
-						}
-					}
-					country_event = mtg_usa_civil_war_fascists.4
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = USA_scientist_haven_commie
-		icon = GFX_goal_research_silver
-		prerequisite = { focus = USA_a_new_direction focus = USA_democratic_socialism }
-		x = -2
-		y = 1
-		relative_position_id = USA_a_new_direction
-		cost = 10
-		#ai_will_do = {
-		#	factor = 1
-		#}
-
-		available_if_capitulated = yes
-		available = {
-			
-		}
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			add_research_slot = 1
-			if = {
-				limit = {
-					has_idea = rt56_rushed_r_n_d
-				}
-				remove_ideas = rt56_rushed_r_n_d
-			}
-		}
-	}
-	focus = {
-		id = USA_manhattan_project_commie
-		icon = GFX_goal_generic_nuclear_energy
-		prerequisite = { focus = USA_scientist_haven_commie }
-		
-		x = 0
-		y = 1
-		relative_position_id = USA_scientist_haven_commie
-		cost = 10
-		#ai_will_do = {
-		#	factor = 1
-		#}
-
-		available_if_capitulated = yes
-
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			add_tech_bonus = {
-				name = USA_manhattan_project
-				bonus = 1.0
-				uses = 2
-				category = nuclear
-			}
-			random_owned_controlled_state = {
-				prioritize = { 368 }
-				limit = {
-					is_core_of = ROOT
-					free_building_slots = {
-						building = arms_factory
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				set_state_flag = USA_manhattan_project
-				add_dynamic_modifier = { modifier = r56_the_project }
-			}
-			random_owned_controlled_state = {
-				prioritize = { 376 }
-				limit = {
-					is_core_of = ROOT
-					free_building_slots = {
-						building = arms_factory
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				set_state_flag = USA_manhattan_project
-				add_dynamic_modifier = { modifier = r56_the_project } 
-			}
-		}
-	}
-	focus = {
-		id = USA_strategic_nationalizations
-		icon = GFX_focus_generic_workers
-		x = -2
-		y = 2
-		prerequisite = { focus = USA_democratic_socialism focus = USA_a_new_direction }
-		relative_position_id =  USA_democratic_socialism
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-		
-		search_filters = {FOCUS_FILTER_POLITICAL}
-		completion_reward = {
-			if = {
-				limit = {
-					has_completed_focus = USA_a_new_direction
-				}
-				add_ideas = USA_empowered_unions_of_america
-			}
-			else = {
-				add_ideas = USA_democratic_socialism_promises
-			}
-		}
-	}
-	focus = {
-		id = USA_communist_war_economy
-		icon = GFX_focus_generic_reorient_production
-		x = 0
-		y = 2
-		prerequisite = { focus = USA_strategic_nationalizations }
-		relative_position_id =  USA_strategic_nationalizations
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-		available = {
-			has_war_support > 0.50
-		}
-		search_filters = {FOCUS_FILTER_POLITICAL}
-		completion_reward = {
-			#add_ideas = american_commune_economy_starting
-			#unlock_decision_category_tooltip = USA_american_commune_economy_decision_category
-			if = {
-				limit = {
-					NOT = { has_idea = war_economy }
-					NOT = { has_idea = tot_economic_mobilisation }
-				}
-				add_ideas = war_economy
-			}
-			else_if = {
-				limit = {
-					Or = {
-						has_idea = war_economy
-						has_idea = tot_economic_mobilisation
-					}
-				}
-				add_political_power = 100
-			}
-			random_owned_controlled_state = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = arms_factory
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			random_owned_controlled_state = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = arms_factory
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-	focus = {
-		id = USA_end_monarchism
-		icon = GFX_focus_rom_abdicate
-		x = -1
-		y = 1
-		prerequisite = { focus = USA_a_new_direction focus = USA_democratic_socialism }
-		relative_position_id = USA_democratic_socialism 
-		cost = 10
-	
-		ai_will_do = {
-			factor = 1
-		}
-	
-		available = {
-			communism > 0.3
-		}
-	
-		
-		
-		
-	
-		complete_tooltip = {
-	
-		}
-	
-		completion_reward = {
-			if = {
-				limit = {
-					ENG = {
-						not = { has_government = communism }
-						not = { is_in_faction_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					target = ENG
-					type = topple_government
-					expire = 0
-				}
-			}
-			if = {
-				limit = {
-					GER = {
-						OR = {
-							has_completed_focus = GER_secure_the_new_state_r56
-						}
-						not = { is_in_faction_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					target = GER
-					type = topple_government
-					expire = 0
-				}
-			}
-			if = {
-				limit = {
-					PRE = {
-						exists = yes
-						not = { is_in_faction_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					target = PRE
-					type = topple_government
-					expire = 0
-				}
-			}			
-			if = {
-				limit = {
-					HUN = {
-						has_cosmetic_tag = HUN_EMPIRE
-						not = { is_in_faction_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					target = HUN
-					type = topple_government
-					expire = 0
-				}
-			}
-			if = {
-				limit = {
-					JAP = {
-						not = { has_government = communism }
-						not = { has_government = democratic }
-						not = { is_in_faction_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					target = JAP
-					expire = 0
-					type = topple_government
-				}
-			}
-			if = {
-				limit = {
-					MAN = {
-						has_completed_focus = MAN_independence_war
-						not = { is_in_faction_with = ROOT }
-					}
-				}
-				create_wargoal = {
-					target = MAN
-					expire = 0
-					type = topple_government
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-	}
-	focus = {
-		id = USA_shatter_the_empires
-		icon = GFX_goal_tfv_saf_anti_colonialist_crusade
-		x = 0
-		y = 2
-		prerequisite = { focus = USA_end_monarchism }
-		relative_position_id = USA_end_monarchism
-		cost = 10
-	
-		ai_will_do = {
-			factor = 1
-		}
-	
-		available = {
-			OR = {
-				ENG = {
-					exists = yes
-					not = { has_war_with = ROOT }
-					not = { is_in_faction_with = ROOT }
-					not = { has_completed_focus = ENG_decolonization }
-				}
-				ITA = {
-					exists = yes
-					NOT = { has_war_with = ROOT }
-					NOT = { is_in_faction_with = ROOT }
-					if = {
-						limit = {
-							has_dlc = "By Blood Alone"
-						}
-						NOT = {
-							has_completed_focus = ITA_abolish_the_colonies
-							has_completed_focus = ITA_new_colonial_policies
-						}
-					}
-					any_state = {
-						is_controlled_by = ITA
-						NOT = { is_core_of = ITA }
-					}
-				}
-				FRA = {
-					exists = yes
-					not = { has_war_with = ROOT }
-					not = { is_in_faction_with = ROOT }
-					not = { has_completed_focus = FRA_vienot_agreement }
-					any_state = {
-						is_controlled_by = FRA
-						not = { is_core_of = FRA }
-					}
-				}
-				GER = {
-					exists = yes
-					not = { has_war_with = ROOT }
-					not = { is_in_faction_with = ROOT }
-					any_state = {
-						is_controlled_by = GER
-						not = { is_core_of = GER }
-					}
-				}
-			}
-		}
-	
-		
-		
-		
-	
-		completion_reward = {
-			if = {
-				limit = {
-					ENG = {
-						exists = yes
-						not = { has_war_with = ROOT }
-						not = { is_in_faction_with = ROOT }
-						not = { has_completed_focus = ENG_decolonization }
-					}
-				}
-				every_country = {
-					limit = {
-						OR = {
-							original_tag = ENG
-							is_subject_of = ENG
-						}
-					}
-					ROOT = {
-						create_wargoal = {
-							target = PREV
-							type = puppet_wargoal_focus
-							expire = 0
-						}
-					}
-				}
-			}
-			if = {
-				limit = {
-					ITA = {
-						exists = yes
-						not = { has_war_with = ROOT }
-						not = { is_in_faction_with = ROOT }
-						any_state = {
-							is_controlled_by = ITA
-							not = { is_core_of = ITA }
-						}
-					}
-				}
-				every_country = {
-					limit = {
-						OR = {
-							original_tag = ITA
-							is_subject_of = ITA
-						}
-					}
-					ROOT = {
-						create_wargoal = {
-							target = PREV
-							type = puppet_wargoal_focus
-							expire = 0
-						}
-					}
-				}
-			}
-			if = {
-				limit = {
-					FRA = {
-						exists = yes
-						not = { has_war_with = ROOT }
-						not = { is_in_faction_with = ROOT }
-						not = { has_completed_focus = FRA_vienot_agreement }
-						any_state = {
-							is_controlled_by = FRA
-							not = { is_core_of = FRA }
-						}
-					}
-				}
-				every_country = {
-					limit = {
-						OR = {
-							original_tag = FRA
-							is_subject_of = FRA
-						}
-					}
-					ROOT = {
-						create_wargoal = {
-							target = PREV
-							type = puppet_wargoal_focus
-							expire = 0
-						}
-					}
-				}
-			}
-			if = {
-				limit = {
-					GER = {
-						exists = yes
-						not = { has_war_with = ROOT }
-						not = { is_in_faction_with = ROOT }
-						any_state = {
-							is_controlled_by = GER
-							not = { is_core_of = GER }
-						}
-					}
-				}
-				every_country = {
-					limit = {
-						OR = {
-							original_tag = GER
-							is_subject_of = GER
-						}
-					}
-					ROOT = {
-						create_wargoal = {
-							target = PREV
-							type = puppet_wargoal_focus
-							expire = 0
-						}
-					}
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-	}
-	focus = {
-		id = USA_pacific_decolonisation
-		icon = GFX_goal_generic_national_unity
-		x = -3
-		y = 1
-		prerequisite = { focus = USA_democratic_socialism focus = USA_a_new_direction }
-		relative_position_id = USA_democratic_socialism
-		cost = 10
-	
-		ai_will_do = {
-			factor = 1
-		}
-	
-		
-		
-		
-	
-		
-	
-		completion_reward = {
-			if = {
-				limit = {
-					INS = {
-						exists = yes
-						is_subject = yes
-					}
-				}
-				create_wargoal = {
-					target = INS
-					expire = 0
-					type = puppet_wargoal_focus
-				}
-			}
-			if = {
-				limit = { 
-					523 = {
-						not = {
-							is_owned_by = PNG #already decolonized
-						}	
-					}
-				}
-				523 = {
-					OWNER = {
-						ROOT = {
-							create_wargoal = {
-								target = PREV
-								type = take_state
-								expire = 0
-								generator = { 523 }
-							}
-						}
-					}
-				}
-			}
-		}
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-	}
-	focus = {
-		id = USA_full_desegregation
-		icon = GFX_Goal_USA_desegregation
-		x = 0
-		y = 1
-		prerequisite = { focus = USA_desegregate_the_armed_forces }
-		relative_position_id = USA_desegregate_the_armed_forces
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-			
-		}
-		
-		search_filters = {FOCUS_FILTER_MANPOWER FOCUS_FILTER_USA_CONGRESS}
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = USA_armed_forces_desegregation
-				add_idea = USA_full_desegregation
-			}
-			if = {
-				limit = {
-					NOT = {
-						has_country_flag = r56_USA_democratic_rebel_check
-					}
-				}
-				show_unit_leaders_tooltip = USA_benjamin_o_davis
-				#create_corps_commander = {
-				#	name = "Benjamin O. Davis"
-				#	gfx = GFX_r56_portrait_usa_benjamin_o_davis
-				#	traits = { career_officer old_guard cavalry_officer } 
-				#	id = 6298
-				#	skill = 3
-				#
-				#	attack_skill = 2
-				#	defense_skill = 1
-				#	planning_skill = 4
-				#	logistics_skill = 3
-				#}
-			}
-			if = {
-				limit = {
-					not = { has_government = communism }
-				}
-				USA_congress_large_opposition = yes
-			}
-			#if = {
-			#	limit = {
-			#		NOT = {
-			#			country_exists = CSA
-			#		}
-			#	}
-			#	if = {
-			#		limit = {
-			#			has_country_flag = mtg_usa_civil_war_fascists_1
-			#			not = { has_country_flag = mtg_usa_civil_war_fascists_2 }
-			#		}
-			#		country_event = mtg_usa_civil_war_fascists.2
-			#		custom_effect_tooltip = mtg_usa_civil_war_warning_tt
-			#	}
-			#	else_if = {
-			#		limit = { not = { has_country_flag = mtg_usa_civil_war_fascists_1 } }
-			#		country_event = mtg_usa_civil_war_fascists.1
-			#		custom_effect_tooltip = mtg_usa_civil_war_warning_tt
-			#	}				
-			#}
-
-		}
-	}
 	
 #  # #  # ###  ##  #  #     ###  ### ###  ###  ###  ## ### #  # ###  ##  ### ###  ##  #  # 
 #  # ## #  #  #  # ## #     #  # #   #  # #  # #   #   #   ## #  #  #  #  #   #  #  # ## # 
@@ -1186,31 +467,8 @@ focus_tree = {
 			USA_great_depression_level_down = yes
 		}
 	}
-	focus = {
-		id = USA_militia_organization_act
-		icon = GFX_focus_secret_rearmament
-		x = -4
-		y = 1
-		prerequisite = { focus = USA_guarantee_the_american_dream }
-		relative_position_id = USA_guarantee_the_american_dream
-		cost = 10
 
-		ai_will_do = {
-			factor = 1
-		}
 
-		available = {
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		
-		search_filters = {FOCUS_FILTER_USA_CONGRESS}
-		completion_reward = {
-			add_ideas = USA_militia_organization_act
-			USA_congress_small_opposition = yes
-		}
-	}
 	focus = {
 		id = USA_communal_property_act
 		icon = GFX_goal_generic_construct_civ_factory
@@ -1257,37 +515,6 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = USA_reintegration
-		icon = GFX_goal_generic_intelligence_exchange
-		x = 0
-		y = 1
-		prerequisite = { focus = USA_communal_property_act }
-		relative_position_id = USA_guarantee_the_american_dream
-		allow_branch = {
-			always = no
-		}
-		cost = 10
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-			OR = {
-				has_war_with = CSA
-				has_global_flag = USA_civil_war_fired
-			}
-		}
-
-		
-		
-		
-		search_filters = {FOCUS_FILTER_USA_CONGRESS}
-		completion_reward = {
-			unlock_decision_tooltip = { decision = USA_readmit_state show_effect_tooltip = yes }
-		}
-	}
-	focus = {
 		id = USA_guarantee_the_american_dream
 		icon = GFX_focus_usa_guarantee_the_american_dream
 		x = -4
@@ -1318,6 +545,162 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 100
 			USA_congress_large_opposition = yes
+		}
+	}
+
+	focus = {
+		id = USA_reintegration
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 0
+		y = 1
+		prerequisite = { focus = USA_communal_property_act }
+		relative_position_id = USA_guarantee_the_american_dream
+		allow_branch = {
+			always = no
+		}
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			OR = {
+				has_war_with = CSA
+				has_global_flag = USA_civil_war_fired
+			}
+		}
+
+		
+		
+		
+		search_filters = {FOCUS_FILTER_USA_CONGRESS}
+		completion_reward = {
+			unlock_decision_tooltip = { decision = USA_readmit_state show_effect_tooltip = yes }
+		}
+	}
+
+	focus = {
+		id = USA_militia_organization_act
+		icon = GFX_focus_secret_rearmament
+		x = -4
+		y = 1
+		prerequisite = { focus = USA_guarantee_the_american_dream }
+		relative_position_id = USA_guarantee_the_american_dream
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		
+		search_filters = {FOCUS_FILTER_USA_CONGRESS}
+		completion_reward = {
+			add_ideas = USA_militia_organization_act
+			USA_congress_small_opposition = yes
+		}
+	}
+
+	focus = {
+		id = USA_desegregate_the_armed_forces
+		icon = GFX_Goal_USA_Desegregated_military
+		x = 0
+		y = 1
+		prerequisite = { focus = USA_militia_organization_act }
+		relative_position_id = USA_militia_organization_act
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+
+		
+		
+		
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			add_ideas = USA_armed_forces_desegregation
+		}
+	}
+
+	focus = {
+		id = USA_full_desegregation
+		icon = GFX_Goal_USA_desegregation
+		x = 0
+		y = 1
+		prerequisite = { focus = USA_desegregate_the_armed_forces }
+		relative_position_id = USA_desegregate_the_armed_forces
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			
+		}
+		
+		search_filters = {FOCUS_FILTER_MANPOWER FOCUS_FILTER_USA_CONGRESS}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = USA_armed_forces_desegregation
+				add_idea = USA_full_desegregation
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = r56_USA_democratic_rebel_check
+					}
+				}
+				show_unit_leaders_tooltip = USA_benjamin_o_davis
+				#create_corps_commander = {
+				#	name = "Benjamin O. Davis"
+				#	gfx = GFX_r56_portrait_usa_benjamin_o_davis
+				#	traits = { career_officer old_guard cavalry_officer } 
+				#	id = 6298
+				#	skill = 3
+				#
+				#	attack_skill = 2
+				#	defense_skill = 1
+				#	planning_skill = 4
+				#	logistics_skill = 3
+				#}
+			}
+			if = {
+				limit = {
+					not = { has_government = communism }
+				}
+				USA_congress_large_opposition = yes
+			}
+			#if = {
+			#	limit = {
+			#		NOT = {
+			#			country_exists = CSA
+			#		}
+			#	}
+			#	if = {
+			#		limit = {
+			#			has_country_flag = mtg_usa_civil_war_fascists_1
+			#			not = { has_country_flag = mtg_usa_civil_war_fascists_2 }
+			#		}
+			#		country_event = mtg_usa_civil_war_fascists.2
+			#		custom_effect_tooltip = mtg_usa_civil_war_warning_tt
+			#	}
+			#	else_if = {
+			#		limit = { not = { has_country_flag = mtg_usa_civil_war_fascists_1 } }
+			#		country_event = mtg_usa_civil_war_fascists.1
+			#		custom_effect_tooltip = mtg_usa_civil_war_warning_tt
+			#	}				
+			#}
+
 		}
 	}
 #   #  ##  ###  ###      ##  ###   ##  #  # ###  
@@ -1506,6 +889,623 @@ focus = {
 	search_filters = { FOCUS_FILTER_TFV_AUTONOMY }
 }
 
+	focus = {
+		id = USA_a_new_direction
+		icon = GFX_focus_SWE_refuge_for_revolutionaries
+		x = -2
+		y = 1
+		prerequisite = { focus = USA_instill_party_propaganda }
+		prerequisite = {
+			focus = USA_us_ussr_economic_cooperation
+		}
+		relative_position_id = USA_instill_party_propaganda
+		mutually_exclusive = {
+			focus = USA_democratic_socialism
+		}
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_civil_war = no
+		}
+		
+		
+		
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_country_leader_role = {
+				character = USA_gus_hall
+				promote_leader = yes
+				country_leader = {
+					ideology = marxism
+					expire = "1965.1.1.1"
+					traits = {
+						labor_leader
+					}
+				}
+			}
+			add_ideas = closed_economy
+			set_politics = { ruling_party = communism elections_allowed = yes } #good and nice communism has elections
+			add_popularity = { ideology = communism popularity = 0.25 }
+			set_cosmetic_tag = USA_Non_civil_war_communist_tag
+			hidden_effect = {
+				if = {
+					limit = {
+						has_war = no
+						has_country_flag = mtg_usa_civil_war_fascists_2
+						not = {
+							has_country_flag = mucwf4
+						}
+						NOT = {
+							country_exists = CSA
+						}
+					}
+					country_event = mtg_usa_civil_war_fascists.4
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = USA_scientist_haven_commie
+		icon = GFX_goal_research_silver
+		prerequisite = { focus = USA_a_new_direction focus = USA_democratic_socialism }
+		x = -2
+		y = 1
+		relative_position_id = USA_a_new_direction
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+		available = {
+			
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_research_slot = 1
+			if = {
+				limit = {
+					has_idea = rt56_rushed_r_n_d
+				}
+				remove_ideas = rt56_rushed_r_n_d
+			}
+		}
+	}
+
+	focus = {
+		id = USA_manhattan_project_commie
+		icon = GFX_goal_generic_nuclear_energy
+		prerequisite = { focus = USA_scientist_haven_commie }
+		
+		x = 0
+		y = 1
+		relative_position_id = USA_scientist_haven_commie
+		cost = 10
+		#ai_will_do = {
+		#	factor = 1
+		#}
+
+		available_if_capitulated = yes
+
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			add_tech_bonus = {
+				name = USA_manhattan_project
+				bonus = 1.0
+				uses = 2
+				category = nuclear
+			}
+			random_owned_controlled_state = {
+				prioritize = { 368 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				set_state_flag = USA_manhattan_project
+				add_dynamic_modifier = { modifier = r56_the_project }
+			}
+			random_owned_controlled_state = {
+				prioritize = { 376 }
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				set_state_flag = USA_manhattan_project
+				add_dynamic_modifier = { modifier = r56_the_project } 
+			}
+		}
+	}
+
+	focus = {
+		id = USA_democratic_socialism
+		icon = GFX_goal_generic_red_freedom
+		x = 2
+		y = 1
+		prerequisite = { focus = USA_instill_party_propaganda }
+		relative_position_id = USA_instill_party_propaganda
+		mutually_exclusive = {
+			focus = USA_a_new_direction
+		}
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			has_civil_war = no
+		}
+		
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			#add_stability = 0.10
+			set_politics = { ruling_party = communism elections_allowed = yes } #good and nice communism has elections
+			add_popularity = { ideology = communism popularity = 0.25 }
+			set_cosmetic_tag = USA_Non_civil_war_communist_tag
+			hidden_effect = {
+				if = {
+					limit = {
+						has_war = no
+						has_country_flag = mtg_usa_civil_war_fascists_2
+						not = {
+							has_country_flag = mucwf4
+						}
+						NOT = {
+							country_exists = CSA
+						}
+					}
+					country_event = mtg_usa_civil_war_fascists.4
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = USA_pacific_decolonisation
+		icon = GFX_goal_generic_national_unity
+		x = -3
+		y = 1
+		prerequisite = { focus = USA_democratic_socialism focus = USA_a_new_direction }
+		relative_position_id = USA_democratic_socialism
+		cost = 10
+	
+		ai_will_do = {
+			factor = 1
+		}
+	
+		
+		
+		
+	
+		
+	
+		completion_reward = {
+			if = {
+				limit = {
+					INS = {
+						exists = yes
+						is_subject = yes
+					}
+				}
+				create_wargoal = {
+					target = INS
+					expire = 0
+					type = puppet_wargoal_focus
+				}
+			}
+			if = {
+				limit = { 
+					523 = {
+						not = {
+							is_owned_by = PNG #already decolonized
+						}	
+					}
+				}
+				523 = {
+					OWNER = {
+						ROOT = {
+							create_wargoal = {
+								target = PREV
+								type = take_state
+								expire = 0
+								generator = { 523 }
+							}
+						}
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = USA_end_monarchism
+		icon = GFX_focus_rom_abdicate
+		x = -1
+		y = 1
+		prerequisite = { focus = USA_a_new_direction focus = USA_democratic_socialism }
+		relative_position_id = USA_democratic_socialism 
+		cost = 10
+	
+		ai_will_do = {
+			factor = 1
+		}
+	
+		available = {
+			communism > 0.3
+		}
+	
+		
+		
+		
+	
+		complete_tooltip = {
+	
+		}
+	
+		completion_reward = {
+			if = {
+				limit = {
+					ENG = {
+						not = { has_government = communism }
+						not = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+					target = ENG
+					type = topple_government
+					expire = 0
+				}
+			}
+			if = {
+				limit = {
+					PRE = {
+						exists = yes
+						not = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+					target = PRE
+					type = topple_government
+					expire = 0
+				}
+			}			
+			if = {
+				limit = {
+					HUN = {
+						has_cosmetic_tag = HUN_EMPIRE
+						not = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+					target = HUN
+					type = topple_government
+					expire = 0
+				}
+			}
+			if = {
+				limit = {
+					JAP = {
+						not = { has_government = communism }
+						not = { has_government = democratic }
+						not = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+					target = JAP
+					expire = 0
+					type = topple_government
+				}
+			}
+			if = {
+				limit = {
+					MAN = {
+						has_completed_focus = MAN_independence_war
+						not = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+					target = MAN
+					expire = 0
+					type = topple_government
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = USA_shatter_the_empires
+		icon = GFX_goal_tfv_saf_anti_colonialist_crusade
+		x = 0
+		y = 2
+		prerequisite = { focus = USA_end_monarchism }
+		relative_position_id = USA_end_monarchism
+		cost = 10
+	
+		ai_will_do = {
+			factor = 1
+		}
+	
+		available = {
+			OR = {
+				ENG = {
+					exists = yes
+					not = { has_war_with = ROOT }
+					not = { is_in_faction_with = ROOT }
+					not = { has_completed_focus = ENG_decolonization }
+				}
+				ITA = {
+					exists = yes
+					NOT = { has_war_with = ROOT }
+					NOT = { is_in_faction_with = ROOT }
+					if = {
+						limit = {
+							has_dlc = "By Blood Alone"
+						}
+						NOT = {
+							has_completed_focus = ITA_abolish_the_colonies
+							has_completed_focus = ITA_new_colonial_policies
+						}
+					}
+					any_state = {
+						is_controlled_by = ITA
+						NOT = { is_core_of = ITA }
+					}
+				}
+				FRA = {
+					exists = yes
+					not = { has_war_with = ROOT }
+					not = { is_in_faction_with = ROOT }
+					not = { has_completed_focus = FRA_vienot_agreement }
+					any_state = {
+						is_controlled_by = FRA
+						not = { is_core_of = FRA }
+					}
+				}
+				GER = {
+					exists = yes
+					not = { has_war_with = ROOT }
+					not = { is_in_faction_with = ROOT }
+					any_state = {
+						is_controlled_by = GER
+						not = { is_core_of = GER }
+					}
+				}
+			}
+		}
+	
+		
+		
+		
+	
+		completion_reward = {
+			if = {
+				limit = {
+					ENG = {
+						exists = yes
+						not = { has_war_with = ROOT }
+						not = { is_in_faction_with = ROOT }
+						not = { has_completed_focus = ENG_decolonization }
+					}
+				}
+				every_country = {
+					limit = {
+						OR = {
+							original_tag = ENG
+							is_subject_of = ENG
+						}
+					}
+					ROOT = {
+						create_wargoal = {
+							target = PREV
+							type = puppet_wargoal_focus
+							expire = 0
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					ITA = {
+						exists = yes
+						not = { has_war_with = ROOT }
+						not = { is_in_faction_with = ROOT }
+						any_state = {
+							is_controlled_by = ITA
+							not = { is_core_of = ITA }
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						OR = {
+							original_tag = ITA
+							is_subject_of = ITA
+						}
+					}
+					ROOT = {
+						create_wargoal = {
+							target = PREV
+							type = puppet_wargoal_focus
+							expire = 0
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					FRA = {
+						exists = yes
+						not = { has_war_with = ROOT }
+						not = { is_in_faction_with = ROOT }
+						not = { has_completed_focus = FRA_vienot_agreement }
+						any_state = {
+							is_controlled_by = FRA
+							not = { is_core_of = FRA }
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						OR = {
+							original_tag = FRA
+							is_subject_of = FRA
+						}
+					}
+					ROOT = {
+						create_wargoal = {
+							target = PREV
+							type = puppet_wargoal_focus
+							expire = 0
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					GER = {
+						exists = yes
+						not = { has_war_with = ROOT }
+						not = { is_in_faction_with = ROOT }
+						any_state = {
+							is_controlled_by = GER
+							not = { is_core_of = GER }
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						OR = {
+							original_tag = GER
+							is_subject_of = GER
+						}
+					}
+					ROOT = {
+						create_wargoal = {
+							target = PREV
+							type = puppet_wargoal_focus
+							expire = 0
+						}
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = USA_strategic_nationalizations
+		icon = GFX_focus_generic_workers
+		x = -2
+		y = 2
+		prerequisite = { focus = USA_democratic_socialism focus = USA_a_new_direction }
+		relative_position_id =  USA_democratic_socialism
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+		
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			if = {
+				limit = {
+					has_completed_focus = USA_a_new_direction
+				}
+				add_ideas = USA_empowered_unions_of_america
+			}
+			else = {
+				add_ideas = USA_democratic_socialism_promises
+			}
+		}
+	}
+
+	focus = {
+		id = USA_communist_war_economy
+		icon = GFX_focus_generic_reorient_production
+		x = 0
+		y = 2
+		prerequisite = { focus = USA_strategic_nationalizations }
+		relative_position_id =  USA_strategic_nationalizations
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war_support > 0.50
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			#add_ideas = american_commune_economy_starting
+			#unlock_decision_category_tooltip = USA_american_commune_economy_decision_category
+			if = {
+				limit = {
+					NOT = { has_idea = war_economy }
+					NOT = { has_idea = tot_economic_mobilisation }
+				}
+				add_ideas = war_economy
+			}
+			else_if = {
+				limit = {
+					Or = {
+						has_idea = war_economy
+						has_idea = tot_economic_mobilisation
+					}
+				}
+				add_political_power = 100
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
 #	#   # ## #  
 #   # #  # #  # 
 # # # ###  #### 
@@ -1579,14 +1579,6 @@ focus = {
 			USA_great_depression_level_down = yes
 			USA_congress_medium_opposition = yes
 			unlock_decision_tooltip = { decision = USA_pay_farm_subsidies show_effect_tooltip = yes }
-			if = {
-				limit = {
-					ROOT = {
-						has_war = no
-					}
-				}
-				activate_mission = USA_population_migration_mission_0 
-			}
 			
 			set_country_flag = USA_new_legislation_drafed_flag #Used to unlock the next focus
 		}
@@ -2299,153 +2291,6 @@ focus = {
 		}
 	}
 	focus = {
-		id = USA_office_of_strategic_services
-		icon = GFX_goal_USA_oss
-		prerequisite = {  focus = USA_arsenal_of_democracy }
-		available = {
-			
-		}
-		x = -2
-		y = 1
-		relative_position_id = USA_arsenal_of_democracy
-		cost = 10
-		ai_will_do = {
-			factor = 1
-		}
-		available_if_capitulated = yes
-		search_filters = {FOCUS_FILTER_RESEARCH FOCUS_FILTER_ESPIONAGE }
-		completion_reward = {
-			if = {
-				limit = {
-					NOT = {
-						has_dlc = "La Resistance"
-					}
-				}
-				add_ideas = office_of_strategic_services
-			}
-			else = {
-				if = {
-					limit = {
-						NOT = {
-							has_intelligence_agency = yes
-						}
-					}
-					create_intelligence_agency = yes				
-				}				
-				add_ideas = office_of_strategic_services_lar
-				create_operative_leader = {
-					name = "Virginia Hall"
-					GFX = GFX_portrait_virginia_hall
-					traits = { operative_demolition_expert }
-					bypass_recruitment = no
-					available_to_spy_master = yes
-					female = yes
-					nationalities = { USA }
-				}				
-			}
-		}
-	}
-	focus = {
-		id = USA_black_chamber
-		icon = GFX_goal_CAN_CAMP_X
-		prerequisite = { focus = USA_focus_on_europe focus = USA_focus_on_asia }
-		prerequisite = { focus = USA_office_of_strategic_services }
-		available = { }
-		x = -2
-		y = 1
-		relative_position_id = USA_office_of_strategic_services
-		cost = 10
-		ai_will_do = {
-			factor = 1
-		}
-		search_filters = {FOCUS_FILTER_RESEARCH FOCUS_FILTER_ESPIONAGE }
-		completion_reward = {
-			if = {
-				limit = {
-					NOT = {
-						has_dlc = "La Resistance"
-					}
-				}
-				add_tech_bonus = {
-					name = USA_black_chamber
-					bonus = 1.0
-					uses = 2
-					category = encryption_tech
-					category = decryption_tech
-				}
-			}
-			else = {
-				add_ideas = USA_black_chamber
-			}
-		}
-		
-	}
-	focus = {
-		id = USA_magic
-		icon = GFX_goal_generic_radar
-		x = 0
-		y = 1
-		prerequisite = { focus = USA_office_of_strategic_services }
-		relative_position_id = USA_office_of_strategic_services
-		cost = 5
-
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas = USA_magic
-		}
-	}
-	focus = {
-		id = USA_expand_unoffical_operations
-		icon = GFX_goal_generic_intelligence_exchange
-		cost = 5
-		prerequisite = {
-			focus = USA_office_of_strategic_services
-		}		
-		allow_branch = {
-			has_dlc = "La Resistance"
-		}		
-		relative_position_id = USA_office_of_strategic_services
-		x = -1
-		y = 2
-		ai_will_do = {
-			factor = 10
-			modifier = {
-				is_historical_focus_on = yes
-				factor = 0.5
-			}
-		}
-		available = {
-			has_intelligence_agency = yes
-		}
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = office_of_strategic_services_lar
-				add_idea = ENG_special_operations_executive_idea_lar
-			}
-			create_operative_leader = {
-				name = "Stephanie Rader"
-				portrait_path = gfx/leaders/Europe/portrait_europe_generic_operative_female_12.dds 
-				traits = { operative_demolition_expert }
-				bypass_recruitment = no
-				available_to_spy_master = yes
-				female = yes
-				nationalities = { USA POL }
-			}
-			create_operative_leader = {
-				name = "Helias Doundoulakis"
-				portrait_path = gfx/leaders/Europe/portrait_europe_generic_operative_male_5.dds 
-				traits = { operative_demolition_expert }
-				bypass_recruitment = no
-				available_to_spy_master = yes
-				nationalities = { USA GRE }
-			}						
-
-		}
-		search_filters = { FOCUS_FILTER_ESPIONAGE }
-	}
-	focus = {
 		id = USA_neutrality_act
 		icon = GFX_goal_generic_peaceful_diplomacy
 		x = 2
@@ -2932,6 +2777,157 @@ focus = {
 			play_arsenal_of_democracy_effect = yes
 		}
 	}
+
+	focus = {
+		id = USA_office_of_strategic_services
+		icon = GFX_goal_USA_oss
+		prerequisite = {  focus = USA_arsenal_of_democracy }
+		available = {
+			
+		}
+		x = -2
+		y = 1
+		relative_position_id = USA_arsenal_of_democracy
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH FOCUS_FILTER_ESPIONAGE }
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = {
+						has_dlc = "La Resistance"
+					}
+				}
+				add_ideas = office_of_strategic_services
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = {
+							has_intelligence_agency = yes
+						}
+					}
+					create_intelligence_agency = yes				
+				}				
+				add_ideas = office_of_strategic_services_lar
+				create_operative_leader = {
+					name = "Virginia Hall"
+					GFX = GFX_portrait_virginia_hall
+					traits = { operative_demolition_expert }
+					bypass_recruitment = no
+					available_to_spy_master = yes
+					female = yes
+					nationalities = { USA }
+				}				
+			}
+		}
+	}
+
+	focus = {
+		id = USA_expand_unoffical_operations
+		icon = GFX_goal_generic_intelligence_exchange
+		cost = 5
+		prerequisite = {
+			focus = USA_office_of_strategic_services
+		}		
+		allow_branch = {
+			has_dlc = "La Resistance"
+		}		
+		relative_position_id = USA_office_of_strategic_services
+		x = -1
+		y = 2
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0.5
+			}
+		}
+		available = {
+			has_intelligence_agency = yes
+		}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = office_of_strategic_services_lar
+				add_idea = ENG_special_operations_executive_idea_lar
+			}
+			create_operative_leader = {
+				name = "Stephanie Rader"
+				portrait_path = gfx/leaders/Europe/portrait_europe_generic_operative_female_12.dds 
+				traits = { operative_demolition_expert }
+				bypass_recruitment = no
+				available_to_spy_master = yes
+				female = yes
+				nationalities = { USA POL }
+			}
+			create_operative_leader = {
+				name = "Helias Doundoulakis"
+				portrait_path = gfx/leaders/Europe/portrait_europe_generic_operative_male_5.dds 
+				traits = { operative_demolition_expert }
+				bypass_recruitment = no
+				available_to_spy_master = yes
+				nationalities = { USA GRE }
+			}						
+
+		}
+		search_filters = { FOCUS_FILTER_ESPIONAGE }
+	}
+
+	focus = {
+		id = USA_magic
+		icon = GFX_goal_generic_radar
+		x = 0
+		y = 1
+		prerequisite = { focus = USA_office_of_strategic_services }
+		relative_position_id = USA_office_of_strategic_services
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas = USA_magic
+		}
+	}
+
+	focus = {
+		id = USA_black_chamber
+		icon = GFX_goal_CAN_CAMP_X
+		prerequisite = { focus = USA_focus_on_europe focus = USA_focus_on_asia }
+		prerequisite = { focus = USA_office_of_strategic_services }
+		available = { }
+		x = -2
+		y = 1
+		relative_position_id = USA_office_of_strategic_services
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH FOCUS_FILTER_ESPIONAGE }
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = {
+						has_dlc = "La Resistance"
+					}
+				}
+				add_tech_bonus = {
+					name = USA_black_chamber
+					bonus = 1.0
+					uses = 2
+					category = encryption_tech
+					category = decryption_tech
+				}
+			}
+			else = {
+				add_ideas = USA_black_chamber
+			}
+		}
+		
+	}
 	focus = {
 		id = USA_the_giant_wakes
 		icon = GFX_focus_generic_the_giant_wakes
@@ -3331,7 +3327,6 @@ focus = {
 					free_building_slots = {
 						building = infrastructure
 						size > 2
-						include_locked = yes
 					}
 					OR = {
 						region = 117
@@ -3353,7 +3348,6 @@ focus = {
 					free_building_slots = {
 						building = infrastructure
 						size > 2
-						include_locked = yes
 					}
 					OR = {
 						region = 117
@@ -4388,41 +4382,9 @@ focus = {
 					exists = yes
 					has_government = communism
 				}
-				NKR = {
-					exists = yes
-					OR = {
-						has_government = communism
-						has_government = fascism
-					}
-				}
 			}
 		}
 
-		bypass = {
-			AND = {
-				OR = {
-					KOR = {
-						exists = yes
-						has_government = democratic
-					}
-					KOR = {
-						exists = yes
-						has_government = fascism
-						is_puppet = no
-					}
-				}
-				OR = {
-					NKR = {
-						exists = yes
-						has_government = democratic
-					}
-					NKR = {
-						exists = yes
-						has_government = neutrality
-					}
-				}
-			}
-		}
 
 		
 		
@@ -4437,12 +4399,6 @@ focus = {
 			add_political_power = -80
 			KOR = {
 				add_ideas = SOV_civil_war_ignited
-			}
-			KOR = {
-				declare_war_on = {
-				target = NKR
-				type = annex_everything
-				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -4529,23 +4485,14 @@ focus = {
 					is_puppet = no
 					NOT = { has_government = democratic }
 				}
-				FRI = {
-					exists = yes
-					is_puppet = no
-					NOT = { has_government = democratic }
-				}
 			}
 		}
 
 		bypass = {
 			OR = {
 				has_war_with = VIN
-				has_war_with = FRI
 				AND = {
 					VIN = {
-						exists = no
-					}
-					FRI = {
 						exists = no
 					}
 				}
@@ -4575,20 +4522,6 @@ focus = {
 					target = VIN
 				}
 				USA_congress_medium_support = yes
-			}
-			if = {
-				limit = {
-					FRI = {
-						exists = yes
-						is_puppet = no
-						NOT = { has_government = democratic }
-					}
-				}
-				create_wargoal = {
-					type = topple_government
-					target = FRI
-				}
-				USA_congress_small_support = yes
 			}
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -5806,14 +5739,6 @@ focus = {
 			else = {
 				USA_congress_medium_opposition = yes
 			}
-			if = {
-				limit = {
-					ROOT = {
-						has_war = no
-					}
-				}
-				activate_mission = USA_population_migration_mission_0 
-			}
 		}
 	}
 	focus = {
@@ -6341,7 +6266,7 @@ focus = {
 		x = -1
 		y = 1
 		prerequisite = { focus = USA_national_employment_strategy }
-		mutually_exclusive = { focus = USA_cult_of_washington }
+		mutually_exclusive = { focus = USA_cult_of_washington focus = USA_an_american_reich }
 		relative_position_id = USA_national_employment_strategy
 		cost = 5
 
@@ -6385,7 +6310,7 @@ focus = {
 		x = 1
 		y = 1
 		prerequisite = { focus = USA_national_employment_strategy }
-		mutually_exclusive = { focus = USA_honor_the_confederacy }
+		mutually_exclusive = { focus = USA_honor_the_confederacy focus = USA_an_american_reich }
 		relative_position_id = USA_national_employment_strategy
 		cost = 5
 
@@ -9944,14 +9869,16 @@ focus = {
 					name = industrial_bonus
 					bonus = 1
 					uses = 1
-					category = naval_armor_tech
+					category = naval_armor
 				}
 
 				add_tech_bonus = {
 					name = SPR_navy_modernization
 					bonus = 1
 					uses = 1
-					category = damage_control_tech
+					technology = damage_control_1
+					technology = damage_control_2
+					technology = damage_control_3
 				}										
 								
 				add_tech_bonus = {
@@ -10169,7 +10096,9 @@ focus = {
 					name = SPR_navy_modernization
 					bonus = 1
 					uses = 2
-					category = damage_control_tech
+					technology = damage_control_1
+					technology = damage_control_2
+					technology = damage_control_3
 				}											
 			}			
 		}
@@ -10220,7 +10149,7 @@ focus = {
 				name = USA_bureau_of_aeronautics
 				bonus = 1
 				uses = 1
-				category = maritime
+				category = cat_maritime_patrol
 			}			
 		}
 	}
@@ -10447,7 +10376,7 @@ focus = {
 					}
 					else_if = {
 						limit = {
-							has_tech = decimetric_radar
+							has_tech = cavity_magnatron
 						}
 						create_equipment_variant = {
 							name = "M3A1 Satan"
@@ -10562,7 +10491,7 @@ focus = {
 						}
 						else_if = {
 							limit = {
-								has_tech = decimetric_radar
+								has_tech = cavity_magnatron
 							}
 							create_equipment_variant = {
 								name = "M4 Zippo"
@@ -10665,7 +10594,7 @@ focus = {
 						}
 						else_if = {
 							limit = {
-								has_tech = decimetric_radar
+								has_tech = cavity_magnatron
 							}
 							create_equipment_variant = {
 								name = "M4 Zippo"

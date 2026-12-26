@@ -61,14 +61,14 @@ focus_tree = {
 			factor = 10
 		}
 		available = {
-			is_ai = NO
+			is_ai = no
 		}
 		x = 11
 		y = -1
 			completion_reward = {
 					custom_effect_tooltip = SIA_second_siamese_revolution_tooltip
 					SIA = {
-							country_event = siam.1
+							country_event = r56_siam.1
 						}
 				}
 
@@ -532,9 +532,6 @@ focus_tree = {
 		icon = GFX_goal_generic_dictatorship_of_proletariat
 		cost = 5
 		prerequisite = {
-			focus = SIA_disturb_indochina
-		}
-		prerequisite = {
 			focus = SIA_revolutionnary_women
 		}
 		x = 6
@@ -658,9 +655,6 @@ focus_tree = {
 		id = SIA_boom_in_foreign_investments
 		icon = GFX_goal_generic_gold_money
 		cost = 10
-		prerequisite = {
-			focus = SIA_negotiations_with_france
-		}
 		prerequisite = {
 			focus = SIA_opening_the_economy
 		}
@@ -825,7 +819,7 @@ focus_tree = {
 		y = 4
 			completion_reward = {
 					ROOT = {
-							country_event = siam.14
+							country_event = r56_siam.14
 						}
 				}
 
@@ -928,7 +922,7 @@ focus_tree = {
 		y = -1
 			completion_reward = {
 					SIA = {
-							country_event = siam.10
+							country_event = r56_siam.10
 						}
 				}
 
@@ -946,7 +940,7 @@ focus_tree = {
 		relative_position_id = SIA_the_monarchist_cause
 			completion_reward = {
 					SIA = {
-							country_event = siam.12
+							country_event = r56_siam.12
 						}
 				}
 
@@ -1140,7 +1134,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SIA_restore_rama_vii
 			completion_reward = {
-					289 = {
+					1076 = {
 						add_extra_state_shared_building_slots = 2
 							add_building_construction = {
 								type = industrial_complex
@@ -1251,24 +1245,6 @@ focus_tree = {
 
 	}
 
-	focus = {
-		id = SIA_a_better_kingdom
-		icon = GFX_goal_siam_monarchy
-		cost = 5
-		prerequisite = {
-			focus = SIA_advance_arty
-		}
-		prerequisite = {
-			focus = SIA_attrition_warfare
-		}
-		x = 1
-		y = 1
-		relative_position_id = SIA_advance_arty
-			completion_reward = {
-					add_ideas = SIA_a_better_kingdom
-				}
-
-	}
 
 	# END OF MONARCHIST RESTORATION PATH
 
@@ -1285,7 +1261,7 @@ focus_tree = {
 			focus = SIA_second_siamese_revolution
 		}
 		available = {
-			is_ai = NO
+			is_ai = no
 		}
 		ai_will_do = {
 			factor = 10
@@ -1329,7 +1305,7 @@ focus_tree = {
 		relative_position_id = SIA_consolidate_Khana_Ratsadon
 			completion_reward = {
 					SIA = {
-							country_event = siam.13
+							country_event = r56_siam.13
 						}
 				}
 
@@ -1351,7 +1327,7 @@ focus_tree = {
 			completion_reward = {
 					
 					SIA = {
-							country_event = siam.18
+							country_event = r56_siam.18
 						}
 				}
 
@@ -1442,7 +1418,7 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				prioritize = {
-					289
+					1076
 				}
 				limit = {
 					free_building_slots = {
@@ -1783,7 +1759,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SIA_end_the_depression
 		completion_reward = {
-			289 = {
+			1076 = {
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
@@ -1890,7 +1866,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SIA_end_the_depression
 			completion_reward = {
-					289 = {
+					1076 = {
 							add_building_construction = {
 									type = infrastructure
 									level = 2
@@ -2690,7 +2666,6 @@ focus_tree = {
 							bonus = 1.0
 							ahead_reduction = 2
 							uses = 2
-							category = cl_tech
 							category = ca_tech
 						}
 				}
@@ -2997,7 +2972,7 @@ focus_tree = {
 		x = -1
 		y = 1
 			completion_reward = {
-					289 = {
+					1076 = {
 						set_state_category = megalopolis
 						add_building_construction = {
 							type = infrastructure
@@ -3038,7 +3013,7 @@ focus_tree = {
 		x = 1
 		y = 1
 			completion_reward = {
-			unlock_military_industrial_organization_tooltip = mio:SIA_raider_ship_organization
+			unlock_military_industrial_organization_tooltip = mio:generic_raider_ship_organization
 				}
 				search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -3056,7 +3031,7 @@ focus_tree = {
 		x = -1
 		y = 1
 			completion_reward = {
-				unlock_military_industrial_organization_tooltip = mio:SIA_task_force_ship_organization
+				unlock_military_industrial_organization_tooltip = mio:generic_task_force_ship_organization
 				}
 				search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -3471,6 +3446,25 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SIA_a_better_kingdom
+		icon = GFX_goal_siam_monarchy
+		cost = 5
+		prerequisite = {
+			focus = SIA_advance_arty
+		}
+		prerequisite = {
+			focus = SIA_attrition_warfare
+		}
+		x = 1
+		y = 1
+		relative_position_id = SIA_advance_arty
+			completion_reward = {
+					add_ideas = SIA_a_better_kingdom
+				}
+
+	}
+
+	focus = {
 		id = SIA_human_wave_tactics
 		icon = GFX_goal_mass_assault
 		cost = 5
@@ -3805,7 +3799,7 @@ focus_tree = {
 
 		completion_reward = {
 			random_owned_controlled_state = {
-				prioritize = { 289 }
+				prioritize = { 1076 }
 				limit = {
 					free_building_slots = {
 						building = anti_air_building

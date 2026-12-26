@@ -4446,9 +4446,6 @@ formable_nations_timurids = {
 					add_core_of = ROOT
 				}
 			}
-			add_timed_idea = {
-				idea = SOA_formable_idea days = 365
-			}
 		}
 	}
 	formable_nations_world = {
@@ -6374,7 +6371,6 @@ formable_nations_timurids = {
 				original_tag = VIN
 				original_tag = CAM
 				original_tag = BRM
-				original_tag = FRI
 				has_global_flag = no_limit
 			}
 		}
@@ -6423,7 +6419,7 @@ formable_nations_timurids = {
 		icon = formable_nations_indochina
 		complete_effect = { capital_scope = { set_state_flag = formable_nations_old_capital }
 			set_cosmetic_tag = FORM_ICH
-			set_capital = { state = 289 }
+			set_capital = { state = 1076 }
 			custom_effect_tooltip = core_land
 			hidden_effect = { sound_effect = complete_focus  set_country_flag = unform_available
 				#Vietnam
@@ -6437,6 +6433,9 @@ formable_nations_timurids = {
 				868 = { add_core_of = ROOT }
 				869 = { add_core_of = ROOT }
 				289 = { add_core_of = ROOT }
+				1076 = { add_core_of = ROOT }
+				1077 = { add_core_of = ROOT }
+				1078 = { add_core_of = ROOT }
 				724 = { add_core_of = ROOT }
 				728 = { add_core_of = ROOT }
 				#Burma
@@ -7462,7 +7461,7 @@ formable_nations_timurids = {
 				AND = {
 					
 					count_triggers = {
-						amount = 16
+						amount = 19
 						285 = { is_controlled_by = ROOT }
 						517 = { is_controlled_by = ROOT }
 						518 = { is_controlled_by = ROOT }
@@ -7475,7 +7474,10 @@ formable_nations_timurids = {
 						674 = { is_controlled_by = ROOT }
 						737 = { is_controlled_by = ROOT }
 						284 = { is_controlled_by = ROOT }
+						1079 = { is_controlled_by = ROOT }
 						723 = { is_controlled_by = ROOT }
+						1080 = { is_controlled_by = ROOT }
+						1081 = { is_controlled_by = ROOT }
 						870 = { is_controlled_by = ROOT }
 						871 = { is_controlled_by = ROOT }
 						872 = { is_controlled_by = ROOT }
@@ -7507,7 +7509,10 @@ formable_nations_timurids = {
 				674 = { add_core_of = ROOT }
 				737 = { add_core_of = ROOT }
 				284 = { add_core_of = ROOT }
+				1079 = { add_core_of = ROOT }
 				723 = { add_core_of = ROOT }
+				1080 = { add_core_of = ROOT }
+				1081 = { add_core_of = ROOT }
 				870 = { add_core_of = ROOT }
 				871 = { add_core_of = ROOT }
 				872 = { add_core_of = ROOT }
@@ -9936,9 +9941,12 @@ formable_nations_timurids = {
 					custom_trigger_tooltip = {
 						tooltip = formable_nations_mainland_new_zealand_tt
 						count_triggers = {
-							amount = 2
+							amount = 5
 							284 = { is_controlled_by = ROOT }
+							1079 = { is_controlled_by = ROOT }
 							723 = { is_controlled_by = ROOT }
+							1080 = { is_controlled_by = ROOT }
+							1081 = { is_controlled_by = ROOT }
 						}
 					}
 					custom_trigger_tooltip = {
@@ -10087,7 +10095,10 @@ formable_nations_timurids = {
 				674 = { add_core_of = ROOT }
 				518 = { add_core_of = ROOT }
 				284 = { add_core_of = ROOT }
+				1079 = { add_core_of = ROOT }
 				723 = { add_core_of = ROOT }
+				1080 = { add_core_of = ROOT }
+				1081 = { add_core_of = ROOT }
 				113 = { add_core_of = ROOT }
 				134 = { add_core_of = ROOT }
 				135 = { add_core_of = ROOT }
@@ -11035,9 +11046,12 @@ formable_nations_timurids = {
 				AND = {
 					
 					count_triggers = {
-						amount = 5
+						amount = 8
 						741 = { is_controlled_by = ROOT }
 						289 = { is_controlled_by = ROOT }
+						1076 = { is_controlled_by = ROOT }
+						1077 = { is_controlled_by = ROOT }
+						1078 = { is_controlled_by = ROOT }
 						868 = { is_controlled_by = ROOT }
 						869 = { is_controlled_by = ROOT }
 						670 = { is_controlled_by = ROOT }
@@ -11057,6 +11071,9 @@ formable_nations_timurids = {
 			hidden_effect = { sound_effect = complete_focus  set_country_flag = unform_available
 				741 = { add_core_of = ROOT }
 				289 = { add_core_of = ROOT }
+				1076 = { add_core_of = ROOT }
+				1077 = { add_core_of = ROOT }
+				1078 = { add_core_of = ROOT }
 				868 = { add_core_of = ROOT }
 				869 = { add_core_of = ROOT }
 				670 = { add_core_of = ROOT }

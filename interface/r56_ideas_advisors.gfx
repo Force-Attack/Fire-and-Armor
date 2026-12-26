@@ -228,8 +228,6 @@ SpriteType = {
 		texturefile = "gfx/interface/ideas/arg/advisors/r56_idea_ARG_edelmiro_farrell.dds"
 	}
 
-
-
 ###------> ARM <><> <><> <><> <><> <><>
 	spriteType = {
 		name = "GFX_idea_ARM_drastamat_kanayan"
@@ -264,9 +262,6 @@ SpriteType = {
 		texturefile = "gfx/interface/ideas/arm/advisors/r56_idea_ARM_advisor_sergey_aganov.dds"
 	}
 
-
-
-
 ###------> AST <><> <><> <><> <><> <><>
 	spriteType = {
 		name = "GFX_idea_AST_adela_pankhurst"
@@ -295,8 +290,6 @@ SpriteType = {
 		name = "GFX_idea_BOL_german_busch"
 		texturefile = "gfx/interface/ideas/bol/advisors/r56_idea_BOL_advisor_German_Busch.dds"
 	}
-
-
 
 ###------> CAN <><> <><> <><> <><> <><>
 	SpriteType = {
@@ -560,10 +553,6 @@ SpriteType = {
 	spriteType = {
 		name = "GFX_idea_AUS_wilhelm_taucher"
 		texturefile = "gfx/interface/ideas/aus/advisors/r56_idea_AUS_advisor_wilhelm_taucher.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_AUS_wilhelm_zehner"
-		texturefile = "gfx/interface/ideas/aus/advisors/r56_idea_AUS_advisor_wilhelm_zehner.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_AUS_johann_koplenig"
@@ -1583,10 +1572,6 @@ SpriteType = {
 
 ###------> ENG <><> <><> <><> <><> <><>
 	spriteType = {
-		name = "GFX_idea_ENG_alan_turing"
-		texturefile = "gfx/interface/ideas/eng/advisors/r56_idea_ENG_advisor_alan_turing.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_ENG_john_dill"
 		texturefile = "gfx/interface/ideas/eng/advisors/r56_idea_ENG_advisor_john_dill.dds"
 	}
@@ -1653,8 +1638,6 @@ SpriteType = {
 		texturefile = "gfx/interface/ideas/est/advisors/r56_idea_EST_advisor_johan_laidoner.dds"
 	}
 
-
-
 ###------> FIN <><> <><> <><> <><> <><>
 	spriteType = {
 		name = "GFX_idea_FIN_carl_mannerheim"
@@ -1688,8 +1671,6 @@ SpriteType = {
 		name = "GFX_idea_FIN_juho_paasikivi"
 		texturefile = "gfx/interface/ideas/fin/advisors/r56_idea_FIN_juho_paasikivi.dds"
 	}
-
-
 
 ###------> FRA <><> <><> <><> <><> <><>
 	spriteType = {
@@ -2005,18 +1986,6 @@ SpriteType = {
 		name = "GFX_idea_EFR_paul_gastin"
 		texturefile = "gfx/interface/ideas/fra/advisors/r56_idea_EFR_advisor_paul_gastin.dds"
 	}
-	spriteType = {#?
-		name = "GFX_idea_EFR_maxime_weygand"
-		texturefile = "gfx/interface/ideas/idea_maxime_weygand.dds"
-	}
-	spriteType = {#?
-		name = "GFX_idea_EFR_francois_darlan"
-		texturefile = "gfx/interface/ideas/idea_francois_darlan.dds"
-	}
-	spriteType = {#?
-		name = "GFX_idea_EFR_charles_huntziger"
-		texturefile = "gfx/interface/ideas/idea_charles_huntziger.dds"
-	}
 
 ###------> GER <><> <><> <><> <><> <><>
 	spriteType = {
@@ -2124,10 +2093,6 @@ SpriteType = {
 		texturefile = "gfx/interface/ideas/ger/advisors/r56_idea_GER_advisor_karl_donitz.dds"
 	}
 	spriteType = {
-		name = "GFX_idea_GER_karl_donitz"
-		texturefile = "gfx/interface/ideas/ger/advisors/r56_idea_GER_advisor_karl_donitz.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_GER_erich_raeder"
 		texturefile = "gfx/interface/ideas/ger/advisors/r56_idea_GER_advisor_erich_raeder.dds"
 	}
@@ -2144,17 +2109,7 @@ SpriteType = {
 		textureFile = "gfx/interface/ideas/ger/advisors/r56_advisor_GER_Heinrich_Brandler.dds"
 	}
 
-
-
 ###------> GRE <><> <><> <><> <><> <><>
-	spriteType = {
-		name = "GFX_idea_GRE_alexander_papagos"
-		texturefile = "gfx/interface/ideas/gre/advisors/r56_idea_GRE_advisor_Papagos.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_GRE_alexandros_sakellariou"
-		texturefile = "gfx/interface/ideas/gre/advisors/r56_idea_GRE_advisor_Alexandros_Sakellariou.dds"
-	}
 	#spriteType = {
 	#	name = "GFX_idea_GRE_melisinos"
 	#	texturefile = "gfx/interface/ideas/gre/advisors/r56_idea_GRE_advisor_melisinos_praxos.dds"
@@ -2170,10 +2125,6 @@ SpriteType = {
 	spriteType = {
 		name = "GFX_idea_GRE_aris_velouchiotis"
 		texturefile = "gfx/interface/ideas/gre/advisors/r56_idea_GRE_aris_velouchiotis.dds"
-	}
-	spriteType = { #Auto-Generated
-		name = "GFX_idea_GRE_vasilios_tsarpalis"
-		texturefile = "gfx/interface/ideas/gre/advisors/r56_idea_GRE_advisor_Basilios_Tsarpalis.dds"
 	}
 
 
@@ -2274,10 +2225,6 @@ SpriteType = {
 		spriteType = {
 		name = "GFX_idea_HON_lowell_yerex"
 		texturefile = "gfx/interface/ideas/hon/advisors/r56_idea_HON_lowell_yerex.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_HON_julio_lozano_diaz"
-		texturefile = "gfx/interface/ideas/hon/advisors/r56_idea_HON_julio_lozano_diaz.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_HON_julio_lozano_diaz"
@@ -2504,8 +2451,6 @@ SpriteType = {
 		texturefile = "gfx/interface/ideas/ire/advisors/r56_idea_IRE_advisor_Daniel_McKenna.dds"
 	}
 
-
-
 ###------> ITA <><> <><> <><> <><> <><>
 	spriteType = {
 		name = "GFX_idea_italo_balbo_pol"
@@ -2569,31 +2514,7 @@ SpriteType = {
 
 	spriteType = {
 		name = "GFX_idea_advisor_JAP_Fumimaro_Konoe"
-		texturefile = "gfx/interface/ideas/jap/advisors/r56_idea_advisor_JAP_Fumimaro_Konoe.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_advisor_JAP_Heisuke_Yanagawa"
-		texturefile = "gfx/interface/ideas/jap/advisors/r56_idea_advisor_JAP_Heisuke_Yanagawa.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_advisor_JAP_Chuji_Machida"
-		texturefile = "gfx/interface/ideas/jap/advisors/r56_idea_advisor_JAP_Chuji_Machida.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_advisor_advisor_JAP_Koyata_Iwasaki"
-		texturefile = "gfx/interface/ideas/jap/advisors/r56_idea_advisor_JAP_Koyata_Iwasaki.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_advisor_JAP_Minoru_Takano"
-		texturefile = "gfx/interface/ideas/jap/advisors/r56_idea_advisor_JAP_Minoru_Takano.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_advisor_JAP_Yuriko_Miyamoto"
-		texturefile = "gfx/interface/ideas/jap/advisors/r56_idea_advisor_JAP_Yuriko_Miyamoto.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_advisor_JAP_Kenji_Miyamoto"
-		texturefile = "gfx/interface/ideas/jap/advisors/r56_idea_advisor_JAP_Kenji_Miyamoto.dds"
+		texturefile = "gfx/interface/ideas/idea_JAP_generic_1.dds"
 	}
 
 ###------> CHI <><> <><> <><> <><> <><>
@@ -2829,8 +2750,6 @@ SpriteType = {
 		texturefile = "gfx/interface/ideas/lux/advisors/r56_idea_LUX_advisor_guillaume_konsbruck.dds"
 	}
 
-
-
 ###------> MAL <><> <><> <><> <><> <><>
 	spriteType = {
 		name = "GFX_idea_cheng_lock"
@@ -2909,8 +2828,6 @@ SpriteType = {
 		name = "GFX_idea_popham"
 		texturefile = "gfx/interface/ideas/mal/advisors/advisor_popham.dds"
 	}
-
-
 
 ###------> MAN <><> <><> <><> <><> <><>
 
@@ -3362,10 +3279,6 @@ SpriteType = {
 		texturefile = "gfx/interface/ideas/phi/advisors/r56_idea_advisor_PHI_Paulino_Santos.dds"
 	}
 	spriteType = {
-		name = "GFX_idea_advisor_PHI_Ramos_Benigno"
-		texturefile = "gfx/interface/ideas/phi/advisors/r56_idea_advisor_PHI_Ramos_Benigno.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_advisor_PHI_Manuel_Roxas"
 		texturefile = "gfx/interface/ideas/phi/advisors/r56_idea_advisor_PHI_Manuel_Roxas.dds"
 	}
@@ -3410,10 +3323,6 @@ SpriteType = {
 	###------> POL <><> <><> <><> <><> <><>
 
 	#-> Danzig advisors <><>
-	spriteType = {
-		name = "GFX_idea_ernst_stieberitz"
-		texturefile = "gfx/interface/ideas/pol/advisors/r56_idea_DAN_advisor_ernst_stieberitz.dds"
-	}
 	#-> Polish advisors <><>
 	spriteType = {
 		name = "GFX_idea_Kordian_Zamorski"
@@ -4087,46 +3996,6 @@ SpriteType = {
 	}
 
 ###------> SAU <><> <><> <><> <><> <><>
-	spriteType = {
-		name = "GFX_SAU_Abd_al_Qadir_al_Husayni"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Abd_al_Qadir_al_Husayni.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Abd_al_Rahman_Shahbandar"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Abd_al_Rahman_Shahbandar.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Abdullah_bin_Hussein"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Abdullah_bin_Hussein.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Ali_Jawdat_al_Aiyubi"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Ali_Jawdat_al_Aiyubi.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Aziz_Ali_al_Misri"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Aziz_Ali_al_Misri.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Awni_Abd_al_Hadi"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Awni_Abd_al_Hadi.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Bakr_Sidqi"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Bakr_Sidqi.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Constantin_Zureiq"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Constantin_Zureiq.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Emir_Faisal_bin_Hussein"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Emir_Faisal_bin_Hussein.dds"
-	}
-	spriteType = {
-		name = "GFX_SAU_Ghazi_bin_Faisal"
-		texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Ghazi_bin_Faisal.dds"
-	}
 	#spriteType = {
 	#	name = "GFX_SAU_Khalid_al_Saud"
 	#	texturefile = "gfx/interface/ideas/sau/advisors/r56_idea_SAU_advisor_Khalid_al_Saud.dds"
@@ -4570,10 +4439,6 @@ SpriteType = {
 		texturefile = "gfx/interface/ideas/sov/advisors/r56_idea_SOV_Mikhail_Promtov.dds"
 	}
 	spriteType = {
-		name = "GFX_idea_SOV_Vyacheslav_Grigoryevich_Naumenko"
-		texturefile = "gfx/interface/ideas/sov/advisors/r56_idea_SOV_Vyacheslav_Grigoryevich_Naumenko.dds"
-	}
-	spriteType = {
 		name = "GFX_idea_SOV_Vasily_Flug"
 		texturefile = "gfx/interface/ideas/sov/advisors/r56_idea_SOV_Vasily_Flug.dds"
 	}
@@ -4617,8 +4482,6 @@ SpriteType = {
 		name = "GFX_idea_SOV_boris_smyslovsky"
 		texturefile = "gfx/interface/ideas/sov/advisors/r56_idea_SOV_boris_smyslovsky.dds"
 	}
-
-
 
 ###------> SWE <><> <><> <><> <><> <><>
 	spriteType = {
@@ -5072,10 +4935,6 @@ SpriteType = {
 	spriteType = {
 		name = "GFX_idea_urg_pedro_manini_rios"
 		texturefile = "gfx/interface/ideas/urg/r56_idea_URG_pedro_manini_rios.dds"
-	}
-	spriteType = {
-		name = "GFX_idea_urg_alfeo_brum"
-		texturefile = "gfx/interface/ideas/urg/r56_idea_URG_alfeo_brum.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_urg_tydeo_borges"

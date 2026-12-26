@@ -9463,11 +9463,6 @@ focus_tree = {
 				random_core_state = {
 					limit = {
 						is_fully_controlled_by = ROOT
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
 					}
 					prioritize = { 99 911 912 37 } 
 					add_extra_state_shared_building_slots = 1
@@ -9480,11 +9475,6 @@ focus_tree = {
 				random_core_state = {
 					limit = {
 						is_fully_controlled_by = ROOT
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
 					}
 					prioritize = { 911 99 912 37 } 
 					add_extra_state_shared_building_slots = 1
@@ -10631,7 +10621,7 @@ focus_tree = {
 					name = DEN_modernize_the_navy
 					bonus = 0.5
 					uses = 2
-					category = cl_tech
+					category = ca_tech
 					category = dd_tech
 				}
 			}
@@ -10643,7 +10633,7 @@ focus_tree = {
 					name = DEN_modernize_the_navy
 					bonus = 0.75
 					uses = 2
-					category = cl_tech
+					category = ca_tech
 					category = dd_tech
 				}
 			}
@@ -10991,7 +10981,6 @@ focus_tree = {
 				bonus = 0.75
 				uses = 3
 				category = dd_tech
-				category = cl_tech
 				category = ca_tech
 			}
 

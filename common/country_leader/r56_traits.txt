@@ -2133,7 +2133,6 @@ leader_traits = {
 		land_bunker_effectiveness_factor = 0.1
 		recon_factor_while_entrenched = 0.1
 		repair_speed_bunker_factor = 0.50
-		unit_garrison_design_cost_factor = -0.50
 
 		ai_will_do = {
 			factor = 1
@@ -4990,7 +4989,7 @@ leader_traits = {
 				instant = yes
 				build_cost_ic = -0.03
 			}
-			tac_bomber_equipment = {
+			medium_plane_airframe = {
 				instant = yes
 				build_cost_ic = -0.03
 			}
@@ -5018,26 +5017,10 @@ leader_traits = {
 				instant = yes
 				build_cost_ic = -0.03
 			}
-			fighter_bomber_equipment = {
-				instant = yes
-				build_cost_ic = -0.03
-			}					
-			hfighter_bomber_equipment = {
-				instant = yes
-				build_cost_ic = -0.03
-			}
 			large_plane_maritime_patrol_plane_airframe = {	#replaces flying_boat
 				instant = yes
 				build_cost_ic = -0.03
 			}
-			med_maritime_equipment = {		
-				instant = yes
-				build_cost_ic = -0.03
-			}	
-			strat_maritime_equipment = {		
-				instant = yes
-				build_cost_ic = -0.03
-			}	
 			medium_plane_scout_plane_airframe = {
 				instant = yes
 				build_cost_ic = -0.03	

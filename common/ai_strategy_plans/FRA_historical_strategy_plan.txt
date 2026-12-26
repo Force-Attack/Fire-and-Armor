@@ -19,10 +19,7 @@ FRA_historical_plan = {
 			}
 			GER = {
 				OR = {
-					has_completed_focus = GER_kill_hitler
 					has_completed_focus = GER_oppose_hitler
-					has_completed_focus = GER_a_new_reich
-					has_completed_focus = GER_core_south_tyrol
 				}
 			}
 		}
@@ -51,7 +48,6 @@ FRA_historical_plan = {
 		FRA_rearmament #70
 		FRA_rearmament_policy #35
 		FRA_reynaud_economic_reforms #35
-		FRA_go_with_britain #70
 
 		#1939
 		FRA_enact_plan_v #70
@@ -85,7 +81,6 @@ FRA_historical_plan = {
 		FRA_vienot_agreement = 0
 		FRA_radicalize_front = 0
 		FRA_support_blum = 0
-		FRA_little_entente = 0
 		FRA_far_right_leagues = 0
 		FRA_action_francaise = 0
 		FRA_de_gaulle_strategy = 0

@@ -2004,4 +2004,841 @@ characters={
 			}
 		}
 	}
+
+# --- added from vanilla 1.20 ---
+JAP_empress_nagako = {
+		name = JAP_empress_nagako
+
+		gender = female
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_empress_nagako
+				small = GFX_portrait_JAP_empress_nagako_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = despotism
+		#	expire = "1989.1.1.1"
+		#	id = -1
+		#}
+
+	}
+
+JAP_emperor_yasuhito = {
+		name = JAP_emperor_yasuhito
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_emperor_yasuhito
+				small = GFX_portrait_JAP_emperor_yasuhito_civilian_small
+			}
+			army = {
+				small = GFX_portrait_JAP_emperor_yasuhito_military_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = emperor_fascism
+		#	traits = {}
+		#	expire = "1989.1.1.1"
+		#	id = 700
+		#}
+
+		#country_leader = {
+		#	ideology = japan_militarism_ideology
+		#	traits = {}
+		#	expire = "1989.1.1.1"
+		#	id = 700
+		#}
+
+		field_marshal = {
+			traits = { politically_connected JAP_samurai_lineage offensive_doctrine JAP_royal_lineage infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				has_country_leader = {
+					ruling_only = yes
+					character = JAP_emperor_yasuhito
+				}	
+			}
+		}
+
+	}
+
+JAP_emperor_nobuhito = {
+		name = JAP_emperor_nobuhito
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_emperor_nobuhito
+				small = GFX_portrait_JAP_emperor_nobuhito_civilian_small
+			}
+			army = {
+				small = GFX_portrait_JAP_emperor_nobuhito_military_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = emperor_fascism
+		#	traits = {}
+		#	expire = "1989.1.1.1"
+		#	id = 700
+		#}
+
+		#country_leader = {
+		#	ideology = japan_militarism_ideology
+		#	traits = {}
+		#	expire = "1989.1.1.1"
+		#	id = 700
+		#}
+
+	}
+
+JAP_yoshio_kodama = {
+		name = JAP_yoshio_kodama
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_yoshio_kodama_civilian
+				small = GFX_portrait_JAP_yoshio_kodama_small
+			}
+		}
+
+		# Also a Spy
+
+		#country_leader = {
+		#	ideology = fascism_ideology
+		#	traits = {}
+		#	expire = "1989.1.1.1"
+		#	id = 700
+		#}
+
+	}
+
+JAP_hitoshi_yamakawa = {
+		name = JAP_hitoshi_yamakawa
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_hitoshi_yamakawa
+				small = GFX_portrait_JAP_hitoshi_yamakawa_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = marxism
+		#	expire = "1989.1.1.1"
+		#	id = -1
+		#}
+
+	}
+
+JAP_kanson_arahata = {
+		name = JAP_kanson_arahata
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_kanson_arahata
+				small = GFX_portrait_JAP_kanson_arahata_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = marxism
+		#	expire = "1989.1.1.1"
+		#	id = -1
+		#}
+
+	}
+
+JAP_yamakawa_kikue = {
+		name = JAP_yamakawa_kikue
+
+		gender = female
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_yamakawa_kikue
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+					has_completed_focus = JAP_organize_a_general_election
+					has_completed_focus = JAP_sea_purge_the_kodoha_faction
+				}
+			}
+
+			available = {
+				has_country_leader = {
+					ruling_only = yes 
+					character = JAP_hitoshi_yamakawa
+				}	
+			}
+
+			traits = {
+				ARG_feminist_revolutionary
+			}
+			ai_will_do = {
+				base = 1
+			}
+		}
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_yamakawa_kikue
+				small = GFX_portrait_JAP_yamakawa_kikue_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = marxism
+		#	expire = "1989.1.1.1"
+		#	id = -1
+		#}
+
+	}
+
+JAP_machida_chuuji = {
+		name = JAP_machida_chuuji
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_machida_chuuji
+				small = GFX_portrait_JAP_machida_chuuji_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = liberalism
+		#	expire = "1989.1.1.1"
+		#	id = -1
+		#}
+
+	}
+
+JAP_abe_isoo = {
+		name = JAP_abe_isoo
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_abe_isoo
+				small = GFX_portrait_JAP_abe_isoo_smalll
+			}
+		}
+
+		#country_leader = {
+		#	ideology = liberalism
+		#	expire = "1989.1.1.1"
+		#	id = -1
+		#}
+
+	}
+
+JAP_keisuke_okada = {
+		name = JAP_keisuke_okada
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_keisuke_okada
+				small = GFX_portrait_JAP_keisuke_okada_small
+			}
+		}
+
+		country_leader = {
+			ideology = japan_militarism_ideology
+			traits = { JAP_moderate_politician_neu }
+			expire = "1952.1.1.1"
+			id = -1
+		}
+
+	}
+
+JAP_tokugawa_iesato = {
+		name = JAP_tokugawa_iesato
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_tokugawa_iesato
+				small = GFX_portrait_JAP_tokugawa_iesato_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = liberalism
+		#	expire = "1989.1.1.1"
+		#	id = -1
+		#}
+
+	}
+
+JAP_adachi_kenzo = {
+		name = JAP_adachi_kenzo
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_adachi_kenzo
+				small = GFX_portrait_JAP_adachi_kenzo_small
+			}
+		}
+
+		country_leader = {
+			ideology = fascism_ideology
+			traits = {  }
+			expire = "1952.1.1.1"
+			id = -1
+		}
+
+	}
+
+JAP_seigo_nakano = {
+		name = JAP_seigo_nakano
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_seigo_nakano
+				small = GFX_portrait_JAP_seigo_nakano_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = gen_nazism
+		#	traits = {  }
+		#	expire = "1952.1.1.1"
+		#	id = -1
+		#}
+
+	}
+
+JAP_yasuhiko_asaka = {
+		name = JAP_yasuhiko_asaka
+
+		portraits = {
+			army = {
+				large = GFX_portrait_JAP_yasuhiko_asaka
+				small = GFX_portrait_JAP_yasuhiko_asaka_small
+			}
+		}
+
+		corps_commander = {
+			traits = { politically_connected JAP_samurai_lineage infantry_officer infantry_leader JAP_royal_lineage }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+			visible = {
+			}
+		}
+
+	}
+
+JAP_jinzaburo_masaki = {
+		name = JAP_jinzaburo_masaki
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_jinzaburo_masaki
+				small = GFX_portrait_JAP_jinzaburo_masaki_civilian_small
+			}
+			army = {
+				small = GFX_portrait_JAP_jinzaburo_masaki_military_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = japan_militarism_ideology
+		#	traits = { JAP_military_prime_minister }
+		#	expire = "1952.1.1.1"
+		#	id = -1
+		#}
+
+		corps_commander = {
+			traits = { organizer infantry_leader trait_JAP_kodoha_sympathizer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+			visible = {
+				has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+			}
+		}
+
+		advisor = {
+			slot = army_chief
+			idea_token = JAP_jinzaburo_masaki
+			allowed = {
+				original_tag = JAP
+			}
+			visible = {
+				has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+			}
+			available = {
+				has_completed_focus = JAP_grand_army_purge
+			}
+			traits = {
+				army_chief_organizational_1
+			}
+			cost = 100
+			ai_will_do = {
+				base = 2
+				modifier = {
+					factor = 15
+					has_active_mission = JAP_army_faction_demands_political_appointment
+				}
+			}
+		}
+
+	}
+
+JAP_takahashi_korekiyo = {
+		name = JAP_takahashi_korekiyo
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_JAP_takahashi_korekiyo_small
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_takahashi_korekiyo
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_country_flag = JAP_takahashi_korekiyo_was_killed
+				}
+			}
+
+			available = {
+				NOT = {
+					has_country_flag = JAP_takahashi_korekiyo_was_killed
+					has_idea = JAP_okinori_kaya
+				}
+			}
+
+			traits = {
+				JAP_financial_genius
+			}
+
+			on_add = {
+				JAP_small_government_faction_gain = yes
+			}
+			on_remove = {
+				JAP_small_government_faction_loss = yes
+			}
+
+			ai_will_do = {
+				base = 1
+			}
+		}
+
+	}
+
+JAP_naoki_hoshino = {
+		name = JAP_naoki_hoshino
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_JAP_naoki_hoshino_small
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_naoki_hoshino
+
+			allowed = {
+				OR = {
+					original_tag = JAP
+					original_tag = MAN
+				}
+			}
+
+			visible = {
+				NOT = {
+					has_completed_focus = JAP_okadas_military_purge_speech
+					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+				}
+			}
+
+			available = {
+				OR = {
+					tag = MAN
+				}
+			}
+
+			traits = {
+				FRA_national_syndicalist
+			}
+			ai_will_do = {
+				base = 2
+			}
+		}
+
+	}
+
+JAP_yosuke_matsuoka = {
+		name = JAP_yosuke_matsuoka
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_JAP_yosuke_matsuoka_small
+				# GFX_portrait_JAP_komakichi_matsuoka_imprisoned
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_yosuke_matsuoka
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+
+			}
+
+			available = {
+				has_completed_focus = JAP_eastern_road_and_steel_expansion
+			}
+
+			traits = {
+				JAP_south_manchuria_railway_president
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 15
+					has_active_mission = JAP_zaibatsu_faction_demands_political_appointment
+				}
+			}
+		}
+
+	}
+
+JAP_chikuhei_nakajima = {
+		name = JAP_chikuhei_nakajima
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_JAP_chikuhei_nakajima_small
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_chikuhei_nakajima
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			available = {
+				NOT = {						
+					has_government = communism
+				}
+			}
+
+			traits = {
+				JAP_nakajima_president
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 15
+					has_active_mission = JAP_zaibatsu_faction_demands_political_appointment
+				}
+			}
+		}
+
+	}
+
+JAP_yoshisuke_aikawa = {
+		name = JAP_yoshisuke_aikawa
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_JAP_yoshisuke_aikawa_small
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_yoshisuke_aikawa
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			available = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			traits = {
+				JAP_nissan_president
+			}
+			ai_will_do = {
+				base = 0.5
+				modifier = {
+					factor = 15
+					has_active_mission = JAP_zaibatsu_faction_demands_political_appointment
+				}
+			}
+		}
+
+	}
+
+JAP_kenjiro_matsumoto = {
+		name = JAP_kenjiro_matsumoto
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_JAP_kenjiro_matsumoto_small
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_kenjiro_matsumoto
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			available = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			traits = {
+				JAP_yasukawa_zaibatsu_president
+			}
+			ai_will_do = {
+				base = 1
+				modifier = {
+					factor = 15
+					has_active_mission = JAP_zaibatsu_faction_demands_political_appointment
+				}
+			}
+
+			on_add = {
+				JAP_small_zaibatsu_faction_gain = yes
+			}
+			on_remove = {
+				JAP_small_zaibatsu_faction_loss = yes
+			}
+
+		}
+
+	}
+
+JAP_giro_senoo = {
+		name = JAP_giro_senoo
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_giro_senoo
+				small = GFX_portrait_JAP_giro_senoo_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = buddhist_socialism
+		#	expire = "1989.1.1.1"
+		#	id = -1
+		#}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_giro_senoo
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+					has_completed_focus = JAP_organize_a_general_election
+					has_completed_focus = JAP_sea_purge_the_kodoha_faction
+					has_country_leader = {
+						ruling_only = yes
+						character = JAP_giro_senoo
+					}	
+				}
+			}
+
+			available = {
+				has_completed_focus = JAP_incorporate_buddhist_socialism
+			}
+
+			traits = {
+				JAP_buddhist_socialist_trait
+			}
+			ai_will_do = {
+				base = 1
+			}
+		}
+
+	}
+
+JAP_saionji_kinmochi = {
+		name = JAP_saionji_kinmochi
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_JAP_saionji_kinmochi_small
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_saionji_kinmochi
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+					has_completed_focus = JAP_a_red_sun_rises_for_a_new_era
+					has_completed_focus = JAP_sea_purge_the_kodoha_faction
+				}
+			}
+
+			available = {
+				has_completed_focus = JAP_limit_the_emperors_power
+			}
+
+			traits = {
+				JAP_genro
+			}
+			ai_will_do = {
+				base = 1
+			}
+		}
+
+	}
+
+JAP_jotaro_watanabe = {
+		name = JAP_jotaro_watanabe
+
+		portraits = {
+			army = {
+				small = GFX_portrait_JAP_jotaro_watanabe_small
+			}
+		}
+
+		advisor = {
+			slot = high_command
+			idea_token = JAP_jotaro_watanabe
+			ledger = army
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_country_flag = JAP_jotaro_watanabe_was_killed
+				}
+			}
+
+			available = {
+				NOT = {
+					has_country_flag = JAP_jotaro_watanabe_was_killed
+				}
+			}
+
+			traits = {
+				army_artillery_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 0.5
+			}
+		}
+
+	}
+
+# --- added from vanilla 1.20 ---
+JAP_okinori_kaya = {
+		name = JAP_okinori_kaya
+
+		portraits = {
+			civilian = {
+				small = GFX_portrait_JAP_okinori_kaya_small
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = JAP_okinori_kaya
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+
+			available = {
+				NOT = {
+					has_government = communism
+					has_idea = JAP_takahashi_korekiyo
+				}
+			}
+
+			traits = {
+				JAP_minister_of_finance
+			}
+			ai_will_do = {
+				base = 1.5
+			}
+		}
+
+	}
 }

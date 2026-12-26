@@ -1155,30 +1155,6 @@ country_event = {
 					transfer_troops = no
 				}
 			}
-			if = {
-				limit = {
-					PGR = {
-						exists = yes
-						has_war_with = CHI
-					}
-				}
-				annex_country = {
-					target = PGR
-					transfer_troops = no
-				}
-			}
-			if = {
-				limit = {
-					RGR = {
-						exists = yes
-						has_war_with = CHI
-					}
-				}
-				annex_country = {
-					target = RGR
-					transfer_troops = no
-				}
-			}
 			every_state = {
 				limit = {
 					is_core_of = CHI

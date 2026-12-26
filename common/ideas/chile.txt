@@ -1,5 +1,29 @@
 ideas = {
 	country = {
+		r56_CHL_spanish_civil_war_involvement = {
+			
+			allowed = {
+				always = no
+			}
+		
+			available = {
+				has_war = no
+				has_civil_war = no
+				NOT = { has_global_flag = r56_scw_our_own_ending_check }
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				send_volunteer_size = 1
+				send_volunteer_divisions_required = -1
+				send_volunteers_tension = -1
+				lend_lease_tension = -1
+			}
+			
+			picture = por_volunteers_in_the_war2
+		}
+
 
 		CHL_the_mapuche_conflict_rebellion = {
 			name = CHL_the_mapuche_conflict

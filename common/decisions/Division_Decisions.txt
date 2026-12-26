@@ -27,7 +27,6 @@ military_of_peace_category = {
 				division_template = {
 					name = "40w Infantry"
 					priority = 1
-					division_names_group = DEC_MIL_01
 					regiments = {
 						infantry = { x = 0 y = 0 }
 						infantry = { x = 0 y = 1 }
@@ -87,7 +86,6 @@ military_of_peace_category = {
 				division_template = {
 					name = "20w Infantry"
 					priority = 1
-					division_names_group = DEC_MIL_01
 					regiments = {
 						infantry = { x = 0 y = 0 }
 						infantry = { x = 0 y = 1 }
@@ -136,7 +134,6 @@ military_of_peace_category = {
 				division_template = {
 					name = "40w Medium Tank"
 					priority = 1
-					division_names_group = DEC_MIL_01
 					regiments = {
 						mechanized = { x = 0 y = 0 }
 						mechanized = { x = 0 y = 1 }
@@ -191,7 +188,6 @@ military_of_peace_category = {
 				division_template = {
 					name = "40w Heavy Tank"
 					priority = 1
-					division_names_group = DEC_MIL_01
 					regiments = {
 						mechanized = { x = 0 y = 0 }
 						mechanized = { x = 0 y = 1 }
@@ -246,7 +242,6 @@ military_of_peace_category = {
 				division_template = {
 					name = "40w Light Tank"
 					priority = 1
-					division_names_group = DEC_MIL_01
 					regiments = {
 						mechanized = { x = 0 y = 0 }
 						mechanized = { x = 0 y = 1 }
@@ -301,7 +296,6 @@ military_of_peace_category = {
 				division_template = {
 					name = "50w Garrison"
 					priority = 1
-					division_names_group = DEC_MIL_01
 					regiments = {
 						cavalry = { x = 0 y = 0 }
 						cavalry = { x = 0 y = 1 }

@@ -146,7 +146,7 @@ initial_show_position = {
 		cost = 10
 
 		available = {
-			is_ai = NO
+			is_ai = no
 		}
 
 		bypass = {
@@ -258,7 +258,7 @@ initial_show_position = {
 		cost = 10
 
 		available = {
-			is_ai = NO
+			is_ai = no
 			327 = { #Manila
 				is_owned_and_controlled_by = ROOT
 			}
@@ -1094,7 +1094,7 @@ initial_show_position = {
 
 		available = {
 			PHI_central_focuses_done_T1_4 = yes
-			is_ai = NO
+			is_ai = no
 		}
 
 		ai_will_do = {
@@ -1948,7 +1948,7 @@ initial_show_position = {
 
 		available = {
 			PHI_central_focuses_done_T2_4 = yes
-			is_ai = NO
+			is_ai = no
 		}
 
 		ai_will_do = {
@@ -3237,7 +3237,7 @@ initial_show_position = {
 		cost = 5
 
 		available = {
-			is_ai = NO
+			is_ai = no
 			is_ally_with = USA
 		}
 
@@ -6454,25 +6454,19 @@ initial_show_position = {
 
 		#When editing this, try to keep this somewhat in line with how the if/else block below works
 		icon = {
-			trigger = {
+			GFX_focus_generic_befriend_nationalist_spain_focus = {
 				OR = {
 					country_exists = SPA
 					country_exists = SPC
 				}
 			}
-			value = GFX_focus_generic_befriend_nationalist_spain_focus
-		}
-		icon = {
-			trigger = {
+			GFX_focus_generic_befriend_communist_spain_focus = {
 				country_exists = SPD
 				SPD = {
 					has_government = communism
 				}
 			}
-			value = GFX_focus_generic_befriend_communist_spain_focus
-		}
-		icon = {
-			value = GFX_focus_generic_befriend_republican_spain_focus
+			GFX_focus_generic_befriend_republican_spain_focus = yes
 		}
 		dynamic = yes
 
@@ -7137,6 +7131,9 @@ initial_show_position = {
 		completion_reward = {
 			add_state_claim = 284 #NZ North Island
 			add_state_claim = 723 #NZ South Island
+			add_state_claim = 1079 #Auckland
+			add_state_claim = 1080 #Marlborough
+			add_state_claim = 1081 #Otago
 			add_state_claim = 635 #New Caladonia
 			add_state_claim = 636 #Fiji
 			add_state_claim = 726 #Samoa
@@ -7265,6 +7262,9 @@ initial_show_position = {
 								state = 667 #Lesser Sunda Islands
 								state = 284 #NZ North Island
 								state = 723 #NZ South Island
+								state = 1079 #Auckland
+								state = 1080 #Marlborough
+								state = 1081 #Otago
 								state = 635 #New Caladonia
 								state = 636 #Fiji
 								state = 726 #Samoa
@@ -7320,7 +7320,7 @@ initial_show_position = {
 		cost = 10
 
 		available = {
-			is_ai = NO
+			is_ai = no
 		}
 
 		bypass = {

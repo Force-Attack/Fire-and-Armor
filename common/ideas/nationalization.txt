@@ -130,7 +130,7 @@ visible = {
 	tag = USA
 }
 			available = {
-            always = false
+            always = no
 				}
 			removal_cost = -1
 			modifier = {

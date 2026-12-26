@@ -1582,11 +1582,12 @@ guiTypes = {
 			format = centre
 		}
 		
-		iconType = {
+		buttonType = {
 			name = "delete_button"
 			position = { x = -29 y = 6 }
 			quadTextureSprite = "GFX_NV_btn_delete"
 			Orientation = "UPPER_RIGHT"
+			alwaystransparent = yes # Fire and Armor: stockpiles cannot be deleted
 			scale = 0.9
 		}		
 	}

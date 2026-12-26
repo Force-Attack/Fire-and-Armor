@@ -352,7 +352,7 @@ CHL_industrial_decisions = {
 
 		highlight_states = {
 			highlight_state_targets = {
-				state = 1063
+				state = 950
 			}
 		}
 
@@ -703,7 +703,7 @@ CHL_mapuche_reconcilliation_decisions = {
 
 			CHL_mapuche_conflict_level_down = yes
 
-			512 = {
+			950 = {
 				add_dynamic_modifier = {
 					modifier = CHL_protecting_mapuche_lands_modifier
 					scope = CHL
