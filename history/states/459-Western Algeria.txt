@@ -7,6 +7,7 @@ state={
 	
 	resources={
 		steel=65 # was:26 was: 36
+		coal = 2 #initial distribution
 	}
 
 	history={
@@ -21,7 +22,6 @@ state={
 		}
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
 			air_base = 5
 			1145 = {
 				naval_base = 2

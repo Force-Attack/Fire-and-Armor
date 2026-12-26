@@ -2,10 +2,6 @@ state={
 	id=36
 	name="STATE_36"
 
-	resources = {
-		coal = 25
-	}
-
 	history={
 		owner = HOL
 		add_core_of = HOL
@@ -23,7 +19,7 @@ state={
 		}
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 4
+			industrial_complex = 2
 			6336 = {
 				naval_base = 3
 

@@ -5,8 +5,6 @@ state=
 	manpower=859761
 	resources={
 		chromium=1 # was: 1
-		coal = 25
-		steel = 4
 	}
 	
 	state_category = town

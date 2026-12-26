@@ -2,14 +2,11 @@ state = {
 	id = 674
 	name = "STATE_674"
 
-	state_category = wasteland
-	manpower = 30000
+	state_category = pastoral
+	manpower =10000 #PreTAOG 30000
 
-	force_link_ownership_to = 519 # South Australia
-
-	resources = {
-		coal = 20
-	}
+	#impassable = yes
+	#force_link_ownership_to = 519 # South Australia
 
 	history = {
 
@@ -20,10 +17,14 @@ state = {
 			infrastructure = 1
 		}
 
+		victory_points = {
+			2223 1 # Alice Springs 
+		}
+
 	}
 
 	provinces = {
-		2133 2177 2186 2205 2223 5138 5206 7623 8134 8155 8206 8237 10336 10473 10936 10955 10979 11013 12904 12906 12912 12915 12926 12936 12992 13131 13132 13171 13172 
+		2223 5138 7623 8237 10979 11013 12906 12915 12936 12992 13132 13172 13131
 	}
 	
 	buildings_max_level_factor = 1.000

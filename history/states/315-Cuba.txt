@@ -3,19 +3,18 @@ state= {
 	name="STATE_315"
 	manpower = 3607919
 	resources={
-		steel=55 # was: 4
-		chromium=85 # was: 160
-		coal = 25
+		steel=3 # was: 4
+		chromium=90 # was: 160
 	}
 	
-	state_category = metropolis
+	state_category = town
 
 	history= {
 		owner = CUB
 		buildings = {
-			infrastructure = 1
-			arms_factory = 3
-			industrial_complex = 4
+			infrastructure = 2
+			arms_factory = 1
+			industrial_complex = 3
 			air_base = 1
 			7622 = {
 				naval_base = 3

@@ -6,7 +6,6 @@ state={
 	resources = {
 		aluminium = 2
 		tungsten = 2
-		coal = 25
 	}
 	
 	state_category = city
@@ -16,7 +15,7 @@ state={
 		buildings = {
 			infrastructure = 2
 			arms_factory = 1
-			industrial_complex = 3
+			industrial_complex = 2
 			air_base = 3
 			
 			10837 = {
@@ -29,7 +28,10 @@ state={
 			}
 		}
 		victory_points = {
-			10837 10 
+			10837 10 # Tehran 
+		}
+		victory_points = {
+			7602 2 # Esterabad 
 		}
 		add_core_of = PER
 	}

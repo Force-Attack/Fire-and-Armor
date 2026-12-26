@@ -3,12 +3,11 @@ state = {
 	id = 141
 	name = "STATE_141" # Svealand
 	manpower = 1488181
-	state_category = large_city
+	state_category = city
 	
 	resources = {
 		steel = 24 # was: 40
 		aluminium = 2 # was: 4
-		coal = 25
 	}
 
 	history = {
@@ -25,7 +24,7 @@ state = {
 		buildings = {
 			infrastructure = 4 #was: 7
 			arms_factory = 2
-			industrial_complex = 4
+			industrial_complex = 3
 			dockyard = 1
 			air_base = 6
 			6050 = {

@@ -5,6 +5,7 @@ state={
 	manpower = 2826781
 	resources={
 		oil=15 # was: 20
+		coal =6 # initial distribution = with infra 2.8 / 2 total	#increased to reduce reliance on USA
 	}
 	
 	state_category = town
@@ -14,7 +15,6 @@ state={
 		buildings = {
 			infrastructure = 2
 			industrial_complex = 2
-			dockyard = 1
 			air_base = 4
 			12790 = {
 				naval_base = 5

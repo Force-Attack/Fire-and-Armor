@@ -4,19 +4,24 @@ state={
 	name="STATE_554"
 	manpower = 547797
 	
-	state_category = town
+	state_category = rural
 
 	history={
-		owner = FRA
+		owner = SYR
+
 		victory_points = {
-			4111 5
+			4111 5 # Damascus 
 		}
+
+		victory_points = {
+			4486 1 # As-Suwayda  
+		}
+
 		buildings = {
 			infrastructure = 2
-			industrial_complex = 1
 			air_base = 1
-			
-		}	
+		}
+		add_core_of = SYR	
 
 	}
 

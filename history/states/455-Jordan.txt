@@ -7,7 +7,8 @@ state = {
 
 	history = {
 
-		owner = ENG
+		owner = JOR
+		add_core_of = JOR
 
 		buildings = {
 			infrastructure = 2

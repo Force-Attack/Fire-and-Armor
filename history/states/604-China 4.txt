@@ -4,10 +4,11 @@ state = {
 
 	history = {
 
-		owner = CHI
+		owner = XSM
 		add_core_of = XSM
 		add_core_of = CHI
 		add_core_of = PRC
+		add_core_of = TIB
 
 		#victory_points = {
 		#	7940 10 # Goldmud was not ofunded until in the late fifties
@@ -22,6 +23,18 @@ state = {
 			industrial_complex = 2
 		}
 
+		1938.10.25 = {
+			IF = {
+				limit = {
+					NOT = {
+						has_dlc = "Waking the Tiger" 
+					}
+				}
+				CHI = {
+					transfer_state = PREV
+				}
+			}
+		}
 
 	}
 

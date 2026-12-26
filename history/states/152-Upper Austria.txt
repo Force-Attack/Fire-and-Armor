@@ -8,6 +8,7 @@ state = {
 	resources = {
 		steel = 15 # was: 8
 		aluminium = 1 # was: 1
+		coal = 4 # initial distribution / 5 total
 	}
 
 	history = {
@@ -17,7 +18,7 @@ state = {
 
 		buildings = {
 			infrastructure = 3 #was: 6
-			industrial_complex = 3
+			industrial_complex = 1
 		}
 
 		victory_points = {
