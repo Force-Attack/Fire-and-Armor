@@ -1276,51 +1276,18 @@ ROM_occupation_dynamic_modifier = {
 
 }
 
-# --- added from vanilla 1.20 ---
-RAJ_agrarian_society_dynamic = { #NATIONAL SPIRIT
+SWI_land_reform = {
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_agrarian_society
+	icon = GFX_idea_generic_agrarian_reform
 	
-	conscription_factor = RAJ_agrarian_society_value
+	production_speed_buildings_factor = 0.25
 }
 
-RAJ_industrialized_personnel = {
+SWI_weath_distrabution_idea = {
 	enable = { always = yes }
-	icon = GFX_modifiers_generic_military_plans
-	state_resources_factor = 0.15
-	state_production_speed_buildings_factor = 0.15
-}
 
-PAR_protected_by_humaita = {
-	enable = {
-		PAR = { controls_province = 2173 } 
-	}
-	icon = GFX_modifiers_SOV_defend_moscow
-	local_org_regain = 0.15
-	recruitable_population_factor = 0.25
-	army_core_defence_factor = 0.1
-	supply_factor = 0.15
-}
-
-malaria = {
-	icon = GFX_modifiers_SOV_defend_moscow
+	icon = GFX_idea_generic_agrarian_reform
 	
-}
-
-r56_local_development = {
-	enable = {
-		THIS = {
-			controller = {
-				OR = {
-					original_tag = MON
-					is_subject_of = MON
-				}
-			}
-		}
-	}
-	icon = GFX_modifiers_SOV_civilian_labor_in_defense
-
-	local_resources = 0.1
-	state_production_speed_buildings_factor = 0.15
+	production_speed_buildings_factor = 0.1
 }
